@@ -1,4 +1,4 @@
-# Publishes the Vibengineering PyPi package
+# Publishes the OpenHands PyPi package
 name: Publish PyPi Package
 
 on:

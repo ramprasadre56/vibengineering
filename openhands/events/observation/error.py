@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from openhands.core.schema import ObservationType
-from openhands.events.observation.observation import Observation
+from vibengineering.core.schema import ObservationType
+from vibengineering.events.observation.observation import Observation
 
 
 @dataclass

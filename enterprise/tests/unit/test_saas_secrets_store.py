@@ -7,14 +7,14 @@ from pydantic import SecretStr
 from storage.saas_secrets_store import SaasSecretsStore
 from storage.stored_custom_secrets import StoredCustomSecrets
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.integrations.provider import CustomSecret
-from openhands.storage.data_models.secrets import Secrets
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.integrations.provider import CustomSecret
+from vibengineering.storage.data_models.secrets import Secrets
 
 
 @pytest.fixture
 def mock_config():
-    config = MagicMock(spec=OpenHandsConfig)
+    config = MagicMock(spec=VibengineeringConfig)
     config.jwt_secret = SecretStr('test_secret')
     return config
 

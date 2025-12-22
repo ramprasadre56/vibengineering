@@ -1,26 +1,26 @@
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.provider import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.provider import (
     PROVIDER_TOKEN_TYPE,
     ProviderType,
 )
-from openhands.server.dependencies import get_dependencies
-from openhands.server.routes.secrets import invalidate_legacy_secrets_store
-from openhands.server.settings import (
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.routes.secrets import invalidate_legacy_secrets_store
+from vibengineering.server.settings import (
     GETSettingsModel,
 )
-from openhands.server.shared import config
-from openhands.server.user_auth import (
+from vibengineering.server.shared import config
+from vibengineering.server.user_auth import (
     get_provider_tokens,
     get_secrets_store,
     get_user_settings,
     get_user_settings_store,
 )
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.secrets.secrets_store import SecretsStore
-from openhands.storage.settings.settings_store import SettingsStore
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.secrets.secrets_store import SecretsStore
+from vibengineering.storage.settings.settings_store import SettingsStore
 
 app = APIRouter(prefix='/api', dependencies=get_dependencies())
 

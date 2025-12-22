@@ -2,14 +2,14 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
 
-from openhands.integrations.service_types import ProviderType
+from vibengineering.integrations.service_types import ProviderType
 
 
 class ConversationTrigger(Enum):
     RESOLVER = 'resolver'
     GUI = 'gui'
     SUGGESTED_TASK = 'suggested_task'
-    REMOTE_API_KEY = 'openhands_api'
+    REMOTE_API_KEY = 'vibengineering_api'
     SLACK = 'slack'
     MICROAGENT_MANAGEMENT = 'microagent_management'
     JIRA = 'jira'

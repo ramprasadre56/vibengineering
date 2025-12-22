@@ -7,11 +7,11 @@ from typing import ClassVar, Union
 import frontmatter
 from pydantic import BaseModel
 
-from openhands.core.exceptions import (
+from vibengineering.core.exceptions import (
     MicroagentValidationError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.microagent.types import InputMetadata, MicroagentMetadata, MicroagentType
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.microagent.types import InputMetadata, MicroagentMetadata, MicroagentType
 
 
 class BaseMicroagent(BaseModel):
@@ -75,8 +75,8 @@ class BaseMicroagent(BaseModel):
             with open(path) as f:
                 file_content = f.read()
 
-        # Legacy repo instructions are stored in .openhands_instructions
-        if path.name == '.openhands_instructions':
+        # Legacy repo instructions are stored in .vibengineering_instructions
+        if path.name == '.vibengineering_instructions':
             return RepoMicroagent(
                 name='repo_legacy',
                 content=file_content,
@@ -206,7 +206,7 @@ class KnowledgeMicroagent(BaseMicroagent):
 class RepoMicroagent(BaseMicroagent):
     """Microagent specialized for repository-specific knowledge and guidelines.
 
-    RepoMicroagents are loaded from `.openhands/microagents/repo.md` files within repositories
+    RepoMicroagents are loaded from `.vibengineering/microagents/repo.md` files within repositories
     and contain private, repository-specific instructions that are automatically loaded when
     working with that repository. They are ideal for:
         - Repository-specific guidelines
@@ -282,7 +282,7 @@ def load_microagents_from_dir(
     Note, legacy repo instructions will not be loaded here.
 
     Args:
-        microagent_dir: Path to the microagents directory (e.g. .openhands/microagents)
+        microagent_dir: Path to the microagents directory (e.g. .vibengineering/microagents)
 
     Returns:
         Tuple of (repo_agents, knowledge_agents) dictionaries

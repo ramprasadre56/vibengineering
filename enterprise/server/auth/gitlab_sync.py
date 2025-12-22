@@ -3,8 +3,8 @@ import asyncio
 from integrations.gitlab.gitlab_service import SaaSGitLabService
 from pydantic import SecretStr
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.server.types import AppMode
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.server.types import AppMode
 
 
 def schedule_gitlab_repo_sync(

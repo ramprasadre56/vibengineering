@@ -3,14 +3,14 @@ from typing import Any
 
 import httpx
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.resolver.interfaces.issue import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.resolver.interfaces.issue import (
     Issue,
     IssueHandlerInterface,
     ReviewThread,
 )
-from openhands.resolver.utils import extract_issue_references
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.resolver.utils import extract_issue_references
+from vibengineering.utils.http_session import httpx_verify_option
 
 
 class BitbucketIssueHandler(IssueHandlerInterface):

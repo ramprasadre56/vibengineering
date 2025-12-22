@@ -2,10 +2,10 @@ import os
 import tempfile
 import time
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import CmdRunAction
-from openhands.runtime.utils.bash import BashCommandStatus, BashSession
-from openhands.runtime.utils.bash_constants import TIMEOUT_MESSAGE_TEMPLATE
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import CmdRunAction
+from vibengineering.runtime.utils.bash import BashCommandStatus, BashSession
+from vibengineering.runtime.utils.bash_constants import TIMEOUT_MESSAGE_TEMPLATE
 
 
 def get_no_change_timeout_suffix(timeout_seconds):
@@ -30,7 +30,7 @@ def test_session_initialization():
     # Test with custom username
     session = BashSession(work_dir=os.getcwd(), username='nobody')
     session.initialize()
-    assert 'openhands-nobody' in session.session.name
+    assert 'vibengineering-nobody' in session.session.name
     session.close()
 
 

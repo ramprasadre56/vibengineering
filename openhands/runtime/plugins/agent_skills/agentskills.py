@@ -1,7 +1,7 @@
 from inspect import signature
 
-from openhands.runtime.plugins.agent_skills import file_ops, file_reader
-from openhands.runtime.plugins.agent_skills.utils.dependency import import_functions
+from vibengineering.runtime.plugins.agent_skills import file_ops, file_reader
+from vibengineering.runtime.plugins.agent_skills.utils.dependency import import_functions
 
 import_functions(
     module=file_ops, function_names=file_ops.__all__, target_globals=globals()
@@ -13,7 +13,7 @@ import_functions(
 __all__ = file_ops.__all__ + file_reader.__all__
 
 try:
-    from openhands.runtime.plugins.agent_skills import repo_ops
+    from vibengineering.runtime.plugins.agent_skills import repo_ops
 
     import_functions(
         module=repo_ops, function_names=repo_ops.__all__, target_globals=globals()
@@ -40,6 +40,6 @@ for func_name in __all__:
 
 
 # Add file_editor (a function)
-from openhands.runtime.plugins.agent_skills.file_editor import file_editor  # noqa: E402
+from vibengineering.runtime.plugins.agent_skills.file_editor import file_editor  # noqa: E402
 
 __all__ += ['file_editor']

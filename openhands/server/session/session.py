@@ -4,44 +4,44 @@ from logging import LoggerAdapter
 
 import socketio
 
-from openhands.controller.agent import Agent
-from openhands.core.config import OpenHandsConfig
-from openhands.core.config.condenser_config import (
+from vibengineering.controller.agent import Agent
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.config.condenser_config import (
     BrowserOutputCondenserConfig,
     CondenserPipelineConfig,
     ConversationWindowCondenserConfig,
     LLMSummarizingCondenserConfig,
 )
-from openhands.core.config.mcp_config import OpenHandsMCPConfigImpl
-from openhands.core.exceptions import MicroagentValidationError
-from openhands.core.logger import OpenHandsLoggerAdapter
-from openhands.core.schema import AgentState
-from openhands.events.action import MessageAction, NullAction
-from openhands.events.event import Event, EventSource
-from openhands.events.observation import (
+from vibengineering.core.config.mcp_config import VibengineeringMCPConfigImpl
+from vibengineering.core.exceptions import MicroagentValidationError
+from vibengineering.core.logger import VibengineeringLoggerAdapter
+from vibengineering.core.schema import AgentState
+from vibengineering.events.action import MessageAction, NullAction
+from vibengineering.events.event import Event, EventSource
+from vibengineering.events.observation import (
     AgentStateChangedObservation,
     CmdOutputObservation,
     NullObservation,
 )
-from openhands.events.observation.agent import RecallObservation
-from openhands.events.observation.error import ErrorObservation
-from openhands.events.serialization import event_from_dict, event_to_dict
-from openhands.events.stream import EventStreamSubscriber
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.server.constants import ROOM_KEY
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.server.session.agent_session import AgentSession
-from openhands.server.session.conversation_init_data import ConversationInitData
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.files import FileStore
+from vibengineering.events.observation.agent import RecallObservation
+from vibengineering.events.observation.error import ErrorObservation
+from vibengineering.events.serialization import event_from_dict, event_to_dict
+from vibengineering.events.stream import EventStreamSubscriber
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.server.constants import ROOM_KEY
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.server.session.agent_session import AgentSession
+from vibengineering.server.session.conversation_init_data import ConversationInitData
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.files import FileStore
 
 
 class WebSession:
     """Web server-bound session wrapper.
 
     This was previously named `Session`. We keep `Session` as a compatibility alias
-    (see openhands.server.session.__init__) so downstream imports/tests continue to
+    (see vibengineering.server.session.__init__) so downstream imports/tests continue to
     work. The class manages a single web client connection and orchestrates the
     AgentSession lifecycle for that conversation.
 
@@ -52,7 +52,7 @@ class WebSession:
         is_alive: Whether the web connection is still alive.
         agent_session: Core agent session coordinating runtime/LLM.
         loop: The asyncio loop associated with the session.
-        config: Effective OpenHands configuration for this conversation.
+        config: Effective Vibengineering configuration for this conversation.
         llm_registry: Registry responsible for LLM access and retry hooks.
         file_store: File storage interface for this conversation.
         user_id: Optional multi-tenant user identifier.
@@ -65,7 +65,7 @@ class WebSession:
     is_alive: bool = True
     agent_session: AgentSession
     loop: asyncio.AbstractEventLoop
-    config: OpenHandsConfig
+    config: VibengineeringConfig
     llm_registry: LLMRegistry
     file_store: FileStore
     user_id: str | None
@@ -74,7 +74,7 @@ class WebSession:
     def __init__(
         self,
         sid: str,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         llm_registry: LLMRegistry,
         conversation_stats: ConversationStats,
         file_store: FileStore,
@@ -85,7 +85,7 @@ class WebSession:
         self.sio = sio
         self.last_active_ts = int(time.time())
         self.file_store = file_store
-        self.logger = OpenHandsLoggerAdapter(extra={'session_id': sid})
+        self.logger = VibengineeringLoggerAdapter(extra={'session_id': sid})
         self.llm_registry = llm_registry
         self.conversation_stats = conversation_stats
         self.agent_session = AgentSession(
@@ -102,7 +102,7 @@ class WebSession:
         self.config = config
 
         # Lazy import to avoid circular dependency
-        from openhands.experiments.experiment_manager import ExperimentManagerImpl
+        from vibengineering.experiments.experiment_manager import ExperimentManagerImpl
 
         self.config = ExperimentManagerImpl.run_config_variant_test(
             user_id, sid, self.config
@@ -193,18 +193,18 @@ class WebSession:
             self.config.mcp = self.config.mcp.merge(mcp_config)
             self.logger.debug(f'Merged custom MCP Config: {mcp_config}')
 
-        # Add OpenHands' MCP server by default
-        openhands_mcp_server, openhands_mcp_stdio_servers = (
-            OpenHandsMCPConfigImpl.create_default_mcp_server_config(
+        # Add Vibengineering' MCP server by default
+        vibengineering_mcp_server, vibengineering_mcp_stdio_servers = (
+            VibengineeringMCPConfigImpl.create_default_mcp_server_config(
                 self.config.mcp_host, self.config, self.user_id
             )
         )
 
-        if openhands_mcp_server:
-            self.config.mcp.shttp_servers.append(openhands_mcp_server)
+        if vibengineering_mcp_server:
+            self.config.mcp.shttp_servers.append(vibengineering_mcp_server)
             self.logger.debug('Added default MCP HTTP server to config')
 
-            self.config.mcp.stdio_servers.extend(openhands_mcp_stdio_servers)
+            self.config.mcp.stdio_servers.extend(vibengineering_mcp_stdio_servers)
 
         self.logger.debug(
             f'MCP configuration after setup - self.config.mcp: {self.config.mcp}'
@@ -465,5 +465,5 @@ class WebSession:
 
 
 # Backward-compatible alias for external imports that still reference
-# openhands.server.session.session import Session
+# vibengineering.server.session.session import Session
 Session = WebSession

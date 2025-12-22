@@ -5,40 +5,40 @@ from uuid import uuid4
 
 import pytest
 
-from openhands.controller.agent import Agent
-from openhands.controller.agent_controller import AgentController
-from openhands.controller.state.control_flags import (
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.agent_controller import AgentController
+from vibengineering.controller.state.control_flags import (
     BudgetControlFlag,
     IterationControlFlag,
 )
-from openhands.controller.state.state import State
-from openhands.core.config import OpenHandsConfig
-from openhands.core.config.agent_config import AgentConfig
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.schema import AgentState
-from openhands.events import EventSource, EventStream
-from openhands.events.action import (
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.schema import AgentState
+from vibengineering.events import EventSource, EventStream
+from vibengineering.events.action import (
     AgentDelegateAction,
     AgentFinishAction,
     MessageAction,
 )
-from openhands.events.action.agent import RecallAction
-from openhands.events.action.commands import CmdRunAction
-from openhands.events.action.message import SystemMessageAction
-from openhands.events.event import Event, RecallType
-from openhands.events.observation.agent import RecallObservation
-from openhands.events.stream import EventStreamSubscriber
-from openhands.llm.llm import LLM
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.llm.metrics import Metrics
-from openhands.memory.memory import Memory
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.storage.memory import InMemoryFileStore
+from vibengineering.events.action.agent import RecallAction
+from vibengineering.events.action.commands import CmdRunAction
+from vibengineering.events.action.message import SystemMessageAction
+from vibengineering.events.event import Event, RecallType
+from vibengineering.events.observation.agent import RecallObservation
+from vibengineering.events.stream import EventStreamSubscriber
+from vibengineering.llm.llm import LLM
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.llm.metrics import Metrics
+from vibengineering.memory.memory import Memory
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.storage.memory import InMemoryFileStore
 
 
 @pytest.fixture
 def llm_registry():
-    config = OpenHandsConfig()
+    config = VibengineeringConfig()
     return LLMRegistry(config=config)
 
 

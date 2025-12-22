@@ -4,14 +4,14 @@ from typing import Any, Callable
 
 from litellm import acompletion as litellm_acompletion
 
-from openhands.core.exceptions import UserCancelledError
-from openhands.core.logger import openhands_logger as logger
-from openhands.llm.llm import (
+from vibengineering.core.exceptions import UserCancelledError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.llm.llm import (
     LLM,
     LLM_RETRY_EXCEPTIONS,
 )
-from openhands.llm.model_features import get_features
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.llm.model_features import get_features
+from vibengineering.utils.shutdown_listener import should_continue
 
 
 class AsyncLLM(LLM):

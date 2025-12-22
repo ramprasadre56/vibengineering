@@ -1,6 +1,6 @@
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.gitlab.service.base import GitLabMixinBase
-from openhands.integrations.service_types import RequestMethod
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.gitlab.service.base import GitLabMixinBase
+from vibengineering.integrations.service_types import RequestMethod
 
 
 class GitLabPRsMixin(GitLabMixinBase):

@@ -3,24 +3,24 @@ import os
 import socketio
 from dotenv import load_dotenv
 
-from openhands.core.config import load_openhands_config
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.server.config.server_config import ServerConfig, load_server_config
-from openhands.server.conversation_manager.conversation_manager import (
+from vibengineering.core.config import load_vibengineering_config
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.server.config.server_config import ServerConfig, load_server_config
+from vibengineering.server.conversation_manager.conversation_manager import (
     ConversationManager,
 )
-from openhands.server.monitoring import MonitoringListener
-from openhands.server.types import ServerConfigInterface
-from openhands.storage import get_file_store
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.files import FileStore
-from openhands.storage.secrets.secrets_store import SecretsStore
-from openhands.storage.settings.settings_store import SettingsStore
-from openhands.utils.import_utils import get_impl
+from vibengineering.server.monitoring import MonitoringListener
+from vibengineering.server.types import ServerConfigInterface
+from vibengineering.storage import get_file_store
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.secrets.secrets_store import SecretsStore
+from vibengineering.storage.settings.settings_store import SettingsStore
+from vibengineering.utils.import_utils import get_impl
 
 load_dotenv()
 
-config: OpenHandsConfig = load_openhands_config()
+config: VibengineeringConfig = load_vibengineering_config()
 server_config_interface: ServerConfigInterface = load_server_config()
 assert isinstance(server_config_interface, ServerConfig), (
     'Loaded server config interface is not a ServerConfig, despite this being assumed'

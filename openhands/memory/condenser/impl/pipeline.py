@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 
-from openhands.controller.state.state import State
-from openhands.core.config.condenser_config import CondenserPipelineConfig
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.memory.condenser.condenser import Condensation, Condenser
-from openhands.memory.view import View
+from vibengineering.controller.state.state import State
+from vibengineering.core.config.condenser_config import CondenserPipelineConfig
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.memory.condenser.condenser import Condensation, Condenser
+from vibengineering.memory.view import View
 
 
 class CondenserPipeline(Condenser):

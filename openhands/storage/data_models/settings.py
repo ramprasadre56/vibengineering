@@ -13,14 +13,14 @@ from pydantic import (
     model_validator,
 )
 
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.config.mcp_config import MCPConfig
-from openhands.core.config.utils import load_openhands_config
-from openhands.storage.data_models.secrets import Secrets
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.config.mcp_config import MCPConfig
+from vibengineering.core.config.utils import load_vibengineering_config
+from vibengineering.storage.data_models.secrets import Secrets
 
 
 class Settings(BaseModel):
-    """Persisted settings for OpenHands sessions"""
+    """Persisted settings for Vibengineering sessions"""
 
     language: str | None = None
     agent: str | None = None
@@ -129,7 +129,7 @@ class Settings(BaseModel):
 
     @staticmethod
     def from_config() -> Settings | None:
-        app_config = load_openhands_config()
+        app_config = load_vibengineering_config()
         llm_config: LLMConfig = app_config.get_llm_config()
         if llm_config.api_key is None:
             # If no api key has been set, we take this to mean that there is no reasonable default

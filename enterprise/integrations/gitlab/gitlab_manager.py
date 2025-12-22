@@ -21,11 +21,11 @@ from pydantic import SecretStr
 from server.auth.token_manager import TokenManager
 from server.utils.conversation_callback_utils import register_callback_processor
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.gitlab.gitlab_service import GitLabServiceImpl
-from openhands.integrations.provider import ProviderToken, ProviderType
-from openhands.server.types import LLMAuthenticationError, MissingSettingsError
-from openhands.storage.data_models.secrets import Secrets
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.gitlab.gitlab_service import GitLabServiceImpl
+from vibengineering.integrations.provider import ProviderToken, ProviderType
+from vibengineering.server.types import LLMAuthenticationError, MissingSettingsError
+from vibengineering.storage.data_models.secrets import Secrets
 
 
 class GitlabManager(Manager):
@@ -240,14 +240,14 @@ class GitlabManager(Manager):
                     f'[GitLab] Missing settings error for user {user_info.username}: {str(e)}'
                 )
 
-                msg_info = f'@{user_info.username} please re-login into [OpenHands Cloud]({HOST_URL}) before starting a job.'
+                msg_info = f'@{user_info.username} please re-login into [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
             except LLMAuthenticationError as e:
                 logger.warning(
                     f'[GitLab] LLM authentication error for user {user_info.username}: {str(e)}'
                 )
 
-                msg_info = f'@{user_info.username} please set a valid LLM API key in [OpenHands Cloud]({HOST_URL}) before starting a job.'
+                msg_info = f'@{user_info.username} please set a valid LLM API key in [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
             # Send the acknowledgment message
             msg = self.create_outgoing_message(msg_info)

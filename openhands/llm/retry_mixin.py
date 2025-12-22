@@ -7,9 +7,9 @@ from tenacity import (
     wait_exponential,
 )
 
-from openhands.core.exceptions import LLMNoResponseError
-from openhands.core.logger import openhands_logger as logger
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.core.exceptions import LLMNoResponseError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
 
 class RetryMixin:

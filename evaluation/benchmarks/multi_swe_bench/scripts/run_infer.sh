@@ -86,7 +86,7 @@ echo "RUN_WITH_BROWSING: $RUN_WITH_BROWSING"
 export LANGUAGE=$LANGUAGE
 echo "LANGUAGE: $LANGUAGE"
 
-get_openhands_version
+get_vibengineering_version
 
 echo "AGENT: $AGENT"
 echo "OPENHANDS_VERSION: $OPENHANDS_VERSION"

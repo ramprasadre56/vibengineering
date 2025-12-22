@@ -10,9 +10,9 @@ from jose import jwe
 from jose.constants import ALGORITHMS
 from pydantic import BaseModel, PrivateAttr
 
-from openhands.agent_server.utils import utc_now
-from openhands.app_server.services.injector import Injector, InjectorState
-from openhands.app_server.utils.encryption_key import (
+from vibengineering.agent_server.utils import utc_now
+from vibengineering.app_server.services.injector import Injector, InjectorState
+from vibengineering.app_server.utils.encryption_key import (
     EncryptionKey,
     get_default_encryption_keys,
 )

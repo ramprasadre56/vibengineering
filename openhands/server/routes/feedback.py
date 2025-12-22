@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends, Request, status
 from fastapi.responses import JSONResponse
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.async_event_store_wrapper import AsyncEventStoreWrapper
-from openhands.events.event_filter import EventFilter
-from openhands.events.serialization import event_to_dict
-from openhands.server.data_models.feedback import FeedbackDataModel, store_feedback
-from openhands.server.dependencies import get_dependencies
-from openhands.server.session.conversation import ServerConversation
-from openhands.server.utils import get_conversation
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.async_event_store_wrapper import AsyncEventStoreWrapper
+from vibengineering.events.event_filter import EventFilter
+from vibengineering.events.serialization import event_to_dict
+from vibengineering.server.data_models.feedback import FeedbackDataModel, store_feedback
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.server.utils import get_conversation
+from vibengineering.utils.async_utils import call_sync_from_async
 
 app = APIRouter(
     prefix='/api/conversations/{conversation_id}', dependencies=get_dependencies()

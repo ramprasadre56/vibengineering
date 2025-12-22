@@ -4,8 +4,8 @@ from urllib.parse import quote
 
 from pydantic import SecretStr
 
-from openhands.integrations.protocols.http_client import HTTPClient
-from openhands.integrations.service_types import (
+from vibengineering.integrations.protocols.http_client import HTTPClient
+from vibengineering.integrations.service_types import (
     BaseGitService,
     RequestMethod,
 )

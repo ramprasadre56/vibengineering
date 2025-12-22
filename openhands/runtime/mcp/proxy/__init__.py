@@ -1,5 +1,5 @@
-"""MCP Proxy module for OpenHands."""
+"""MCP Proxy module for Vibengineering."""
 
-from openhands.runtime.mcp.proxy.manager import MCPProxyManager
+from vibengineering.runtime.mcp.proxy.manager import MCPProxyManager
 
 __all__ = ['MCPProxyManager']

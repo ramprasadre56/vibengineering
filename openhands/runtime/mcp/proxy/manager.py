@@ -1,4 +1,4 @@
-"""MCP Proxy Manager for OpenHands.
+"""MCP Proxy Manager for Vibengineering.
 
 This module provides a manager class for handling FastMCP proxy instances,
 including initialization, configuration, and mounting to FastAPI applications.
@@ -13,7 +13,7 @@ from fastmcp import FastMCP
 from fastmcp.server.auth import StaticTokenVerifier
 from fastmcp.utilities.logging import get_logger as fastmcp_get_logger
 
-from openhands.core.config.mcp_config import MCPStdioServerConfig
+from vibengineering.core.config.mcp_config import MCPStdioServerConfig
 
 logger = logging.getLogger(__name__)
 fastmcp_logger = fastmcp_get_logger('fastmcp')
@@ -65,7 +65,7 @@ class MCPProxyManager:
         if self.auth_enabled and self.api_key:
             # Use StaticTokenVerifier for simple API key authentication
             auth_provider = StaticTokenVerifier(
-                {self.api_key: {'client_id': 'openhands', 'scopes': []}}
+                {self.api_key: {'client_id': 'vibengineering', 'scopes': []}}
             )
             logger.info('FastMCP Proxy authentication enabled')
         else:

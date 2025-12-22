@@ -7,13 +7,13 @@ from typing import Any
 from browsergym.utils.obs import flatten_axtree_to_str
 from PIL import Image
 
-from openhands.core.exceptions import BrowserUnavailableException
-from openhands.core.schema import ActionType
-from openhands.events.action import BrowseInteractiveAction, BrowseURLAction
-from openhands.events.observation import BrowserOutputObservation
-from openhands.runtime.browser.base64 import png_base64_url_to_image
-from openhands.runtime.browser.browser_env import BrowserEnv
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.core.exceptions import BrowserUnavailableException
+from vibengineering.core.schema import ActionType
+from vibengineering.events.action import BrowseInteractiveAction, BrowseURLAction
+from vibengineering.events.observation import BrowserOutputObservation
+from vibengineering.runtime.browser.base64 import png_base64_url_to_image
+from vibengineering.runtime.browser.browser_env import BrowserEnv
+from vibengineering.utils.async_utils import call_sync_from_async
 
 
 def get_axtree_str(

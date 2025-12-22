@@ -5,13 +5,13 @@ import sys
 import time
 from dataclasses import dataclass
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import Action, IPythonRunCellAction
-from openhands.events.observation import IPythonRunCellObservation
-from openhands.runtime.plugins.jupyter.execute_server import JupyterKernel
-from openhands.runtime.plugins.requirement import Plugin, PluginRequirement
-from openhands.runtime.utils import find_available_tcp_port
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import Action, IPythonRunCellAction
+from vibengineering.events.observation import IPythonRunCellObservation
+from vibengineering.runtime.plugins.jupyter.execute_server import JupyterKernel
+from vibengineering.runtime.plugins.requirement import Plugin, PluginRequirement
+from vibengineering.runtime.utils import find_available_tcp_port
+from vibengineering.utils.shutdown_listener import should_continue
 
 SU_TO_USER = os.getenv('SU_TO_USER', 'true').lower() in (
     '1',
@@ -36,7 +36,7 @@ class JupyterPlugin(Plugin):
     python_interpreter_path: str
 
     async def initialize(
-        self, username: str, kernel_id: str = 'openhands-default'
+        self, username: str, kernel_id: str = 'vibengineering-default'
     ) -> None:
         self.kernel_gateway_port = find_available_tcp_port(40000, 49999)
         self.kernel_id = kernel_id
@@ -48,11 +48,11 @@ class JupyterPlugin(Plugin):
             prefix = f'su - {username} -s ' if SU_TO_USER else ''
             # cd to code repo, setup all env vars and run micromamba
             poetry_prefix = (
-                'cd /openhands/code\n'
-                'export POETRY_VIRTUALENVS_PATH=/openhands/poetry;\n'
-                'export PYTHONPATH=/openhands/code:$PYTHONPATH;\n'
-                'export MAMBA_ROOT_PREFIX=/openhands/micromamba;\n'
-                '/openhands/micromamba/bin/micromamba run -n openhands '
+                'cd /vibengineering/code\n'
+                'export POETRY_VIRTUALENVS_PATH=/vibengineering/poetry;\n'
+                'export PYTHONPATH=/vibengineering/code:$PYTHONPATH;\n'
+                'export MAMBA_ROOT_PREFIX=/vibengineering/micromamba;\n'
+                '/vibengineering/micromamba/bin/micromamba run -n vibengineering '
             )
         else:
             # LocalRuntime

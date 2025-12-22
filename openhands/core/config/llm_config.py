@@ -5,8 +5,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 
-from openhands.core.logger import LOG_DIR
-from openhands.core.logger import openhands_logger as logger
+from vibengineering.core.logger import LOG_DIR
+from vibengineering.core.logger import vibengineering_logger as logger
 
 
 class LLMConfig(BaseModel):
@@ -29,7 +29,7 @@ class LLMConfig(BaseModel):
         temperature: The temperature for the API.
         top_p: The top p for the API.
         top_k: The top k for the API.
-        custom_llm_provider: The custom LLM provider to use. This is undocumented in openhands, and normally not used. It is documented on the litellm side.
+        custom_llm_provider: The custom LLM provider to use. This is undocumented in vibengineering, and normally not used. It is documented on the litellm side.
         max_input_tokens: The maximum number of input tokens. Note that this is currently unused, and the value at runtime is actually the total tokens in OpenAI (e.g. 128,000 tokens for GPT-4).
         max_output_tokens: The maximum number of output tokens. This is sent to the LLM.
         input_cost_per_token: The cost per input token. This will available in logs for the user to check.
@@ -58,7 +58,7 @@ class LLMConfig(BaseModel):
     aws_secret_access_key: SecretStr | None = Field(default=None)
     aws_region_name: str | None = Field(default=None)
     openrouter_site_url: str = Field(default='https://docs.all-hands.dev/')
-    openrouter_app_name: str = Field(default='OpenHands')
+    openrouter_app_name: str = Field(default='Vibengineering')
     # total wait time: 8 + 16 + 32 + 64 = 120 seconds
     num_retries: int = Field(default=5)
     retry_multiplier: float = Field(default=8)
@@ -183,7 +183,7 @@ class LLMConfig(BaseModel):
 
         # Set an API version by default for Azure models
         # Required for newer models.
-        # Azure issue: https://github.com/OpenHands/OpenHands/issues/7755
+        # Azure issue: https://github.com/Vibengineering/Vibengineering/issues/7755
         if self.model.startswith('azure') and self.api_version is None:
             self.api_version = '2024-12-01-preview'
 

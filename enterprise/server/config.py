@@ -19,10 +19,10 @@ from server.auth.constants import (
     GITLAB_APP_CLIENT_ID,
 )
 
-from openhands.core.config.utils import load_openhands_config
-from openhands.integrations.service_types import ProviderType
-from openhands.server.config.server_config import ServerConfig
-from openhands.server.types import AppMode
+from vibengineering.core.config.utils import load_vibengineering_config
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.server.config.server_config import ServerConfig
+from vibengineering.server.types import AppMode
 
 # Create a function to get config to avoid circular imports
 _config = None
@@ -31,7 +31,7 @@ _config = None
 def get_config():
     global _config
     if _config is None:
-        _config = load_openhands_config()
+        _config = load_vibengineering_config()
     return _config
 
 

@@ -9,17 +9,17 @@ from storage.linear_integration_store import LinearIntegrationStore
 from storage.linear_user import LinearUser
 from storage.linear_workspace import LinearWorkspace
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema.agent import AgentState
-from openhands.events.action import MessageAction
-from openhands.events.serialization.event import event_to_dict
-from openhands.server.services.conversation_service import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.action import MessageAction
+from vibengineering.events.serialization.event import event_to_dict
+from vibengineering.server.services.conversation_service import (
     create_new_conversation,
     setup_init_conversation_settings,
 )
-from openhands.server.shared import ConversationStoreImpl, config, conversation_manager
-from openhands.server.user_auth.user_auth import UserAuth
-from openhands.storage.data_models.conversation_metadata import ConversationTrigger
+from vibengineering.server.shared import ConversationStoreImpl, config, conversation_manager
+from vibengineering.server.user_auth.user_auth import UserAuth
+from vibengineering.storage.data_models.conversation_metadata import ConversationTrigger
 
 integration_store = LinearIntegrationStore.get_instance()
 

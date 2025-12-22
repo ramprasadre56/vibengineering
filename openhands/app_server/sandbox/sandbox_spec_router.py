@@ -1,15 +1,15 @@
-"""Runtime Images router for OpenHands Server."""
+"""Runtime Images router for Vibengineering Server."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, Query
 
-from openhands.app_server.config import depends_sandbox_spec_service
-from openhands.app_server.sandbox.sandbox_spec_models import (
+from vibengineering.app_server.config import depends_sandbox_spec_service
+from vibengineering.app_server.sandbox.sandbox_spec_models import (
     SandboxSpecInfo,
     SandboxSpecInfoPage,
 )
-from openhands.app_server.sandbox.sandbox_spec_service import (
+from vibengineering.app_server.sandbox.sandbox_spec_service import (
     SandboxSpecService,
 )
 

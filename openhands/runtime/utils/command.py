@@ -1,18 +1,18 @@
 import os
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.runtime.plugins import PluginRequirement
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.runtime.plugins import PluginRequirement
 
 DEFAULT_PYTHON_PREFIX = [
-    '/openhands/micromamba/bin/micromamba',
+    '/vibengineering/micromamba/bin/micromamba',
     'run',
     '-n',
-    'openhands',
+    'vibengineering',
     'poetry',
     'run',
 ]
-DEFAULT_MAIN_MODULE = 'openhands.runtime.action_execution_server'
+DEFAULT_MAIN_MODULE = 'vibengineering.runtime.action_execution_server'
 
 RUNTIME_USERNAME = os.getenv('RUNTIME_USERNAME')
 RUNTIME_UID = os.getenv('RUNTIME_UID')
@@ -21,7 +21,7 @@ RUNTIME_UID = os.getenv('RUNTIME_UID')
 def get_action_execution_server_startup_command(
     server_port: int,
     plugins: list[PluginRequirement],
-    app_config: OpenHandsConfig,
+    app_config: VibengineeringConfig,
     python_prefix: list[str] = DEFAULT_PYTHON_PREFIX,
     override_user_id: int | None = None,
     override_username: str | None = None,
@@ -51,10 +51,10 @@ def get_action_execution_server_startup_command(
     username = (
         override_username
         or RUNTIME_USERNAME
-        or ('openhands' if app_config.run_as_openhands else 'root')
+        or ('vibengineering' if app_config.run_as_vibengineering else 'root')
     )
     user_id = (
-        override_user_id or RUNTIME_UID or (1000 if app_config.run_as_openhands else 0)
+        override_user_id or RUNTIME_UID or (1000 if app_config.run_as_vibengineering else 0)
     )
     logger.debug(f'username {username}, user_id {user_id}')
 

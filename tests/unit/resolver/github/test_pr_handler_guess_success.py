@@ -3,12 +3,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from openhands.core.config import LLMConfig
-from openhands.events.action.message import MessageAction
-from openhands.llm.llm import LLM
-from openhands.resolver.interfaces.github import GithubPRHandler
-from openhands.resolver.interfaces.issue import Issue, ReviewThread
-from openhands.resolver.interfaces.issue_definitions import ServiceContextPR
+from vibengineering.core.config import LLMConfig
+from vibengineering.events.action.message import MessageAction
+from vibengineering.llm.llm import LLM
+from vibengineering.resolver.interfaces.github import GithubPRHandler
+from vibengineering.resolver.interfaces.issue import Issue, ReviewThread
+from vibengineering.resolver.interfaces.issue_definitions import ServiceContextPR
 
 
 @pytest.fixture

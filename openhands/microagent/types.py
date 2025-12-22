@@ -3,7 +3,7 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
-from openhands.core.config.mcp_config import (
+from vibengineering.core.config.mcp_config import (
     MCPConfig,
 )
 

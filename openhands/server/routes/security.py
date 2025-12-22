@@ -7,9 +7,9 @@ from fastapi import (
     status,
 )
 
-from openhands.server.dependencies import get_dependencies
-from openhands.server.session.conversation import ServerConversation
-from openhands.server.utils import get_conversation
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.server.utils import get_conversation
 
 app = APIRouter(
     prefix='/api/conversations/{conversation_id}', dependencies=get_dependencies()

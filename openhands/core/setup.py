@@ -5,35 +5,35 @@ from typing import Callable
 
 from pydantic import SecretStr
 
-import openhands.agenthub  # noqa F401 (we import this to get the agents registered)
-from openhands.controller import AgentController
-from openhands.controller.agent import Agent
-from openhands.controller.state.state import State
-from openhands.core.config import (
-    OpenHandsConfig,
+import vibengineering.agenthub  # noqa F401 (we import this to get the agents registered)
+from vibengineering.controller import AgentController
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import (
+    VibengineeringConfig,
 )
-from openhands.core.config.config_utils import DEFAULT_WORKSPACE_MOUNT_PATH_IN_SANDBOX
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventStream
-from openhands.events.event import Event
-from openhands.integrations.provider import (
+from vibengineering.core.config.config_utils import DEFAULT_WORKSPACE_MOUNT_PATH_IN_SANDBOX
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventStream
+from vibengineering.events.event import Event
+from vibengineering.integrations.provider import (
     PROVIDER_TOKEN_TYPE,
     ProviderToken,
     ProviderType,
 )
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.memory.memory import Memory
-from openhands.microagent.microagent import BaseMicroagent
-from openhands.runtime import get_runtime_cls
-from openhands.runtime.base import Runtime
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.storage import get_file_store
-from openhands.storage.data_models.secrets import Secrets
-from openhands.utils.async_utils import GENERAL_TIMEOUT, call_async_from_sync
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.memory.memory import Memory
+from vibengineering.microagent.microagent import BaseMicroagent
+from vibengineering.runtime import get_runtime_cls
+from vibengineering.runtime.base import Runtime
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.storage import get_file_store
+from vibengineering.storage.data_models.secrets import Secrets
+from vibengineering.utils.async_utils import GENERAL_TIMEOUT, call_async_from_sync
 
 
 def create_runtime(
-    config: OpenHandsConfig,
+    config: VibengineeringConfig,
     llm_registry: LLMRegistry | None = None,
     sid: str | None = None,
     headless_mode: bool = True,
@@ -187,7 +187,7 @@ def create_memory(
         # sets available hosts
         memory.set_runtime_info(runtime, {}, working_dir)
 
-        # loads microagents from repo/.openhands/microagents
+        # loads microagents from repo/.vibengineering/microagents
         microagents: list[BaseMicroagent] = runtime.get_microagents_from_selected_repo(
             selected_repository
         )
@@ -199,7 +199,7 @@ def create_memory(
     return memory
 
 
-def create_agent(config: OpenHandsConfig, llm_registry: LLMRegistry) -> Agent:
+def create_agent(config: VibengineeringConfig, llm_registry: LLMRegistry) -> Agent:
     agent_cls: type[Agent] = Agent.get_cls(config.default_agent)
     agent_config = config.get_agent_config(config.default_agent)
     # Pass the runtime information from the main config to the agent config
@@ -212,7 +212,7 @@ def create_agent(config: OpenHandsConfig, llm_registry: LLMRegistry) -> Agent:
 def create_controller(
     agent: Agent,
     runtime: Runtime,
-    config: OpenHandsConfig,
+    config: VibengineeringConfig,
     conversation_stats: ConversationStats,
     headless_mode: bool = True,
     replay_events: list[Event] | None = None,
@@ -245,11 +245,11 @@ def create_controller(
     return (controller, initial_state)
 
 
-def generate_sid(config: OpenHandsConfig, session_name: str | None = None) -> str:
+def generate_sid(config: VibengineeringConfig, session_name: str | None = None) -> str:
     """Generate a session id based on the session name and the jwt secret.
 
     The session ID is kept short to ensure Kubernetes resource names don't exceed
-    the 63-character limit when prefixed with 'openhands-runtime-' (18 chars).
+    the 63-character limit when prefixed with 'vibengineering-runtime-' (18 chars).
     Total length is limited to 32 characters to allow for suffixes like '-svc', '-pvc'.
     """
     session_name = session_name or str(uuid.uuid4())
@@ -258,7 +258,7 @@ def generate_sid(config: OpenHandsConfig, session_name: str | None = None) -> st
     hash_str = hashlib.sha256(f'{session_name}{jwt_secret}'.encode('utf-8')).hexdigest()
 
     # Limit total session ID length to 32 characters for Kubernetes compatibility:
-    # - 'openhands-runtime-' (18 chars) + session_id (32 chars) = 50 chars
+    # - 'vibengineering-runtime-' (18 chars) + session_id (32 chars) = 50 chars
     # - Leaves 13 chars for suffixes like '-svc' (4), '-pvc' (4), '-ingress-code' (13)
     if len(session_name) > 16:
         # If session_name is too long, use first 16 chars + 15-char hash for better readability

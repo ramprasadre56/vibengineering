@@ -3,11 +3,11 @@ from __future__ import annotations
 from litellm import supports_response_schema
 from pydantic import BaseModel
 
-from openhands.core.config.condenser_config import LLMAttentionCondenserConfig
-from openhands.events.action.agent import CondensationAction
-from openhands.llm.llm import LLM
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.memory.condenser.condenser import (
+from vibengineering.core.config.condenser_config import LLMAttentionCondenserConfig
+from vibengineering.events.action.agent import CondensationAction
+from vibengineering.llm.llm import LLM
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.memory.condenser.condenser import (
     Condensation,
     RollingCondenser,
     View,

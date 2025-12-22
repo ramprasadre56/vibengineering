@@ -16,13 +16,13 @@ import httpx
 import pytest
 from docker.errors import APIError, NotFound
 
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.sandbox.docker_sandbox_service import (
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.sandbox.docker_sandbox_service import (
     DockerSandboxService,
     ExposedPort,
     VolumeMount,
 )
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     VSCODE,
     SandboxPage,
@@ -333,7 +333,7 @@ class TestDockerSandboxService:
         # Verify
         assert result is None
 
-    @patch('openhands.app_server.sandbox.docker_sandbox_service.base62.encodebytes')
+    @patch('vibengineering.app_server.sandbox.docker_sandbox_service.base62.encodebytes')
     @patch('os.urandom')
     async def test_start_sandbox_success(self, mock_urandom, mock_encodebytes, service):
         """Test successful sandbox startup."""
@@ -562,7 +562,7 @@ class TestDockerSandboxService:
         mock_container.stop.assert_called_once_with(timeout=10)
         mock_container.remove.assert_called_once()
         service.docker_client.volumes.get.assert_called_once_with(
-            'openhands-workspace-oh-test-abc123'
+            'vibengineering-workspace-oh-test-abc123'
         )
         mock_volume.remove.assert_called_once()
 
@@ -698,7 +698,7 @@ class TestDockerSandboxService:
         assert isinstance(result.created_at, datetime)
 
     @patch(
-        'openhands.app_server.utils.docker_utils.is_running_in_docker',
+        'vibengineering.app_server.utils.docker_utils.is_running_in_docker',
         return_value=True,
     )
     async def test_container_to_checked_sandbox_info_health_check_success(
@@ -725,7 +725,7 @@ class TestDockerSandboxService:
         )
 
     @patch(
-        'openhands.app_server.utils.docker_utils.is_running_in_docker',
+        'vibengineering.app_server.utils.docker_utils.is_running_in_docker',
         return_value=False,
     )
     async def test_container_to_checked_sandbox_info_health_check_success_not_in_docker(

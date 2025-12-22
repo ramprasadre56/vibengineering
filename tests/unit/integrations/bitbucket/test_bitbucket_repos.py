@@ -5,10 +5,10 @@ from unittest.mock import patch
 import pytest
 from pydantic import SecretStr
 
-from openhands.integrations.bitbucket.bitbucket_service import BitBucketService
-from openhands.integrations.service_types import OwnerType, Repository
-from openhands.integrations.service_types import ProviderType as ServiceProviderType
-from openhands.server.types import AppMode
+from vibengineering.integrations.bitbucket.bitbucket_service import BitBucketService
+from vibengineering.integrations.service_types import OwnerType, Repository
+from vibengineering.integrations.service_types import ProviderType as ServiceProviderType
+from vibengineering.server.types import AppMode
 
 
 @pytest.fixture

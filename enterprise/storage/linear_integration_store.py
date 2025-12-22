@@ -8,7 +8,7 @@ from storage.linear_conversation import LinearConversation
 from storage.linear_user import LinearUser
 from storage.linear_workspace import LinearWorkspace
 
-from openhands.core.logger import openhands_logger as logger
+from vibengineering.core.logger import vibengineering_logger as logger
 
 
 @dataclass

@@ -1,11 +1,11 @@
 import asyncio
 
-from openhands.controller import AgentController
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema import AgentState
-from openhands.memory.memory import Memory
-from openhands.runtime.base import Runtime
-from openhands.runtime.runtime_status import RuntimeStatus
+from vibengineering.controller import AgentController
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema import AgentState
+from vibengineering.memory.memory import Memory
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.runtime_status import RuntimeStatus
 
 
 async def run_agent_until_done(

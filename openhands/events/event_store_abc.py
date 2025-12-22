@@ -4,8 +4,8 @@ from typing import Iterable
 
 from deprecated import deprecated  # type: ignore
 
-from openhands.events.event import Event, EventSource
-from openhands.events.event_filter import EventFilter
+from vibengineering.events.event import Event, EventSource
+from vibengineering.events.event_filter import EventFilter
 
 
 class EventStoreABC:

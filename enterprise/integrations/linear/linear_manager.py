@@ -25,13 +25,13 @@ from storage.linear_integration_store import LinearIntegrationStore
 from storage.linear_user import LinearUser
 from storage.linear_workspace import LinearWorkspace
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.provider import ProviderHandler
-from openhands.integrations.service_types import Repository
-from openhands.server.shared import server_config
-from openhands.server.types import LLMAuthenticationError, MissingSettingsError
-from openhands.server.user_auth.user_auth import UserAuth
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.provider import ProviderHandler
+from vibengineering.integrations.service_types import Repository
+from vibengineering.server.shared import server_config
+from vibengineering.server.types import LLMAuthenticationError, MissingSettingsError
+from vibengineering.server.user_auth.user_auth import UserAuth
+from vibengineering.utils.http_session import httpx_verify_option
 
 
 class LinearManager(Manager):
@@ -46,7 +46,7 @@ class LinearManager(Manager):
     async def authenticate_user(
         self, linear_user_id: str, workspace_id: int
     ) -> tuple[LinearUser | None, UserAuth | None]:
-        """Authenticate Linear user and get their OpenHands user auth."""
+        """Authenticate Linear user and get their Vibengineering user auth."""
 
         # Find active Linear user by Linear user ID and workspace ID
         linear_user = await self.integration_store.get_active_user(
@@ -141,7 +141,7 @@ class LinearManager(Manager):
             data = payload.get('data', {})
             comment = data.get('body', '')
 
-            if '@openhands' not in comment:
+            if '@vibengineering' not in comment:
                 return None
 
             issue_data = data.get('issue', {})
@@ -151,15 +151,15 @@ class LinearManager(Manager):
             data = payload.get('data', {})
             labels = data.get('labels', [])
 
-            has_openhands_label = False
+            has_vibengineering_label = False
             label_id = ''
             for label in labels:
-                if label.get('name') == 'openhands':
+                if label.get('name') == 'vibengineering':
                     label_id = label.get('id', '')
-                    has_openhands_label = True
+                    has_vibengineering_label = True
                     break
 
-            if not has_openhands_label and not label_id:
+            if not has_vibengineering_label and not label_id:
                 return None
 
             labelIdChanges = data.get('updatedFrom', {}).get('labelIds', [])
@@ -381,11 +381,11 @@ class LinearManager(Manager):
 
         except MissingSettingsError as e:
             logger.warning(f'[Linear] Missing settings error: {str(e)}')
-            msg_info = f'Please re-login into [OpenHands Cloud]({HOST_URL}) before starting a job.'
+            msg_info = f'Please re-login into [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
         except LLMAuthenticationError as e:
             logger.warning(f'[Linear] LLM authentication error: {str(e)}')
-            msg_info = f'Please set a valid LLM API key in [OpenHands Cloud]({HOST_URL}) before starting a job.'
+            msg_info = f'Please set a valid LLM API key in [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
         except Exception as e:
             logger.error(

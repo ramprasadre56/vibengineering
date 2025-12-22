@@ -14,11 +14,11 @@ from typing import Iterable
 
 from litellm import ChatCompletionToolParam
 
-from openhands.core.exceptions import (
+from vibengineering.core.exceptions import (
     FunctionCallConversionError,
     FunctionCallValidationError,
 )
-from openhands.llm.tool_names import (
+from vibengineering.llm.tool_names import (
     BROWSER_TOOL_NAME,
     EXECUTE_BASH_TOOL_NAME,
     FINISH_TOOL_NAME,
@@ -62,7 +62,7 @@ def refine_prompt(prompt: str) -> str:
     return prompt
 
 
-# NOTE: we need to make sure these examples are always in-sync with the tool interface designed in openhands/agenthub/codeact_agent/function_calling.py
+# NOTE: we need to make sure these examples are always in-sync with the tool interface designed in vibengineering/agenthub/codeact_agent/function_calling.py
 
 # Example snippets for each tool
 TOOL_EXAMPLES = {
@@ -77,7 +77,7 @@ pwd && ls
 
 USER: EXECUTION RESULT of [execute_bash]:
 /workspace
-openhands@runtime:~/workspace$
+vibengineering@runtime:~/workspace$
 """,
         'run_server': """
 ASSISTANT:
@@ -126,8 +126,8 @@ Collecting click>=8.1.3
   Using cached click-8.1.7-py3-none-any.whl (97 kB)
 Collecting itsdangerous>=2.1.2
   Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
-Requirement already satisfied: Jinja2>=3.1.2 in /home/openhands/.local/lib/python3.10/site-packages (from flask) (3.1.3)
-Requirement already satisfied: MarkupSafe>=2.0 in /home/openhands/.local/lib/python3.10/site-packages (from Jinja2>=3.1.2->flask) (2.1.5)
+Requirement already satisfied: Jinja2>=3.1.2 in /home/vibengineering/.local/lib/python3.10/site-packages (from flask) (3.1.3)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/vibengineering/.local/lib/python3.10/site-packages (from Jinja2>=3.1.2->flask) (2.1.5)
 Installing collected packages: Werkzeug, itsdangerous, click, blinker, flask
 Successfully installed Werkzeug-3.0.2 blinker-1.7.0 click-8.1.7 flask-3.0.3 itsdangerous-2.2.0
 

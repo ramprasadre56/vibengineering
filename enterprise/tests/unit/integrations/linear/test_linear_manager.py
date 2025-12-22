@@ -17,8 +17,8 @@ from integrations.linear.linear_view import (
 )
 from integrations.models import Message, SourceType
 
-from openhands.integrations.service_types import ProviderType, Repository
-from openhands.server.types import LLMAuthenticationError, MissingSettingsError
+from vibengineering.integrations.service_types import ProviderType, Repository
+from vibengineering.server.types import LLMAuthenticationError, MissingSettingsError
 
 
 class TestLinearManagerInit:
@@ -293,13 +293,13 @@ class TestParseWebhook:
         assert job_context is not None
         assert job_context.issue_id == 'test_issue_id'
         assert job_context.issue_key == 'TEST-123'
-        assert job_context.user_msg == 'Please fix this @openhands'
+        assert job_context.user_msg == 'Please fix this @vibengineering'
         assert job_context.user_email == 'user@test.com'
         assert job_context.display_name == 'Test User'
         assert job_context.workspace_name == 'test-workspace'
 
     def test_parse_webhook_comment_without_mention(self, linear_manager):
-        """Test parsing comment without @openhands mention."""
+        """Test parsing comment without @vibengineering mention."""
         payload = {
             'action': 'create',
             'type': 'Comment',
@@ -320,8 +320,8 @@ class TestParseWebhook:
         job_context = linear_manager.parse_webhook(payload)
         assert job_context is None
 
-    def test_parse_webhook_issue_update_with_openhands_label(self, linear_manager):
-        """Test parsing issue update with openhands label."""
+    def test_parse_webhook_issue_update_with_vibengineering_label(self, linear_manager):
+        """Test parsing issue update with vibengineering label."""
         payload = {
             'action': 'update',
             'type': 'Issue',
@@ -330,7 +330,7 @@ class TestParseWebhook:
                 'identifier': 'TEST-123',
                 'labels': [
                     {'id': 'label1', 'name': 'bug'},
-                    {'id': 'label2', 'name': 'openhands'},
+                    {'id': 'label2', 'name': 'vibengineering'},
                 ],
                 'updatedFrom': {
                     'labelIds': []  # Label was not added previously
@@ -351,8 +351,8 @@ class TestParseWebhook:
         assert job_context.issue_key == 'TEST-123'
         assert job_context.user_msg == ''
 
-    def test_parse_webhook_issue_update_without_openhands_label(self, linear_manager):
-        """Test parsing issue update without openhands label."""
+    def test_parse_webhook_issue_update_without_vibengineering_label(self, linear_manager):
+        """Test parsing issue update without vibengineering label."""
         payload = {
             'action': 'update',
             'type': 'Issue',
@@ -374,7 +374,7 @@ class TestParseWebhook:
         assert job_context is None
 
     def test_parse_webhook_issue_update_label_previously_added(self, linear_manager):
-        """Test parsing issue update where openhands label was previously added."""
+        """Test parsing issue update where vibengineering label was previously added."""
         payload = {
             'action': 'update',
             'type': 'Issue',
@@ -382,7 +382,7 @@ class TestParseWebhook:
                 'id': 'test_issue_id',
                 'identifier': 'TEST-123',
                 'labels': [
-                    {'id': 'label2', 'name': 'openhands'},
+                    {'id': 'label2', 'name': 'vibengineering'},
                 ],
                 'updatedFrom': {
                     'labelIds': ['label2']  # Label was added previously
@@ -420,7 +420,7 @@ class TestParseWebhook:
             'action': 'create',
             'type': 'Comment',
             'data': {
-                'body': 'Please fix this @openhands',
+                'body': 'Please fix this @vibengineering',
                 'issue': {
                     'id': 'test_issue_id',
                     # Missing identifier

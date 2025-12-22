@@ -4,12 +4,12 @@ import { Typography } from "#/ui/typography";
 
 interface SystemMessageHeaderProps {
   agentClass: string | null;
-  openhandsVersion: string | null;
+  vibengineeringVersion: string | null;
 }
 
 export function SystemMessageHeader({
   agentClass,
-  openhandsVersion,
+  vibengineeringVersion,
 }: SystemMessageHeaderProps) {
   const { t } = useTranslation();
 
@@ -27,13 +27,13 @@ export function SystemMessageHeader({
             </Typography.Text>
           </div>
         )}
-        {openhandsVersion && (
+        {vibengineeringVersion && (
           <div className="text-sm">
             <Typography.Text className="font-semibold text-gray-300">
               {t("SYSTEM_MESSAGE_MODAL$OPENHANDS_VERSION")}
             </Typography.Text>{" "}
             <Typography.Text className="text-gray-100">
-              {openhandsVersion}
+              {vibengineeringVersion}
             </Typography.Text>
           </div>
         )}

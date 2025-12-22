@@ -7,10 +7,10 @@ from typing import Any, Protocol
 from jinja2 import Environment, FileSystemLoader
 from pydantic import BaseModel, SecretStr
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.microagent.microagent import BaseMicroagent
-from openhands.microagent.types import MicroagentContentResponse, MicroagentResponse
-from openhands.server.types import AppMode
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.microagent.microagent import BaseMicroagent
+from vibengineering.microagent.types import MicroagentContentResponse, MicroagentResponse
+from vibengineering.server.types import AppMode
 
 
 class TokenResponse(BaseModel):
@@ -88,7 +88,7 @@ class SuggestedTask(BaseModel):
         repo = self.repo
 
         env = Environment(
-            loader=FileSystemLoader('openhands/integrations/templates/suggested_task')
+            loader=FileSystemLoader('vibengineering/integrations/templates/suggested_task')
         )
 
         template = None
@@ -247,12 +247,12 @@ class BaseGitService(ABC):
         actual_repo_name = repository_name.split('/')[-1]
 
         # Check for special repository names that use a different structure
-        if actual_repo_name == '.openhands' or actual_repo_name == 'openhands-config':
-            # For repository name ".openhands", scan "microagents" folder
+        if actual_repo_name == '.vibengineering' or actual_repo_name == 'vibengineering-config':
+            # For repository name ".vibengineering", scan "microagents" folder
             return 'microagents'
         else:
-            # Default behavior: look for .openhands/microagents directory
-            return '.openhands/microagents'
+            # Default behavior: look for .vibengineering/microagents directory
+            return '.vibengineering/microagents'
 
     def _create_microagent_response(
         self, file_name: str, path: str

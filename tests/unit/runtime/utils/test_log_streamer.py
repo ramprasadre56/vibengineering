@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from openhands.runtime.utils.log_streamer import LogStreamer
+from vibengineering.runtime.utils.log_streamer import LogStreamer
 
 
 @pytest.fixture

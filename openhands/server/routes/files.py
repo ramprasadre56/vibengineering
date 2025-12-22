@@ -7,25 +7,25 @@ from pathspec import PathSpec
 from pathspec.patterns import GitWildMatchPattern
 from starlette.background import BackgroundTask
 
-from openhands.core.exceptions import AgentRuntimeUnavailableError
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.exceptions import AgentRuntimeUnavailableError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     FileReadAction,
 )
-from openhands.events.action.files import FileWriteAction
-from openhands.events.observation import (
+from vibengineering.events.action.files import FileWriteAction
+from vibengineering.events.observation import (
     ErrorObservation,
     FileReadObservation,
 )
-from openhands.runtime.base import Runtime
-from openhands.server.dependencies import get_dependencies
-from openhands.server.file_config import FILES_TO_IGNORE
-from openhands.server.files import POSTUploadFilesModel
-from openhands.server.session.conversation import ServerConversation
-from openhands.server.user_auth import get_user_id
-from openhands.server.utils import get_conversation, get_conversation_store
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.runtime.base import Runtime
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.file_config import FILES_TO_IGNORE
+from vibengineering.server.files import POSTUploadFilesModel
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.server.user_auth import get_user_id
+from vibengineering.server.utils import get_conversation, get_conversation_store
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.utils.async_utils import call_sync_from_async
 
 app = APIRouter(
     prefix='/api/conversations/{conversation_id}', dependencies=get_dependencies()

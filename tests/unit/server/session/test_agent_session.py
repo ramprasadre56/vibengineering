@@ -2,22 +2,22 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from openhands.controller.agent import Agent
-from openhands.controller.agent_controller import AgentController
-from openhands.controller.state.state import State
-from openhands.core.config import LLMConfig, OpenHandsConfig
-from openhands.core.config.agent_config import AgentConfig
-from openhands.events import EventStream, EventStreamSubscriber
-from openhands.integrations.service_types import ProviderType
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.llm.metrics import Metrics
-from openhands.memory.memory import Memory
-from openhands.runtime.impl.action_execution.action_execution_client import (
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.agent_controller import AgentController
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import LLMConfig, VibengineeringConfig
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.events import EventStream, EventStreamSubscriber
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.llm.metrics import Metrics
+from vibengineering.memory.memory import Memory
+from vibengineering.runtime.impl.action_execution.action_execution_client import (
     ActionExecutionClient,
 )
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.server.session.agent_session import AgentSession
-from openhands.storage.memory import InMemoryFileStore
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.server.session.agent_session import AgentSession
+from vibengineering.storage.memory import InMemoryFileStore
 
 # We'll use the DeprecatedState class from the main codebase
 
@@ -25,7 +25,7 @@ from openhands.storage.memory import InMemoryFileStore
 @pytest.fixture
 def mock_llm_registry():
     """Create a mock LLM registry that properly simulates LLM registration"""
-    config = OpenHandsConfig()
+    config = VibengineeringConfig()
     registry = LLMRegistry(config=config, agent_cls=None, retry_listener=None)
     return registry
 
@@ -125,21 +125,21 @@ async def test_agent_session_start_with_no_state(
     # Patch AgentController and State.restore_from_session to fail; patch Memory in AgentSession
     with (
         patch(
-            'openhands.server.session.agent_session.AgentController', SpyAgentController
+            'vibengineering.server.session.agent_session.AgentController', SpyAgentController
         ),
         patch(
-            'openhands.server.session.agent_session.EventStream',
+            'vibengineering.server.session.agent_session.EventStream',
             return_value=mock_event_stream,
         ),
         patch(
-            'openhands.controller.state.state.State.restore_from_session',
+            'vibengineering.controller.state.state.State.restore_from_session',
             side_effect=Exception('No state found'),
         ),
-        patch('openhands.server.session.agent_session.Memory', return_value=memory),
+        patch('vibengineering.server.session.agent_session.Memory', return_value=memory),
     ):
         await session.start(
             runtime_name='test-runtime',
-            config=OpenHandsConfig(),
+            config=VibengineeringConfig(),
             agent=mock_agent,
             max_iterations=10,
         )
@@ -226,21 +226,21 @@ async def test_agent_session_start_with_restored_state(
     # Patch AgentController and State.restore_from_session to succeed, patch Memory in AgentSession
     with (
         patch(
-            'openhands.server.session.agent_session.AgentController', SpyAgentController
+            'vibengineering.server.session.agent_session.AgentController', SpyAgentController
         ),
         patch(
-            'openhands.server.session.agent_session.EventStream',
+            'vibengineering.server.session.agent_session.EventStream',
             return_value=mock_event_stream,
         ),
         patch(
-            'openhands.controller.state.state.State.restore_from_session',
+            'vibengineering.controller.state.state.State.restore_from_session',
             return_value=mock_restored_state,
         ),
-        patch('openhands.server.session.agent_session.Memory', mock_memory),
+        patch('vibengineering.server.session.agent_session.Memory', mock_memory),
     ):
         await session.start(
             runtime_name='test-runtime',
-            config=OpenHandsConfig(),
+            config=VibengineeringConfig(),
             agent=mock_agent,
             max_iterations=10,
         )
@@ -307,18 +307,18 @@ async def test_metrics_centralization_via_conversation_stats(
     # Patch necessary components
     with (
         patch(
-            'openhands.server.session.agent_session.EventStream',
+            'vibengineering.server.session.agent_session.EventStream',
             return_value=mock_event_stream,
         ),
         patch(
-            'openhands.controller.state.state.State.restore_from_session',
+            'vibengineering.controller.state.state.State.restore_from_session',
             side_effect=Exception('No state found'),
         ),
-        patch('openhands.server.session.agent_session.Memory', return_value=memory),
+        patch('vibengineering.server.session.agent_session.Memory', return_value=memory),
     ):
         await session.start(
             runtime_name='test-runtime',
-            config=OpenHandsConfig(),
+            config=VibengineeringConfig(),
             agent=mock_agent,
             max_iterations=10,
         )
@@ -401,19 +401,19 @@ async def test_budget_control_flag_syncs_with_metrics(
     # Patch necessary components
     with (
         patch(
-            'openhands.server.session.agent_session.EventStream',
+            'vibengineering.server.session.agent_session.EventStream',
             return_value=mock_event_stream,
         ),
         patch(
-            'openhands.controller.state.state.State.restore_from_session',
+            'vibengineering.controller.state.state.State.restore_from_session',
             side_effect=Exception('No state found'),
         ),
-        patch('openhands.server.session.agent_session.Memory', return_value=memory),
+        patch('vibengineering.server.session.agent_session.Memory', return_value=memory),
     ):
         # Start the session with a budget limit
         await session.start(
             runtime_name='test-runtime',
-            config=OpenHandsConfig(),
+            config=VibengineeringConfig(),
             agent=mock_agent,
             max_iterations=10,
             max_budget_per_task=1.0,  # Set a budget limit

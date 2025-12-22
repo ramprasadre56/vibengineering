@@ -1,9 +1,9 @@
 from datetime import datetime
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.github.service.base import GitHubMixinBase
-from openhands.integrations.service_types import OwnerType, ProviderType, Repository
-from openhands.server.types import AppMode
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.github.service.base import GitHubMixinBase
+from vibengineering.integrations.service_types import OwnerType, ProviderType, Repository
+from vibengineering.server.types import AppMode
 
 
 class GitHubReposMixin(GitHubMixinBase):

@@ -7,7 +7,7 @@ import time
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
-    from openhands.security.analyzer import SecurityAnalyzer
+    from vibengineering.security.analyzer import SecurityAnalyzer
 
 from litellm.exceptions import (  # noqa
     APIConnectionError,
@@ -24,13 +24,13 @@ from litellm.exceptions import (  # noqa
     Timeout,
 )
 
-from openhands.controller.agent import Agent
-from openhands.controller.replay import ReplayManager
-from openhands.controller.state.state import State
-from openhands.controller.state.state_tracker import StateTracker
-from openhands.controller.stuck import StuckDetector
-from openhands.core.config import AgentConfig, LLMConfig
-from openhands.core.exceptions import (
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.replay import ReplayManager
+from vibengineering.controller.state.state import State
+from vibengineering.controller.state.state_tracker import StateTracker
+from vibengineering.controller.stuck import StuckDetector
+from vibengineering.core.config import AgentConfig, LLMConfig
+from vibengineering.core.exceptions import (
     AgentStuckInLoopError,
     FunctionCallNotExistsError,
     FunctionCallValidationError,
@@ -39,16 +39,16 @@ from openhands.core.exceptions import (
     LLMNoActionError,
     LLMResponseError,
 )
-from openhands.core.logger import LOG_ALL_EVENTS
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema import AgentState
-from openhands.events import (
+from vibengineering.core.logger import LOG_ALL_EVENTS
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema import AgentState
+from vibengineering.events import (
     EventSource,
     EventStream,
     EventStreamSubscriber,
     RecallType,
 )
-from openhands.events.action import (
+from vibengineering.events.action import (
     Action,
     ActionConfirmationStatus,
     ActionSecurityRisk,
@@ -66,13 +66,13 @@ from openhands.events.action import (
     SystemMessageAction,
     LoopRecoveryAction,
 )
-from openhands.events.action.agent import (
+from vibengineering.events.action.agent import (
     CondensationAction,
     CondensationRequestAction,
     RecallAction,
 )
-from openhands.events.event import Event
-from openhands.events.observation import (
+from vibengineering.events.event import Event
+from vibengineering.events.observation import (
     AgentDelegateObservation,
     AgentStateChangedObservation,
     ErrorObservation,
@@ -80,11 +80,11 @@ from openhands.events.observation import (
     Observation,
     LoopDetectionObservation,
 )
-from openhands.events.serialization.event import truncate_content
-from openhands.llm.metrics import Metrics
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.storage.files import FileStore
+from vibengineering.events.serialization.event import truncate_content
+from vibengineering.llm.metrics import Metrics
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.storage.files import FileStore
 
 # note: RESUME is only available on web GUI
 TRAFFIC_CONTROL_REMINDER = (
@@ -724,8 +724,8 @@ class AgentController:
     async def start_delegate(self, action: AgentDelegateAction) -> None:
         """Start a delegate agent to handle a subtask.
 
-        OpenHands is a multi-agentic system. A `task` is a conversation between
-        OpenHands (the whole system) and the user, which might involve one or more inputs
+        Vibengineering is a multi-agentic system. A `task` is a conversation between
+        Vibengineering (the whole system) and the user, which might involve one or more inputs
         from the user. It starts with an initial input (typically a task statement) from
         the user, and ends with either an `AgentFinishAction` initiated by the agent, a
         stop initiated by the user, or an error.
@@ -991,7 +991,7 @@ class AgentController:
                 if self.agent.config.cli_mode:
                     # TODO(refactor): this is not ideal to have CLI been an exception
                     # We should refactor agent controller to consider this in the future
-                    # See issue: https://github.com/OpenHands/OpenHands/issues/10464
+                    # See issue: https://github.com/Vibengineering/Vibengineering/issues/10464
                     action.confirmation_state = (  # type: ignore[union-attr]
                         ActionConfirmationStatus.AWAITING_CONFIRMATION
                     )

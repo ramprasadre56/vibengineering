@@ -2,11 +2,11 @@ from dataclasses import dataclass
 
 from fastapi import Request
 
-from openhands.app_server.errors import OpenHandsError
-from openhands.app_server.user.user_context import UserContext
-from openhands.app_server.user.user_models import UserInfo
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderType
-from openhands.sdk.secret import SecretSource
+from vibengineering.app_server.errors import VibengineeringError
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.app_server.user.user_models import UserInfo
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderType
+from vibengineering.sdk.secret import SecretSource
 
 
 @dataclass(frozen=True)
@@ -46,7 +46,7 @@ def as_admin(request: Request):
     handle security."""
     user_context = getattr(request.state, USER_CONTEXT_ATTR, None)
     if user_context not in (None, ADMIN):
-        raise OpenHandsError(
+        raise VibengineeringError(
             'Non admin context already present! '
             '(Do you need to move the as_admin dependency to the start of the args?)'
         )

@@ -1,9 +1,9 @@
-from openhands.app_server.user.user_context import UserContext
-from openhands.app_server.user.user_models import UserInfo
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.integrations.service_types import ProviderType
-from openhands.sdk.secret import SecretSource, StaticSecret
-from openhands.server.user_auth.user_auth import UserAuth
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.app_server.user.user_models import UserInfo
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.sdk.secret import SecretSource, StaticSecret
+from vibengineering.server.user_auth.user_auth import UserAuth
 
 
 class ResolverUserContext(UserContext):

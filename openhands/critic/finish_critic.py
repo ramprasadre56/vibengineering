@@ -1,6 +1,6 @@
-from openhands.critic.base import BaseCritic, CriticResult
-from openhands.events import Event
-from openhands.events.action import Action, AgentFinishAction
+from vibengineering.critic.base import BaseCritic, CriticResult
+from vibengineering.events import Event
+from vibengineering.events.action import Action, AgentFinishAction
 
 
 class AgentFinishedCritic(BaseCritic):

@@ -1,4 +1,4 @@
-"""Event Callback router for OpenHands Server."""
+"""Event Callback router for Vibengineering Server."""
 
 import asyncio
 import importlib
@@ -11,15 +11,15 @@ from fastapi.security import APIKeyHeader
 from jwt import InvalidTokenError
 from pydantic import SecretStr
 
-from openhands import tools  # type: ignore[attr-defined]
-from openhands.agent_server.models import ConversationInfo, Success
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+from vibengineering import tools  # type: ignore[attr-defined]
+from vibengineering.agent_server.models import ConversationInfo, Success
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
 )
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationInfo,
 )
-from openhands.app_server.config import (
+from vibengineering.app_server.config import (
     depends_app_conversation_info_service,
     depends_db_session,
     depends_event_service,
@@ -28,24 +28,24 @@ from openhands.app_server.config import (
     get_event_callback_service,
     get_global_config,
 )
-from openhands.app_server.errors import AuthError
-from openhands.app_server.event.event_service import EventService
-from openhands.app_server.sandbox.sandbox_models import SandboxInfo
-from openhands.app_server.sandbox.sandbox_service import SandboxService
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.services.jwt_service import JwtService
-from openhands.app_server.user.auth_user_context import AuthUserContext
-from openhands.app_server.user.specifiy_user_context import (
+from vibengineering.app_server.errors import AuthError
+from vibengineering.app_server.event.event_service import EventService
+from vibengineering.app_server.sandbox.sandbox_models import SandboxInfo
+from vibengineering.app_server.sandbox.sandbox_service import SandboxService
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.services.jwt_service import JwtService
+from vibengineering.app_server.user.auth_user_context import AuthUserContext
+from vibengineering.app_server.user.specifiy_user_context import (
     USER_CONTEXT_ATTR,
     SpecifyUserContext,
     as_admin,
 )
-from openhands.app_server.user.user_context import UserContext
-from openhands.integrations.provider import ProviderType
-from openhands.sdk import Event
-from openhands.sdk.event import ConversationStateUpdateEvent
-from openhands.server.user_auth.default_user_auth import DefaultUserAuth
-from openhands.server.user_auth.user_auth import (
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.integrations.provider import ProviderType
+from vibengineering.sdk import Event
+from vibengineering.sdk.event import ConversationStateUpdateEvent
+from vibengineering.server.user_auth.default_user_auth import DefaultUserAuth
+from vibengineering.server.user_auth.user_auth import (
     get_for_user as get_user_auth_for_user,
 )
 

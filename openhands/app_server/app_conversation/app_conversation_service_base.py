@@ -12,37 +12,37 @@ if TYPE_CHECKING:
 
 import base62
 
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AgentType,
     AppConversationStartTask,
     AppConversationStartTaskStatus,
 )
-from openhands.app_server.app_conversation.app_conversation_service import (
+from vibengineering.app_server.app_conversation.app_conversation_service import (
     AppConversationService,
 )
-from openhands.app_server.app_conversation.skill_loader import (
+from vibengineering.app_server.app_conversation.skill_loader import (
     load_global_skills,
     load_org_skills,
     load_repo_skills,
     load_sandbox_skills,
     merge_skills,
 )
-from openhands.app_server.sandbox.sandbox_models import SandboxInfo
-from openhands.app_server.user.user_context import UserContext
-from openhands.sdk import Agent
-from openhands.sdk.context.agent_context import AgentContext
-from openhands.sdk.context.condenser import LLMSummarizingCondenser
-from openhands.sdk.context.skills import load_user_skills
-from openhands.sdk.llm import LLM
-from openhands.sdk.security.analyzer import SecurityAnalyzerBase
-from openhands.sdk.security.confirmation_policy import (
+from vibengineering.app_server.sandbox.sandbox_models import SandboxInfo
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.sdk import Agent
+from vibengineering.sdk.context.agent_context import AgentContext
+from vibengineering.sdk.context.condenser import LLMSummarizingCondenser
+from vibengineering.sdk.context.skills import load_user_skills
+from vibengineering.sdk.llm import LLM
+from vibengineering.sdk.security.analyzer import SecurityAnalyzerBase
+from vibengineering.sdk.security.confirmation_policy import (
     AlwaysConfirm,
     ConfirmationPolicyBase,
     ConfirmRisky,
     NeverConfirm,
 )
-from openhands.sdk.security.llm_analyzer import LLMSecurityAnalyzer
-from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+from vibengineering.sdk.security.llm_analyzer import LLMSecurityAnalyzer
+from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
 
 _logger = logging.getLogger(__name__)
 PRE_COMMIT_HOOK = '.git/hooks/pre-commit'
@@ -84,9 +84,9 @@ class AppConversationServiceBase(AppConversationService, ABC):
             # Load skills from all sources
             sandbox_skills = load_sandbox_skills(sandbox)
             global_skills = load_global_skills()
-            # Load user skills from ~/.openhands/skills/ directory
+            # Load user skills from ~/.vibengineering/skills/ directory
             # Uses the SDK's load_user_skills() function which handles loading from
-            # ~/.openhands/skills/ and ~/.openhands/microagents/ (for backward compatibility)
+            # ~/.vibengineering/skills/ and ~/.vibengineering/microagents/ (for backward compatibility)
             try:
                 user_skills = load_user_skills()
                 _logger.info(
@@ -296,8 +296,8 @@ class AppConversationServiceBase(AppConversationService, ABC):
         else:
             # Generate a random branch name to avoid conflicts
             random_str = base62.encodebytes(os.urandom(16))
-            openhands_workspace_branch = f'openhands-workspace-{random_str}'
-            checkout_command = f'git checkout -b {openhands_workspace_branch}'
+            vibengineering_workspace_branch = f'vibengineering-workspace-{random_str}'
+            checkout_command = f'git checkout -b {vibengineering_workspace_branch}'
         git_dir = Path(workspace.working_dir) / dir_name
         result = await workspace.execute_command(checkout_command, git_dir)
         if result.exit_code:
@@ -307,8 +307,8 @@ class AppConversationServiceBase(AppConversationService, ABC):
         self,
         workspace: AsyncRemoteWorkspace,
     ):
-        """Run .openhands/setup.sh if it exists in the workspace or repository."""
-        setup_script = workspace.working_dir + '/.openhands/setup.sh'
+        """Run .vibengineering/setup.sh if it exists in the workspace or repository."""
+        setup_script = workspace.working_dir + '/.vibengineering/setup.sh'
 
         await workspace.execute_command(
             f'chmod +x {setup_script} && source {setup_script}', timeout=600
@@ -323,8 +323,8 @@ class AppConversationServiceBase(AppConversationService, ABC):
         self,
         workspace: AsyncRemoteWorkspace,
     ):
-        """Set up git hooks if .openhands/pre-commit.sh exists in the workspace or repository."""
-        command = 'mkdir -p .git/hooks && chmod +x .openhands/pre-commit.sh'
+        """Set up git hooks if .vibengineering/pre-commit.sh exists in the workspace or repository."""
+        command = 'mkdir -p .git/hooks && chmod +x .vibengineering/pre-commit.sh'
         result = await workspace.execute_command(command, workspace.working_dir)
         if result.exit_code:
             return
@@ -335,7 +335,7 @@ class AppConversationServiceBase(AppConversationService, ABC):
             if result.get('success'):
                 _logger.info('Preserving existing pre-commit hook')
                 # an existing pre-commit hook exists
-                if 'This hook was installed by OpenHands' not in temp_file.read():
+                if 'This hook was installed by Vibengineering' not in temp_file.read():
                     # Move the existing hook to pre-commit.local
                     command = (
                         f'mv {PRE_COMMIT_HOOK} {PRE_COMMIT_LOCAL} &&'

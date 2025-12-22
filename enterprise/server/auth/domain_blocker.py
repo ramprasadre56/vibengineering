@@ -1,6 +1,6 @@
 from server.auth.constants import BLOCKED_EMAIL_DOMAINS
 
-from openhands.core.logger import openhands_logger as logger
+from vibengineering.core.logger import vibengineering_logger as logger
 
 
 class DomainBlocker:

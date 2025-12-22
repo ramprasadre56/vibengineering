@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from openhands.events.observation import (
+from vibengineering.events.observation import (
     ErrorObservation,
     FileReadObservation,
     FileWriteObservation,

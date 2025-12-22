@@ -16,29 +16,29 @@ import ruamel.yaml
 from evaluation.utils.shared import (
     EvalMetadata,
     get_default_sandbox_config_for_eval,
-    get_openhands_config_for_eval,
+    get_vibengineering_config_for_eval,
     make_metadata,
 )
-from openhands.core.config import (
+from vibengineering.core.config import (
     LLMConfig,
-    OpenHandsConfig,
+    VibengineeringConfig,
     get_evaluation_parser,
-    load_openhands_config,
+    load_vibengineering_config,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.main import create_runtime
-from openhands.events.action import CmdRunAction
-from openhands.events.observation import CmdOutputObservation
-from openhands.runtime.base import Runtime
-from openhands.utils.async_utils import call_async_from_sync
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.main import create_runtime
+from vibengineering.events.action import CmdRunAction
+from vibengineering.events.observation import CmdOutputObservation
+from vibengineering.runtime.base import Runtime
+from vibengineering.utils.async_utils import call_async_from_sync
 
 
 def get_config(
     metadata: EvalMetadata,
-) -> OpenHandsConfig:
+) -> VibengineeringConfig:
     sandbox_config = get_default_sandbox_config_for_eval()
     sandbox_config.base_container_image = 'python:3.12-bookworm'
-    config = get_openhands_config_for_eval(
+    config = get_vibengineering_config_for_eval(
         metadata=metadata,
         runtime='docker',
         sandbox_config=sandbox_config,
@@ -49,7 +49,7 @@ def get_config(
     return config
 
 
-config = load_openhands_config()
+config = load_vibengineering_config()
 
 
 def load_bench_config():

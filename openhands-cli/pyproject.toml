@@ -3,12 +3,12 @@ build-backend = "hatchling.build"
 requires = [ "hatchling>=1.25" ]
 
 [project]
-name = "openhands"
+name = "vibengineering"
 version = "1.0.7"
-description = "OpenHands CLI - Terminal User Interface for OpenHands AI Agent"
+description = "Vibengineering CLI - Terminal User Interface for Vibengineering AI Agent"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [ { name = "OpenHands Team", email = "contact@all-hands.dev" } ]
+authors = [ { name = "Vibengineering Team", email = "contact@all-hands.dev" } ]
 requires-python = ">=3.12"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
@@ -18,8 +18,8 @@ classifiers = [
 # Using Git URLs for dependencies so installs from PyPI pull from GitHub
 # TODO: pin package versions once agent-sdk has published PyPI packages
 dependencies = [
-  "openhands-sdk==1.1",
-  "openhands-tools==1.1",
+  "vibengineering-sdk==1.1",
+  "vibengineering-tools==1.1",
   "prompt-toolkit>=3",
   "typer>=0.17.4",
 ]
@@ -91,5 +91,5 @@ ignore_missing_imports = true
 # UNCOMMENT TO USE EXACT COMMIT FROM AGENT-SDK
 
 # [tool.uv.sources]
-# openhands-sdk = { git = "https://github.com/OpenHands/agent-sdk.git", subdirectory = "openhands-sdk", rev = "7b695dc519084e75c482b34473e714845d6cef92" }
-# openhands-tools = { git = "https://github.com/OpenHands/agent-sdk.git", subdirectory = "openhands-tools", rev = "7b695dc519084e75c482b34473e714845d6cef92" }
+# vibengineering-sdk = { git = "https://github.com/Vibengineering/agent-sdk.git", subdirectory = "vibengineering-sdk", rev = "7b695dc519084e75c482b34473e714845d6cef92" }
+# vibengineering-tools = { git = "https://github.com/Vibengineering/agent-sdk.git", subdirectory = "vibengineering-tools", rev = "7b695dc519084e75c482b34473e714845d6cef92" }

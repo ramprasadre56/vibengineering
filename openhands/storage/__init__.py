@@ -2,14 +2,14 @@ import os
 
 import httpx
 
-from openhands.storage.batched_web_hook import BatchedWebHookFileStore
-from openhands.storage.files import FileStore
-from openhands.storage.google_cloud import GoogleCloudFileStore
-from openhands.storage.local import LocalFileStore
-from openhands.storage.memory import InMemoryFileStore
-from openhands.storage.s3 import S3FileStore
-from openhands.storage.web_hook import WebHookFileStore
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.storage.batched_web_hook import BatchedWebHookFileStore
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.google_cloud import GoogleCloudFileStore
+from vibengineering.storage.local import LocalFileStore
+from vibengineering.storage.memory import InMemoryFileStore
+from vibengineering.storage.s3 import S3FileStore
+from vibengineering.storage.web_hook import WebHookFileStore
+from vibengineering.utils.http_session import httpx_verify_option
 
 
 def get_file_store(

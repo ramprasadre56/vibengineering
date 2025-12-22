@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from openhands.core.config.condenser_config import (
+from vibengineering.core.config.condenser_config import (
     CondenserConfig,
     ConversationWindowCondenserConfig,
 )
-from openhands.core.config.extended_config import ExtendedConfig
-from openhands.core.config.model_routing_config import ModelRoutingConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.utils.import_utils import get_impl
+from vibengineering.core.config.extended_config import ExtendedConfig
+from vibengineering.core.config.model_routing_config import ModelRoutingConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.utils.import_utils import get_impl
 
 
 class AgentConfig(BaseModel):
@@ -18,7 +18,7 @@ class AgentConfig(BaseModel):
     llm_config: str | None = Field(default=None)
     """The name of the llm config to use. If specified, this will override global llm config."""
     classpath: str | None = Field(default=None)
-    """The classpath of the agent to use. To be used for custom agents that are not defined in the openhands.agenthub package."""
+    """The classpath of the agent to use. To be used for custom agents that are not defined in the vibengineering.agenthub package."""
     system_prompt_filename: str = Field(default='system_prompt.j2')
     """Filename of the system prompt template file within the agent's prompt directory. Defaults to 'system_prompt.j2'."""
     enable_browsing: bool = Field(default=True)
@@ -130,7 +130,7 @@ class AgentConfig(BaseModel):
                 merged = {**base_config.model_dump(), **overrides}
                 if merged.get('classpath'):
                     # if an explicit classpath is given, try to load it and look up its config model class
-                    from openhands.controller.agent import Agent
+                    from vibengineering.controller.agent import Agent
 
                     try:
                         agent_cls = get_impl(Agent, merged.get('classpath'))

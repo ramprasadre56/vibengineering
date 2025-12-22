@@ -4,7 +4,7 @@ import httpx
 from fastapi import Request
 from pydantic import BaseModel, Field
 
-from openhands.app_server.services.injector import Injector, InjectorState
+from vibengineering.app_server.services.injector import Injector, InjectorState
 
 HTTPX_CLIENT_ATTR = 'httpx_client'
 HTTPX_CLIENT_KEEP_OPEN_ATTR = 'httpx_client_keep_open'

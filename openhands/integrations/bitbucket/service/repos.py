@@ -2,9 +2,9 @@ import re
 from typing import Any
 from urllib.parse import urlparse
 
-from openhands.integrations.bitbucket.service.base import BitBucketMixinBase
-from openhands.integrations.service_types import Repository, SuggestedTask
-from openhands.server.types import AppMode
+from vibengineering.integrations.bitbucket.service.base import BitBucketMixinBase
+from vibengineering.integrations.service_types import Repository, SuggestedTask
+from vibengineering.server.types import AppMode
 
 
 class BitBucketReposMixin(BitBucketMixinBase):

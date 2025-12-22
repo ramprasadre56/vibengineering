@@ -7,23 +7,23 @@ from fastmcp.exceptions import ToolError
 from fastmcp.server.dependencies import get_http_request
 from pydantic import Field
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.azure_devops.azure_devops_service import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.azure_devops.azure_devops_service import (
     AzureDevOpsServiceImpl,
 )
-from openhands.integrations.bitbucket.bitbucket_service import BitBucketServiceImpl
-from openhands.integrations.github.github_service import GithubServiceImpl
-from openhands.integrations.gitlab.gitlab_service import GitLabServiceImpl
-from openhands.integrations.provider import ProviderToken
-from openhands.integrations.service_types import GitService, ProviderType
-from openhands.server.shared import ConversationStoreImpl, config, server_config
-from openhands.server.types import AppMode
-from openhands.server.user_auth import (
+from vibengineering.integrations.bitbucket.bitbucket_service import BitBucketServiceImpl
+from vibengineering.integrations.github.github_service import GithubServiceImpl
+from vibengineering.integrations.gitlab.gitlab_service import GitLabServiceImpl
+from vibengineering.integrations.provider import ProviderToken
+from vibengineering.integrations.service_types import GitService, ProviderType
+from vibengineering.server.shared import ConversationStoreImpl, config, server_config
+from vibengineering.server.types import AppMode
+from vibengineering.server.user_auth import (
     get_access_token,
     get_provider_tokens,
     get_user_id,
 )
-from openhands.storage.data_models.conversation_metadata import ConversationMetadata
+from vibengineering.storage.data_models.conversation_metadata import ConversationMetadata
 
 mcp_server = FastMCP('mcp', mask_error_details=True)
 
@@ -34,7 +34,7 @@ CONVERSATION_URL = HOST + '/conversations/{}'
 async def get_conversation_link(
     service: GitService, conversation_id: str, body: str
 ) -> str:
-    """Appends a followup link, in the PR body, to the OpenHands conversation that opened the PR"""
+    """Appends a followup link, in the PR body, to the Vibengineering conversation that opened the PR"""
     if server_config.app_mode != AppMode.SAAS:
         return body
 
@@ -98,11 +98,11 @@ async def create_pr(
     ] = None,
 ) -> str:
     """Open a PR in GitHub"""
-    logger.info('Calling OpenHands MCP create_pr')
+    logger.info('Calling Vibengineering MCP create_pr')
 
     request = get_http_request()
     headers = request.headers
-    conversation_id = headers.get('X-OpenHands-ServerConversation-ID', None)
+    conversation_id = headers.get('X-Vibengineering-ServerConversation-ID', None)
 
     provider_tokens = await get_provider_tokens(request)
     access_token = await get_access_token(request)
@@ -171,11 +171,11 @@ async def create_mr(
     ] = None,
 ) -> str:
     """Open a MR in GitLab"""
-    logger.info('Calling OpenHands MCP create_mr')
+    logger.info('Calling Vibengineering MCP create_mr')
 
     request = get_http_request()
     headers = request.headers
-    conversation_id = headers.get('X-OpenHands-ServerConversation-ID', None)
+    conversation_id = headers.get('X-Vibengineering-ServerConversation-ID', None)
 
     provider_tokens = await get_provider_tokens(request)
     access_token = await get_access_token(request)
@@ -238,11 +238,11 @@ async def create_bitbucket_pr(
     description: Annotated[str | None, Field(description='PR description')],
 ) -> str:
     """Open a PR in Bitbucket"""
-    logger.info('Calling OpenHands MCP create_bitbucket_pr')
+    logger.info('Calling Vibengineering MCP create_bitbucket_pr')
 
     request = get_http_request()
     headers = request.headers
-    conversation_id = headers.get('X-OpenHands-ServerConversation-ID', None)
+    conversation_id = headers.get('X-Vibengineering-ServerConversation-ID', None)
 
     provider_tokens = await get_provider_tokens(request)
     access_token = await get_access_token(request)
@@ -305,11 +305,11 @@ async def create_azure_devops_pr(
     description: Annotated[str | None, Field(description='PR description')],
 ) -> str:
     """Open a PR in Azure DevOps"""
-    logger.info('Calling OpenHands MCP create_azure_devops_pr')
+    logger.info('Calling Vibengineering MCP create_azure_devops_pr')
 
     request = get_http_request()
     headers = request.headers
-    conversation_id = headers.get('X-OpenHands-ServerConversation-ID', None)
+    conversation_id = headers.get('X-Vibengineering-ServerConversation-ID', None)
 
     provider_tokens = await get_provider_tokens(request)
     access_token = await get_access_token(request)

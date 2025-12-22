@@ -35,7 +35,7 @@ MAX_ITER=100
 
 # ===== Run inference =====
 source "evaluation/utils/version_control.sh"
-get_openhands_version
+get_vibengineering_version
 
 echo "OPENHANDS_VERSION: $OPENHANDS_VERSION"
 echo "MODEL_CONFIG: $MODEL_CONFIG"

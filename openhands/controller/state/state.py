@@ -7,23 +7,23 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
-import openhands
-from openhands.controller.state.control_flags import (
+import vibengineering
+from vibengineering.controller.state.control_flags import (
     BudgetControlFlag,
     IterationControlFlag,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema import AgentState
-from openhands.events.action import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema import AgentState
+from vibengineering.events.action import (
     MessageAction,
 )
-from openhands.events.action.agent import AgentFinishAction
-from openhands.events.event import Event, EventSource
-from openhands.llm.metrics import Metrics
-from openhands.memory.view import View
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.storage.files import FileStore
-from openhands.storage.locations import get_conversation_agent_state_filename
+from vibengineering.events.action.agent import AgentFinishAction
+from vibengineering.events.event import Event, EventSource
+from vibengineering.llm.metrics import Metrics
+from vibengineering.memory.view import View
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.locations import get_conversation_agent_state_filename
 
 RESUMABLE_STATES = [
     AgentState.RUNNING,
@@ -47,7 +47,7 @@ class TrafficControlState(str, Enum):
 
 @dataclass
 class State:
-    """Represents the running state of an agent in the OpenHands system, saving data of its operation and memory.
+    """Represents the running state of an agent in the Vibengineering system, saving data of its operation and memory.
 
     - Multi-agent/delegate state:
       - store the task (conversation between the agent and the user)
@@ -273,13 +273,13 @@ class State:
     def to_llm_metadata(self, model_name: str, agent_name: str) -> dict:
         metadata = {
             'session_id': self.session_id,
-            'trace_version': openhands.__version__,
+            'trace_version': vibengineering.__version__,
             'trace_user_id': self.user_id,
             'tags': [
                 f'model:{model_name}',
                 f'agent:{agent_name}',
                 f'web_host:{os.environ.get("WEB_HOST", "unspecified")}',
-                f'openhands_version:{openhands.__version__}',
+                f'vibengineering_version:{vibengineering.__version__}',
             ],
         }
         return metadata

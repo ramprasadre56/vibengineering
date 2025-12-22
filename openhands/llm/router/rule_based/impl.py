@@ -1,9 +1,9 @@
-from openhands.core.config import AgentConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.message import Message
-from openhands.llm.llm import LLM
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.llm.router.base import ROUTER_LLM_REGISTRY, RouterLLM
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.message import Message
+from vibengineering.llm.llm import LLM
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.llm.router.base import ROUTER_LLM_REGISTRY, RouterLLM
 
 
 class MultimodalRouter(RouterLLM):

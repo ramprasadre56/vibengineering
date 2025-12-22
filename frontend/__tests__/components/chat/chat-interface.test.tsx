@@ -22,7 +22,7 @@ import { useOptimisticUserMessageStore } from "#/stores/optimistic-user-message-
 import { useConfig } from "#/hooks/query/use-config";
 import { useGetTrajectory } from "#/hooks/mutation/use-get-trajectory";
 import { useUnifiedUploadFiles } from "#/hooks/mutation/use-unified-upload-files";
-import { OpenHandsAction } from "#/types/core/actions";
+import { VibengineeringAction } from "#/types/core/actions";
 import { useEventStore } from "#/stores/use-event-store";
 
 vi.mock("#/context/ws-client-provider");
@@ -143,14 +143,14 @@ describe("ChatInterface - Chat Suggestions", () => {
   });
 
   test("should show chat suggestions when there are only environment events", () => {
-    const environmentEvent: OpenHandsAction = {
+    const environmentEvent: VibengineeringAction = {
       id: 1,
       source: "environment",
       action: "system",
       args: {
-        content: "source .openhands/setup.sh",
+        content: "source .vibengineering/setup.sh",
         tools: null,
-        openhands_version: null,
+        vibengineering_version: null,
         agent_class: null,
       },
       message: "Running setup script",
@@ -170,7 +170,7 @@ describe("ChatInterface - Chat Suggestions", () => {
   });
 
   test("should hide chat suggestions when there is a user message", () => {
-    const mockUserEvent: OpenHandsAction = {
+    const mockUserEvent: VibengineeringAction = {
       id: 1,
       source: "user",
       action: "message",

@@ -3,24 +3,24 @@ from typing import Any, ClassVar
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
-from openhands.core import logger
-from openhands.core.config.agent_config import AgentConfig
-from openhands.core.config.cli_config import CLIConfig
-from openhands.core.config.config_utils import (
+from vibengineering.core import logger
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.core.config.cli_config import CLIConfig
+from vibengineering.core.config.config_utils import (
     DEFAULT_WORKSPACE_MOUNT_PATH_IN_SANDBOX,
     OH_DEFAULT_AGENT,
     OH_MAX_ITERATIONS,
     model_defaults_to_dict,
 )
-from openhands.core.config.extended_config import ExtendedConfig
-from openhands.core.config.kubernetes_config import KubernetesConfig
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.config.mcp_config import MCPConfig
-from openhands.core.config.sandbox_config import SandboxConfig
-from openhands.core.config.security_config import SecurityConfig
+from vibengineering.core.config.extended_config import ExtendedConfig
+from vibengineering.core.config.kubernetes_config import KubernetesConfig
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.config.mcp_config import MCPConfig
+from vibengineering.core.config.sandbox_config import SandboxConfig
+from vibengineering.core.config.security_config import SecurityConfig
 
 
-class OpenHandsConfig(BaseModel):
+class VibengineeringConfig(BaseModel):
     """Configuration for the app.
 
     Attributes:
@@ -46,7 +46,7 @@ class OpenHandsConfig(BaseModel):
         workspace_mount_path_in_sandbox (deprecated): Path to mount the workspace in sandbox. Defaults to `/workspace`.
         workspace_mount_rewrite (deprecated): Path to rewrite the workspace mount path.
         cache_dir: Path to cache directory. Defaults to `/tmp/cache`.
-        run_as_openhands: Whether to run as openhands.
+        run_as_vibengineering: Whether to run as vibengineering.
         max_iterations: Maximum number of iterations allowed.
         max_budget_per_task: Maximum budget per task, agent stops if exceeded.
         disable_color: Whether to disable terminal colors. For terminals that don't support color.
@@ -56,7 +56,7 @@ class OpenHandsConfig(BaseModel):
         file_uploads_allowed_extensions: Allowed file extensions. `['.*']` allows all.
         cli_multiline_input: Whether to enable multiline input in CLI. When disabled,
             input is read line by line. When enabled, input continues until /exit command.
-        mcp_host: Host for OpenHands' default MCP server
+        mcp_host: Host for Vibengineering' default MCP server
         mcp: MCP configuration settings.
         git_user_name: Git user name for commits made by the agent.
         git_user_email: Git user email for commits made by the agent.
@@ -70,7 +70,7 @@ class OpenHandsConfig(BaseModel):
     extended: ExtendedConfig = Field(default_factory=lambda: ExtendedConfig({}))
     runtime: str = Field(default='docker')
     file_store: str = Field(default='local')
-    file_store_path: str = Field(default='~/.openhands')
+    file_store_path: str = Field(default='~/.vibengineering')
     file_store_web_hook_url: str | None = Field(default=None)
     file_store_web_hook_headers: dict | None = Field(default=None)
     file_store_web_hook_batch: bool = Field(default=False)
@@ -94,7 +94,7 @@ class OpenHandsConfig(BaseModel):
     # End of deprecated parameters
 
     cache_dir: str = Field(default='/tmp/cache')
-    run_as_openhands: bool = Field(default=True)
+    run_as_vibengineering: bool = Field(default=True)
     max_iterations: int = Field(default=OH_MAX_ITERATIONS)
     max_budget_per_task: float | None = Field(default=None)
     init_git_in_empty_workspace: bool = Field(default=False)
@@ -121,10 +121,10 @@ class OpenHandsConfig(BaseModel):
     kubernetes: KubernetesConfig = Field(default_factory=KubernetesConfig)
     cli: CLIConfig = Field(default_factory=CLIConfig)
     git_user_name: str = Field(
-        default='openhands', description='Git user name for commits made by the agent'
+        default='vibengineering', description='Git user name for commits made by the agent'
     )
     git_user_email: str = Field(
-        default='openhands@all-hands.dev',
+        default='vibengineering@all-hands.dev',
         description='Git user email for commits made by the agent',
     )
 
@@ -137,7 +137,7 @@ class OpenHandsConfig(BaseModel):
         if name in self.llms:
             return self.llms[name]
         if name is not None and name != 'llm':
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'llm config group {name} not found, using default config'
             )
         if 'llm' not in self.llms:
@@ -179,5 +179,5 @@ class OpenHandsConfig(BaseModel):
         """Post-initialization hook, called when the instance is created with only default values."""
         super().model_post_init(__context)
 
-        if not OpenHandsConfig.defaults_dict:  # Only set defaults_dict if it's empty
-            OpenHandsConfig.defaults_dict = model_defaults_to_dict(self)
+        if not VibengineeringConfig.defaults_dict:  # Only set defaults_dict if it's empty
+            VibengineeringConfig.defaults_dict = model_defaults_to_dict(self)

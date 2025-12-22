@@ -4,27 +4,27 @@ import tempfile
 from abc import ABC, abstractmethod
 from typing import Any
 
-from openhands_aci.utils.diff import get_diff  # type: ignore
+from vibengineering_aci.utils.diff import get_diff  # type: ignore
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     FileEditAction,
     FileReadAction,
     FileWriteAction,
     IPythonRunCellAction,
 )
-from openhands.events.observation import (
+from vibengineering.events.observation import (
     ErrorObservation,
     FileEditObservation,
     FileReadObservation,
     FileWriteObservation,
     Observation,
 )
-from openhands.linter import DefaultLinter
-from openhands.llm.llm import LLM
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.utils.chunk_localizer import Chunk, get_top_k_chunk_matches
+from vibengineering.linter import DefaultLinter
+from vibengineering.llm.llm import LLM
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.utils.chunk_localizer import Chunk, get_top_k_chunk_matches
 
 USER_MSG = """
 Code changes will be provided in the form of a draft. You will need to apply the draft to the original code.
@@ -108,7 +108,7 @@ def get_new_file_contents(
 
 
 class FileEditRuntimeInterface(ABC):
-    config: OpenHandsConfig
+    config: VibengineeringConfig
 
     @abstractmethod
     def read(self, action: FileReadAction) -> Observation:
@@ -407,9 +407,9 @@ class FileEditRuntimeMixin(FileEditRuntimeInterface):
     def correct_edit(
         self, file_content: str, error_obs: ErrorObservation, retry_num: int = 0
     ) -> Observation:
-        import openhands.agenthub.codeact_agent.function_calling as codeact_function_calling
-        from openhands.agenthub.codeact_agent.tools import LLMBasedFileEditTool
-        from openhands.llm.llm_utils import check_tools
+        import vibengineering.agenthub.codeact_agent.function_calling as codeact_function_calling
+        from vibengineering.agenthub.codeact_agent.tools import LLMBasedFileEditTool
+        from vibengineering.llm.llm_utils import check_tools
 
         _retry_num = retry_num + 1
         if self.check_retry_num(_retry_num):

@@ -1,27 +1,27 @@
-"""Utility for converting OpenHands events to OpenAI message format."""
+"""Utility for converting Vibengineering events to OpenAI message format."""
 
 from typing import Any
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.message import MessageAction, SystemMessageAction
-from openhands.events.event import EventSource
-from openhands.events.observation.browse import BrowserOutputObservation
-from openhands.events.observation.commands import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.message import MessageAction, SystemMessageAction
+from vibengineering.events.event import EventSource
+from vibengineering.events.observation.browse import BrowserOutputObservation
+from vibengineering.events.observation.commands import (
     CmdOutputObservation,
     IPythonRunCellObservation,
 )
-from openhands.events.observation.file_download import FileDownloadObservation
-from openhands.events.observation.files import (
+from vibengineering.events.observation.file_download import FileDownloadObservation
+from vibengineering.events.observation.files import (
     FileEditObservation,
     FileReadObservation,
     FileWriteObservation,
 )
-from openhands.events.observation.mcp import MCPObservation
-from openhands.events.observation.observation import Observation
+from vibengineering.events.observation.mcp import MCPObservation
+from vibengineering.events.observation.observation import Observation
 
 
 def convert_events_to_openai_messages(events: list[Any]) -> list[dict[str, Any]]:
-    """Convert OpenHands events to OpenAI message format for LLM APIs."""
+    """Convert Vibengineering events to OpenAI message format for LLM APIs."""
     openai_messages = []
 
     logger.info(f'Converting {len(events)} events to OpenAI messages')

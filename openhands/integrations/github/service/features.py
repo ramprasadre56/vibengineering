@@ -1,12 +1,12 @@
 import base64
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.github.queries import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.github.queries import (
     suggested_task_issue_graphql_query,
     suggested_task_pr_graphql_query,
 )
-from openhands.integrations.github.service.base import GitHubMixinBase
-from openhands.integrations.service_types import (
+from vibengineering.integrations.github.service.base import GitHubMixinBase
+from vibengineering.integrations.service_types import (
     MicroagentContentResponse,
     ProviderType,
     SuggestedTask,

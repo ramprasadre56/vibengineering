@@ -1,6 +1,6 @@
 # VSCode Extension Development
 
-This document provides instructions for developing and contributing to the OpenHands VSCode extension.
+This document provides instructions for developing and contributing to the Vibengineering VSCode extension.
 
 ## Setup
 
@@ -12,7 +12,7 @@ npm install
 
 ## Building the Extension
 
-The VSCode extension is automatically built during the main OpenHands `pip install` process. However, you can also build it manually.
+The VSCode extension is automatically built during the main Vibengineering `pip install` process. However, you can also build it manually.
 
 - **Package the extension:** This creates a `.vsix` file that can be installed in VSCode.
   ```bash
@@ -45,13 +45,13 @@ We use ESLint, Prettier, and TypeScript for code quality.
 
 ## Releasing a New Version
 
-The extension has its own version number and is released independently of the main OpenHands application. The release process is automated via the `vscode-extension-build.yml` GitHub Actions workflow and is triggered by pushing a specially formatted Git tag.
+The extension has its own version number and is released independently of the main Vibengineering application. The release process is automated via the `vscode-extension-build.yml` GitHub Actions workflow and is triggered by pushing a specially formatted Git tag.
 
 ### 1. Update the Version Number
 
 Before creating a release, you must first bump the version number in the extension's `package.json` file.
 
-1.  Open `openhands/integrations/vscode/package.json`.
+1.  Open `vibengineering/integrations/vscode/package.json`.
 2.  Find the `"version"` field and update it according to [Semantic Versioning](https://semver.org/) (e.g., from `"0.0.1"` to `"0.0.2"`).
 
 ### 2. Commit the Version Bump
@@ -59,7 +59,7 @@ Before creating a release, you must first bump the version number in the extensi
 Commit the change to `package.json` with a clear commit message.
 
 ```bash
-git add openhands/integrations/vscode/package.json
+git add vibengineering/integrations/vscode/package.json
 git commit -m "chore(vscode): bump version to 0.0.2"
 ```
 
@@ -89,7 +89,7 @@ Pushing the tag will automatically trigger the `VSCode Extension CI` workflow. T
 2.  Create a new **draft release** on GitHub with the `.vsix` file attached as an asset.
 
 To finalize the release:
-1.  Go to the "Releases" page of the OpenHands repository on GitHub.
+1.  Go to the "Releases" page of the Vibengineering repository on GitHub.
 2.  Find the new draft release (e.g., `ext-v0.0.2`).
 3.  Click "Edit" to write the release notes, describing the new features and bug fixes.
 4.  Click the **"Publish release"** button.

@@ -5,29 +5,29 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from openhands.agent_server.models import SendMessageRequest, StartConversationRequest
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.agent_server.models import SendMessageRequest, StartConversationRequest
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AgentType,
     AppConversationStartRequest,
 )
-from openhands.app_server.app_conversation.live_status_app_conversation_service import (
+from vibengineering.app_server.app_conversation.live_status_app_conversation_service import (
     LiveStatusAppConversationService,
 )
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     ExposedUrl,
     SandboxInfo,
     SandboxStatus,
 )
-from openhands.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
-from openhands.app_server.user.user_context import UserContext
-from openhands.integrations.provider import ProviderType
-from openhands.sdk import Agent
-from openhands.sdk.llm import LLM
-from openhands.sdk.secret import LookupSecret, StaticSecret
-from openhands.sdk.workspace import LocalWorkspace
-from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
-from openhands.server.types import AppMode
+from vibengineering.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.integrations.provider import ProviderType
+from vibengineering.sdk import Agent
+from vibengineering.sdk.llm import LLM
+from vibengineering.sdk.secret import LookupSecret, StaticSecret
+from vibengineering.sdk.workspace import LocalWorkspace
+from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+from vibengineering.server.types import AppMode
 
 
 class TestLiveStatusAppConversationService:
@@ -61,7 +61,7 @@ class TestLiveStatusAppConversationService:
             sandbox_startup_poll_frequency=1,
             httpx_client=self.mock_httpx_client,
             web_url='https://test.example.com',
-            openhands_provider_base_url='https://provider.example.com',
+            vibengineering_provider_base_url='https://provider.example.com',
             access_token_hard_timeout=None,
             app_mode='test',
             keycloak_auth_cookie=None,
@@ -106,7 +106,7 @@ class TestLiveStatusAppConversationService:
         # Arrange
         from pydantic import SecretStr
 
-        from openhands.integrations.provider import ProviderToken
+        from vibengineering.integrations.provider import ProviderToken
 
         base_secrets = {}
         self.mock_user_context.get_secrets.return_value = base_secrets
@@ -144,7 +144,7 @@ class TestLiveStatusAppConversationService:
         # Arrange
         from pydantic import SecretStr
 
-        from openhands.integrations.provider import ProviderToken
+        from vibengineering.integrations.provider import ProviderToken
 
         self.service.app_mode = 'saas'
         self.service.keycloak_auth_cookie = 'test_cookie'
@@ -176,7 +176,7 @@ class TestLiveStatusAppConversationService:
         # Arrange
         from pydantic import SecretStr
 
-        from openhands.integrations.provider import ProviderToken
+        from vibengineering.integrations.provider import ProviderToken
 
         self.service.web_url = None
         base_secrets = {}
@@ -208,7 +208,7 @@ class TestLiveStatusAppConversationService:
         # Arrange
         from pydantic import SecretStr
 
-        from openhands.integrations.provider import ProviderToken
+        from vibengineering.integrations.provider import ProviderToken
 
         self.service.web_url = None
         base_secrets = {}
@@ -261,10 +261,10 @@ class TestLiveStatusAppConversationService:
         )
 
     @pytest.mark.asyncio
-    async def test_configure_llm_and_mcp_openhands_model_prefers_user_base_url(self):
-        """openhands/* model uses user.llm_base_url when provided."""
+    async def test_configure_llm_and_mcp_vibengineering_model_prefers_user_base_url(self):
+        """vibengineering/* model uses user.llm_base_url when provided."""
         # Arrange
-        self.mock_user.llm_model = 'openhands/special'
+        self.mock_user.llm_model = 'vibengineering/special'
         self.mock_user.llm_base_url = 'https://user-llm.example.com'
         self.mock_user_context.get_mcp_api_key.return_value = None
 
@@ -277,10 +277,10 @@ class TestLiveStatusAppConversationService:
         assert llm.base_url == 'https://user-llm.example.com'
 
     @pytest.mark.asyncio
-    async def test_configure_llm_and_mcp_openhands_model_uses_provider_default(self):
-        """openhands/* model falls back to configured provider base URL."""
+    async def test_configure_llm_and_mcp_vibengineering_model_uses_provider_default(self):
+        """vibengineering/* model falls back to configured provider base URL."""
         # Arrange
-        self.mock_user.llm_model = 'openhands/default'
+        self.mock_user.llm_model = 'vibengineering/default'
         self.mock_user.llm_base_url = None
         self.mock_user_context.get_mcp_api_key.return_value = None
 
@@ -293,12 +293,12 @@ class TestLiveStatusAppConversationService:
         assert llm.base_url == 'https://provider.example.com'
 
     @pytest.mark.asyncio
-    async def test_configure_llm_and_mcp_openhands_model_no_base_urls(self):
-        """openhands/* model sets base_url to None when no sources available."""
+    async def test_configure_llm_and_mcp_vibengineering_model_no_base_urls(self):
+        """vibengineering/* model sets base_url to None when no sources available."""
         # Arrange
-        self.mock_user.llm_model = 'openhands/default'
+        self.mock_user.llm_model = 'vibengineering/default'
         self.mock_user.llm_base_url = None
-        self.service.openhands_provider_base_url = None
+        self.service.vibengineering_provider_base_url = None
         self.mock_user_context.get_mcp_api_key.return_value = None
 
         # Act
@@ -310,12 +310,12 @@ class TestLiveStatusAppConversationService:
         assert llm.base_url == 'https://llm-proxy.app.all-hands.dev/'
 
     @pytest.mark.asyncio
-    async def test_configure_llm_and_mcp_non_openhands_model_ignores_provider(self):
-        """Non-openhands model ignores provider base URL and uses user base URL."""
+    async def test_configure_llm_and_mcp_non_vibengineering_model_ignores_provider(self):
+        """Non-vibengineering model ignores provider base URL and uses user base URL."""
         # Arrange
         self.mock_user.llm_model = 'gpt-4'
         self.mock_user.llm_base_url = 'https://user-llm.example.com'
-        self.service.openhands_provider_base_url = 'https://provider.example.com'
+        self.service.vibengineering_provider_base_url = 'https://provider.example.com'
         self.mock_user_context.get_mcp_api_key.return_value = None
 
         # Act
@@ -549,13 +549,13 @@ class TestLiveStatusAppConversationService:
         )
 
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.get_planning_tools'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.get_planning_tools'
     )
     @patch(
-        'openhands.app_server.app_conversation.app_conversation_service_base.AppConversationServiceBase._create_condenser'
+        'vibengineering.app_server.app_conversation.app_conversation_service_base.AppConversationServiceBase._create_condenser'
     )
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.format_plan_structure'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.format_plan_structure'
     )
     def test_create_agent_with_context_planning_agent(
         self, mock_format_plan, mock_create_condenser, mock_get_tools
@@ -573,7 +573,7 @@ class TestLiveStatusAppConversationService:
 
         # Act
         with patch(
-            'openhands.app_server.app_conversation.live_status_app_conversation_service.Agent'
+            'vibengineering.app_server.app_conversation.live_status_app_conversation_service.Agent'
         ) as mock_agent_class:
             mock_agent_instance = Mock()
             mock_agent_instance.model_copy.return_value = mock_agent_instance
@@ -604,10 +604,10 @@ class TestLiveStatusAppConversationService:
             )
 
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.get_default_tools'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.get_default_tools'
     )
     @patch(
-        'openhands.app_server.app_conversation.app_conversation_service_base.AppConversationServiceBase._create_condenser'
+        'vibengineering.app_server.app_conversation.app_conversation_service_base.AppConversationServiceBase._create_condenser'
     )
     def test_create_agent_with_context_default_agent(
         self, mock_create_condenser, mock_get_tools
@@ -623,7 +623,7 @@ class TestLiveStatusAppConversationService:
 
         # Act
         with patch(
-            'openhands.app_server.app_conversation.live_status_app_conversation_service.Agent'
+            'vibengineering.app_server.app_conversation.live_status_app_conversation_service.Agent'
         ) as mock_agent_class:
             mock_agent_instance = Mock()
             mock_agent_instance.model_copy.return_value = mock_agent_instance
@@ -651,7 +651,7 @@ class TestLiveStatusAppConversationService:
 
     @pytest.mark.asyncio
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.ExperimentManagerImpl'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.ExperimentManagerImpl'
     )
     async def test_finalize_conversation_request_with_skills(
         self, mock_experiment_manager
@@ -710,7 +710,7 @@ class TestLiveStatusAppConversationService:
 
     @pytest.mark.asyncio
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.ExperimentManagerImpl'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.ExperimentManagerImpl'
     )
     async def test_finalize_conversation_request_without_skills(
         self, mock_experiment_manager
@@ -748,7 +748,7 @@ class TestLiveStatusAppConversationService:
 
     @pytest.mark.asyncio
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.ExperimentManagerImpl'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.ExperimentManagerImpl'
     )
     async def test_finalize_conversation_request_skills_loading_fails(
         self, mock_experiment_manager
@@ -772,7 +772,7 @@ class TestLiveStatusAppConversationService:
 
         # Act
         with patch(
-            'openhands.app_server.app_conversation.live_status_app_conversation_service._logger'
+            'vibengineering.app_server.app_conversation.live_status_app_conversation_service._logger'
         ) as mock_logger:
             result = await self.service._finalize_conversation_request(
                 mock_agent,
@@ -853,10 +853,10 @@ class TestLiveStatusAppConversationService:
 
     @pytest.mark.asyncio
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.AsyncRemoteWorkspace'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.AsyncRemoteWorkspace'
     )
     @patch(
-        'openhands.app_server.app_conversation.live_status_app_conversation_service.ConversationInfo'
+        'vibengineering.app_server.app_conversation.live_status_app_conversation_service.ConversationInfo'
     )
     async def test_start_app_conversation_default_title_uses_first_five_characters(
         self, mock_conversation_info_class, mock_remote_workspace_class
@@ -959,7 +959,7 @@ class TestLiveStatusAppConversationService:
         """Test _configure_llm_and_mcp merges custom SSE servers with UUID-based names."""
         # Arrange
 
-        from openhands.core.config.mcp_config import MCPConfig, MCPSSEServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPSSEServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             sse_servers=[
@@ -1002,7 +1002,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_with_custom_shttp_servers(self):
         """Test _configure_llm_and_mcp merges custom SHTTP servers with timeout."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig, MCPSHTTPServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPSHTTPServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             shttp_servers=[
@@ -1038,7 +1038,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_with_custom_stdio_servers(self):
         """Test _configure_llm_and_mcp merges custom STDIO servers with explicit names."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             stdio_servers=[
@@ -1074,7 +1074,7 @@ class TestLiveStatusAppConversationService:
         # Arrange
         from pydantic import SecretStr
 
-        from openhands.core.config.mcp_config import (
+        from vibengineering.core.config.mcp_config import (
             MCPConfig,
             MCPSSEServerConfig,
             MCPStdioServerConfig,
@@ -1159,7 +1159,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_empty_custom_config(self):
         """Test _configure_llm_and_mcp handles empty custom MCP config."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig
+        from vibengineering.core.config.mcp_config import MCPConfig
 
         self.mock_user.mcp_config = MCPConfig(
             sse_servers=[], stdio_servers=[], shttp_servers=[]
@@ -1181,7 +1181,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_sse_server_without_api_key(self):
         """Test _configure_llm_and_mcp handles SSE servers without API keys."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig, MCPSSEServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPSSEServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             sse_servers=[MCPSSEServerConfig(url='https://public.com/sse')]
@@ -1208,7 +1208,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_shttp_server_without_timeout(self):
         """Test _configure_llm_and_mcp handles SHTTP servers without timeout."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig, MCPSHTTPServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPSHTTPServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             shttp_servers=[MCPSHTTPServerConfig(url='https://example.com/mcp')]
@@ -1233,7 +1233,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_stdio_server_without_env(self):
         """Test _configure_llm_and_mcp handles STDIO servers without environment variables."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             stdio_servers=[
@@ -1263,7 +1263,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_multiple_servers_same_type(self):
         """Test _configure_llm_and_mcp handles multiple custom servers of the same type."""
         # Arrange
-        from openhands.core.config.mcp_config import MCPConfig, MCPSSEServerConfig
+        from vibengineering.core.config.mcp_config import MCPConfig, MCPSSEServerConfig
 
         self.mock_user.mcp_config = MCPConfig(
             sse_servers=[
@@ -1300,7 +1300,7 @@ class TestLiveStatusAppConversationService:
     async def test_configure_llm_and_mcp_mixed_server_types(self):
         """Test _configure_llm_and_mcp handles all three server types together."""
         # Arrange
-        from openhands.core.config.mcp_config import (
+        from vibengineering.core.config.mcp_config import (
             MCPConfig,
             MCPSHTTPServerConfig,
             MCPSSEServerConfig,

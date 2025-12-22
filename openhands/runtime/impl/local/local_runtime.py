@@ -13,37 +13,37 @@ from urllib.parse import urlparse
 import httpx
 import tenacity
 
-import openhands
-from openhands.core.config import OpenHandsConfig
-from openhands.core.exceptions import AgentRuntimeDisconnectedError
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventStream
-from openhands.events.action import (
+import vibengineering
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.exceptions import AgentRuntimeDisconnectedError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventStream
+from vibengineering.events.action import (
     Action,
 )
-from openhands.events.observation import (
+from vibengineering.events.observation import (
     Observation,
 )
-from openhands.events.serialization import event_to_dict, observation_from_dict
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.impl.action_execution.action_execution_client import (
+from vibengineering.events.serialization import event_to_dict, observation_from_dict
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.impl.action_execution.action_execution_client import (
     ActionExecutionClient,
 )
-from openhands.runtime.impl.docker.docker_runtime import (
+from vibengineering.runtime.impl.docker.docker_runtime import (
     APP_PORT_RANGE_1,
     APP_PORT_RANGE_2,
     EXECUTION_SERVER_PORT_RANGE,
     VSCODE_PORT_RANGE,
 )
-from openhands.runtime.plugins import PluginRequirement
-from openhands.runtime.plugins.vscode import VSCodeRequirement
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.runtime.utils import find_available_tcp_port
-from openhands.runtime.utils.command import get_action_execution_server_startup_command
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.http_session import httpx_verify_option
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.runtime.plugins import PluginRequirement
+from vibengineering.runtime.plugins.vscode import VSCodeRequirement
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.runtime.utils import find_available_tcp_port
+from vibengineering.runtime.utils.command import get_action_execution_server_startup_command
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.http_session import httpx_verify_option
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
 DISABLE_VSCODE_PLUGIN = os.getenv('DISABLE_VSCODE_PLUGIN', 'false').lower() == 'true'
 
@@ -82,7 +82,7 @@ def get_user_info() -> tuple[int, str | None]:
 
 
 def check_dependencies(code_repo_path: str, check_browser: bool) -> None:
-    ERROR_MESSAGE = 'Please follow the instructions in https://github.com/OpenHands/OpenHands/blob/main/Development.md to install OpenHands.'
+    ERROR_MESSAGE = 'Please follow the instructions in https://github.com/Vibengineering/Vibengineering/blob/main/Development.md to install Vibengineering.'
     if not os.path.exists(code_repo_path):
         raise ValueError(
             f'Code repo path {code_repo_path} does not exist. ' + ERROR_MESSAGE
@@ -117,7 +117,7 @@ def check_dependencies(code_repo_path: str, check_browser: bool) -> None:
 
     if check_browser:
         logger.debug('Checking dependencies: browser')
-        from openhands.runtime.browser.browser_env import BrowserEnv
+        from vibengineering.runtime.browser.browser_env import BrowserEnv
 
         browser = BrowserEnv()
         browser.close()
@@ -128,7 +128,7 @@ class LocalRuntime(ActionExecutionClient):
     When receiving an event, it will send the event to the server via HTTP.
 
     Args:
-        config (OpenHandsConfig): The application configuration.
+        config (VibengineeringConfig): The application configuration.
         event_stream (EventStream): The event stream to subscribe to.
         sid (str, optional): The session ID. Defaults to 'default'.
         plugins (list[PluginRequirement] | None, optional): list of plugin requirements. Defaults to None.
@@ -137,7 +137,7 @@ class LocalRuntime(ActionExecutionClient):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -161,8 +161,8 @@ class LocalRuntime(ActionExecutionClient):
 
         logger.warning(
             'Initializing LocalRuntime. WARNING: NO SANDBOX IS USED. '
-            'This is an experimental feature, please report issues to https://github.com/OpenHands/OpenHands/issues. '
-            '`run_as_openhands` will be ignored since the current user will be used to launch the server. '
+            'This is an experimental feature, please report issues to https://github.com/Vibengineering/Vibengineering/issues. '
+            '`run_as_vibengineering` will be ignored since the current user will be used to launch the server. '
             'We highly recommend using a sandbox (eg. DockerRuntime) unless you '
             'are running in a controlled environment.\n'
             f'User ID: {self._user_id}. '
@@ -278,7 +278,7 @@ class LocalRuntime(ActionExecutionClient):
                     'Workspace base path is NOT set. Agent will run in a temporary directory.'
                 )
                 self._temp_workspace = tempfile.mkdtemp(
-                    prefix=f'openhands_workspace_{self.sid}',
+                    prefix=f'vibengineering_workspace_{self.sid}',
                 )
                 self.config.workspace_mount_path_in_sandbox = self._temp_workspace
 
@@ -312,7 +312,7 @@ class LocalRuntime(ActionExecutionClient):
                         and self.config.workspace_base is None
                     ):
                         self._temp_workspace = tempfile.mkdtemp(
-                            prefix=f'openhands_workspace_{self.sid}',
+                            prefix=f'vibengineering_workspace_{self.sid}',
                         )
                         self.config.workspace_mount_path_in_sandbox = (
                             self._temp_workspace
@@ -410,10 +410,10 @@ class LocalRuntime(ActionExecutionClient):
                 _create_warm_server_in_background(self.config, self.plugins)
 
     @classmethod
-    def setup(cls, config: OpenHandsConfig, headless_mode: bool = False):
+    def setup(cls, config: VibengineeringConfig, headless_mode: bool = False):
         should_check_dependencies = os.getenv('SKIP_DEPENDENCY_CHECK', '') != '1'
         if should_check_dependencies:
-            code_repo_path = os.path.dirname(os.path.dirname(openhands.__file__))
+            code_repo_path = os.path.dirname(os.path.dirname(vibengineering.__file__))
             check_browser = config.enable_browser and sys.platform != 'win32'
             check_dependencies(code_repo_path, check_browser)
 
@@ -643,7 +643,7 @@ def _python_bin_path():
 
 
 def _create_server(
-    config: OpenHandsConfig,
+    config: VibengineeringConfig,
     plugins: list[PluginRequirement],
     workspace_prefix: str,
 ) -> tuple[ActionExecutionServerInfo, str]:
@@ -651,7 +651,7 @@ def _create_server(
 
     # Set up workspace directory
     temp_workspace = tempfile.mkdtemp(
-        prefix=f'openhands_workspace_{workspace_prefix}',
+        prefix=f'vibengineering_workspace_{workspace_prefix}',
     )
     workspace_mount_path = temp_workspace
 
@@ -691,7 +691,7 @@ def _create_server(
 
     env = os.environ.copy()
     # Get the code repo path
-    code_repo_path = os.path.dirname(os.path.dirname(openhands.__file__))
+    code_repo_path = os.path.dirname(os.path.dirname(vibengineering.__file__))
     env['PYTHONPATH'] = os.pathsep.join([code_repo_path, env.get('PYTHONPATH', '')])
     env['OPENHANDS_REPO_PATH'] = code_repo_path
     env['LOCAL_RUNTIME_MODE'] = '1'
@@ -766,7 +766,7 @@ def _create_server(
 
 
 def _create_warm_server(
-    config: OpenHandsConfig,
+    config: VibengineeringConfig,
     plugins: list[PluginRequirement],
 ) -> None:
     """Create a warm server in the background."""
@@ -822,7 +822,7 @@ def _create_warm_server(
 
 
 def _create_warm_server_in_background(
-    config: OpenHandsConfig,
+    config: VibengineeringConfig,
     plugins: list[PluginRequirement],
 ) -> None:
     """Start a new thread to create a warm server."""
@@ -832,8 +832,8 @@ def _create_warm_server_in_background(
     thread.start()
 
 
-def _get_plugins(config: OpenHandsConfig) -> list[PluginRequirement]:
-    from openhands.controller.agent import Agent
+def _get_plugins(config: VibengineeringConfig) -> list[PluginRequirement]:
+    from vibengineering.controller.agent import Agent
 
     plugins = Agent.get_cls(config.default_agent).sandbox_plugins
     return plugins

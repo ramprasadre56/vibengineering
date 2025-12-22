@@ -12,12 +12,12 @@ from sqlalchemy import (
 from storage.base import Base
 
 
-class OpenhandsPR(Base):  # type: ignore
+class VibengineeringPR(Base):  # type: ignore
     """
-    Represents a pull request created by OpenHands.
+    Represents a pull request created by Vibengineering.
     """
 
-    __tablename__ = 'openhands_prs'
+    __tablename__ = 'vibengineering_prs'
     id = Column(Integer, Identity(), primary_key=True)
     repo_id = Column(String, nullable=False, index=True)
     repo_name = Column(String, nullable=False)
@@ -42,10 +42,10 @@ class OpenhandsPR(Base):  # type: ignore
     merged = Column(Boolean, nullable=True)
 
     # Fields that will definitely require post processing to enrich
-    openhands_helped_author = Column(Boolean, nullable=True)
-    num_openhands_commits = Column(Integer, nullable=True)
-    num_openhands_review_comments = Column(Integer, nullable=True)
-    num_openhands_general_comments = Column(Integer, nullable=True)
+    vibengineering_helped_author = Column(Boolean, nullable=True)
+    num_vibengineering_commits = Column(Integer, nullable=True)
+    num_vibengineering_review_comments = Column(Integer, nullable=True)
+    num_vibengineering_general_comments = Column(Integer, nullable=True)
 
     # Attributes to track progress on enrichment
     processed = Column(Boolean, nullable=False, server_default=text('FALSE'))

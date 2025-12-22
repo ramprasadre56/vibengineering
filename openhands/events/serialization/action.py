@@ -1,8 +1,8 @@
 from typing import Any
 
-from openhands.core.exceptions import LLMMalformedActionError
-from openhands.events.action.action import Action, ActionSecurityRisk
-from openhands.events.action.agent import (
+from vibengineering.core.exceptions import LLMMalformedActionError
+from vibengineering.events.action.action import Action, ActionSecurityRisk
+from vibengineering.events.action.agent import (
     AgentDelegateAction,
     AgentFinishAction,
     AgentRejectAction,
@@ -14,19 +14,19 @@ from openhands.events.action.agent import (
     RecallAction,
     TaskTrackingAction,
 )
-from openhands.events.action.browse import BrowseInteractiveAction, BrowseURLAction
-from openhands.events.action.commands import (
+from vibengineering.events.action.browse import BrowseInteractiveAction, BrowseURLAction
+from vibengineering.events.action.commands import (
     CmdRunAction,
     IPythonRunCellAction,
 )
-from openhands.events.action.empty import NullAction
-from openhands.events.action.files import (
+from vibengineering.events.action.empty import NullAction
+from vibengineering.events.action.files import (
     FileEditAction,
     FileReadAction,
     FileWriteAction,
 )
-from openhands.events.action.mcp import MCPAction
-from openhands.events.action.message import MessageAction, SystemMessageAction
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.action.message import MessageAction, SystemMessageAction
 
 actions = (
     NullAction,
@@ -56,7 +56,7 @@ ACTION_TYPE_TO_CLASS = {action_class.action: action_class for action_class in ac
 
 
 def handle_action_deprecated_args(args: dict[str, Any]) -> dict[str, Any]:
-    # keep_prompt has been deprecated in https://github.com/OpenHands/OpenHands/pull/4881
+    # keep_prompt has been deprecated in https://github.com/Vibengineering/Vibengineering/pull/4881
     if 'keep_prompt' in args:
         args.pop('keep_prompt')
 

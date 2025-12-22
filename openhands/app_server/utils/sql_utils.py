@@ -37,7 +37,7 @@ class StoredSecretStr(TypeDecorator):
 
     def process_bind_param(self, value, dialect):
         if value is not None:
-            from openhands.app_server.config import get_global_config
+            from vibengineering.app_server.config import get_global_config
 
             jwt_service_injector = get_global_config().jwt
             assert jwt_service_injector is not None
@@ -48,7 +48,7 @@ class StoredSecretStr(TypeDecorator):
 
     def process_result_param(self, value, dialect):
         if value is not None:
-            from openhands.app_server.config import get_global_config
+            from vibengineering.app_server.config import get_global_config
 
             jwt_service_injector = get_global_config().jwt
             assert jwt_service_injector is not None

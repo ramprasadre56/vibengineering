@@ -16,14 +16,14 @@ from zipfile import ZipFile
 
 import httpx
 
-from openhands.core.config import OpenHandsConfig, SandboxConfig
-from openhands.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
-from openhands.core.exceptions import (
+from vibengineering.core.config import VibengineeringConfig, SandboxConfig
+from vibengineering.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
+from vibengineering.core.exceptions import (
     AgentRuntimeDisconnectedError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventSource, EventStream, EventStreamSubscriber
-from openhands.events.action import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventSource, EventStream, EventStreamSubscriber
+from vibengineering.events.action import (
     Action,
     ActionConfirmationStatus,
     AgentThinkAction,
@@ -36,9 +36,9 @@ from openhands.events.action import (
     IPythonRunCellAction,
     TaskTrackingAction,
 )
-from openhands.events.action.mcp import MCPAction
-from openhands.events.event import Event
-from openhands.events.observation import (
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.event import Event
+from vibengineering.events.observation import (
     AgentThinkObservation,
     CmdOutputObservation,
     ErrorObservation,
@@ -48,29 +48,29 @@ from openhands.events.observation import (
     TaskTrackingObservation,
     UserRejectObservation,
 )
-from openhands.events.serialization.action import ACTION_TYPE_TO_CLASS
-from openhands.integrations.provider import (
+from vibengineering.events.serialization.action import ACTION_TYPE_TO_CLASS
+from vibengineering.integrations.provider import (
     PROVIDER_TOKEN_TYPE,
     ProviderHandler,
     ProviderType,
 )
-from openhands.integrations.service_types import AuthenticationError
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.microagent import (
+from vibengineering.integrations.service_types import AuthenticationError
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.microagent import (
     BaseMicroagent,
     load_microagents_from_dir,
 )
-from openhands.runtime.plugins import (
+from vibengineering.runtime.plugins import (
     JupyterRequirement,
     PluginRequirement,
     VSCodeRequirement,
 )
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.runtime.utils.edit import FileEditRuntimeMixin
-from openhands.runtime.utils.git_handler import CommandResult, GitHandler
-from openhands.security import SecurityAnalyzer, options
-from openhands.storage.locations import get_conversation_dir
-from openhands.utils.async_utils import (
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.runtime.utils.edit import FileEditRuntimeMixin
+from vibengineering.runtime.utils.git_handler import CommandResult, GitHandler
+from vibengineering.security import SecurityAnalyzer, options
+from vibengineering.storage.locations import get_conversation_dir
+from vibengineering.utils.async_utils import (
     GENERAL_TIMEOUT,
     call_async_from_sync,
     call_sync_from_async,
@@ -93,7 +93,7 @@ def _default_env_vars(sandbox_config: SandboxConfig) -> dict[str, str]:
 class Runtime(FileEditRuntimeMixin):
     """Abstract base class for agent runtime environments.
 
-    This is an extension point in OpenHands that allows applications to customize how
+    This is an extension point in Vibengineering that allows applications to customize how
     agents interact with the external environment. The runtime provides a sandbox with:
     - Bash shell access
     - Browser interaction
@@ -120,7 +120,7 @@ class Runtime(FileEditRuntimeMixin):
     """
 
     sid: str
-    config: OpenHandsConfig
+    config: VibengineeringConfig
     initial_env_vars: dict[str, str]
     attach_to_existing: bool
     status_callback: Callable[[str, RuntimeStatus, str], None] | None
@@ -130,7 +130,7 @@ class Runtime(FileEditRuntimeMixin):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -450,7 +450,7 @@ class Runtime(FileEditRuntimeMixin):
         random_str = ''.join(
             random.choices(string.ascii_lowercase + string.digits, k=8)
         )
-        openhands_workspace_branch = f'openhands-workspace-{random_str}'
+        vibengineering_workspace_branch = f'vibengineering-workspace-{random_str}'
 
         repo_path = self.workspace_root / dir_name
         quoted_repo_path = shlex.quote(str(repo_path))
@@ -463,7 +463,7 @@ class Runtime(FileEditRuntimeMixin):
         checkout_command = (
             f'git checkout {selected_branch}'
             if selected_branch
-            else f'git checkout -b {openhands_workspace_branch}'
+            else f'git checkout -b {vibengineering_workspace_branch}'
         )
 
         clone_action = CmdRunAction(command=clone_command)
@@ -502,8 +502,8 @@ class Runtime(FileEditRuntimeMixin):
         return dir_name
 
     def maybe_run_setup_script(self):
-        """Run .openhands/setup.sh if it exists in the workspace or repository."""
-        setup_script = '.openhands/setup.sh'
+        """Run .vibengineering/setup.sh if it exists in the workspace or repository."""
+        setup_script = '.vibengineering/setup.sh'
         read_obs = self.read(FileReadAction(path=setup_script))
         if isinstance(read_obs, ErrorObservation):
             return
@@ -534,8 +534,8 @@ class Runtime(FileEditRuntimeMixin):
         return Path(self.config.workspace_mount_path_in_sandbox)
 
     def maybe_setup_git_hooks(self):
-        """Set up git hooks if .openhands/pre-commit.sh exists in the workspace or repository."""
-        pre_commit_script = '.openhands/pre-commit.sh'
+        """Set up git hooks if .vibengineering/pre-commit.sh exists in the workspace or repository."""
+        pre_commit_script = '.vibengineering/pre-commit.sh'
         read_obs = self.read(FileReadAction(path=pre_commit_script))
         if isinstance(read_obs, ErrorObservation):
             return
@@ -568,8 +568,8 @@ class Runtime(FileEditRuntimeMixin):
         # Read the existing pre-commit hook if it exists
         read_obs = self.read(FileReadAction(path=pre_commit_hook))
         if not isinstance(read_obs, ErrorObservation):
-            # If the existing hook wasn't created by OpenHands, preserve it
-            if 'This hook was installed by OpenHands' not in read_obs.content:
+            # If the existing hook wasn't created by Vibengineering, preserve it
+            if 'This hook was installed by Vibengineering' not in read_obs.content:
                 self.log('info', 'Preserving existing pre-commit hook')
                 # Move the existing hook to pre-commit.local
                 action = CmdRunAction(f'mv {pre_commit_hook} {pre_commit_local}')
@@ -593,8 +593,8 @@ class Runtime(FileEditRuntimeMixin):
 
         # Create the pre-commit hook that calls our script
         pre_commit_hook_content = f"""#!/bin/bash
-# This hook was installed by OpenHands
-# It calls the pre-commit script in the .openhands directory
+# This hook was installed by Vibengineering
+# It calls the pre-commit script in the .vibengineering directory
 
 if [ -x "{pre_commit_script}" ]; then
     source "{pre_commit_script}"
@@ -701,7 +701,7 @@ fi
             return repository.git_provider == ProviderType.GITLAB
         except Exception:
             # If we can't determine the provider, assume it's not GitLab
-            # This is a safe fallback since we'll just use the default .openhands
+            # This is a safe fallback since we'll just use the default .vibengineering
             return False
 
     def _is_azure_devops_repository(self, repo_name: str) -> bool:
@@ -733,14 +733,14 @@ fi
         """Load microagents from the organization or user level repository.
 
         For example, if the repository is github.com/acme-co/api, this will check if
-        github.com/acme-co/.openhands exists. If it does, it will clone it and load
+        github.com/acme-co/.vibengineering exists. If it does, it will clone it and load
         the microagents from the ./microagents/ folder.
 
-        For GitLab repositories, it will use openhands-config instead of .openhands
+        For GitLab repositories, it will use vibengineering-config instead of .vibengineering
         since GitLab doesn't support repository names starting with non-alphanumeric
         characters.
 
-        For Azure DevOps repositories, it will use org/openhands-config/openhands-config
+        For Azure DevOps repositories, it will use org/vibengineering-config/vibengineering-config
         format to match Azure DevOps's three-part repository structure (org/project/repo).
 
         Args:
@@ -786,26 +786,26 @@ fi
             f'Repository type detection - is_gitlab: {is_gitlab}, is_azure_devops: {is_azure_devops}',
         )
 
-        # For GitLab and Azure DevOps, use openhands-config (since .openhands is not a valid repo name)
-        # For other providers, use .openhands
+        # For GitLab and Azure DevOps, use vibengineering-config (since .vibengineering is not a valid repo name)
+        # For other providers, use .vibengineering
         if is_gitlab:
-            org_openhands_repo = f'{org_name}/openhands-config'
+            org_vibengineering_repo = f'{org_name}/vibengineering-config'
         elif is_azure_devops:
             # Azure DevOps format: org/project/repo
-            # For org-level config, use: org/openhands-config/openhands-config
-            org_openhands_repo = f'{org_name}/openhands-config/openhands-config'
+            # For org-level config, use: org/vibengineering-config/vibengineering-config
+            org_vibengineering_repo = f'{org_name}/vibengineering-config/vibengineering-config'
         else:
-            org_openhands_repo = f'{org_name}/.openhands'
+            org_vibengineering_repo = f'{org_name}/.vibengineering'
 
         self.log(
             'info',
-            f'Checking for org-level microagents at {org_openhands_repo}',
+            f'Checking for org-level microagents at {org_vibengineering_repo}',
         )
 
         # Try to clone the org-level repo
         try:
             # Create a temporary directory for the org-level repo
-            org_repo_dir = self.workspace_root / f'org_openhands_{org_name}'
+            org_repo_dir = self.workspace_root / f'org_vibengineering_{org_name}'
             self.log(
                 'debug',
                 f'Creating temporary directory for org repo: {org_repo_dir}',
@@ -816,19 +816,19 @@ fi
                 remote_url = call_async_from_sync(
                     self.provider_handler.get_authenticated_git_url,
                     GENERAL_TIMEOUT,
-                    org_openhands_repo,
+                    org_vibengineering_repo,
                     is_optional=True,
                 )
             except AuthenticationError as e:
                 self.log(
                     'debug',
-                    f'org-level microagent directory {org_openhands_repo} not found: {str(e)}',
+                    f'org-level microagent directory {org_vibengineering_repo} not found: {str(e)}',
                 )
                 raise
             except Exception as e:
                 self.log(
                     'debug',
-                    f'Failed to get authenticated URL for {org_openhands_repo}: {str(e)}',
+                    f'Failed to get authenticated URL for {org_vibengineering_repo}: {str(e)}',
                 )
                 raise
 
@@ -846,7 +846,7 @@ fi
             if isinstance(obs, CmdOutputObservation) and obs.exit_code == 0:
                 self.log(
                     'info',
-                    f'Successfully cloned org-level microagents from {org_openhands_repo}',
+                    f'Successfully cloned org-level microagents from {org_vibengineering_repo}',
                 )
 
                 # Load microagents from the org-level repo
@@ -862,7 +862,7 @@ fi
 
                 self.log(
                     'info',
-                    f'Loaded {len(loaded_microagents)} microagents from org-level repository {org_openhands_repo}',
+                    f'Loaded {len(loaded_microagents)} microagents from org-level repository {org_vibengineering_repo}',
                 )
 
                 # Clean up the org repo directory
@@ -879,7 +879,7 @@ fi
                 )
                 self.log(
                     'info',
-                    f'No org-level microagents found at {org_openhands_repo} (exit_code: {exit_code})',
+                    f'No org-level microagents found at {org_vibengineering_repo} (exit_code: {exit_code})',
                 )
                 self.log(
                     'debug',
@@ -889,12 +889,12 @@ fi
         except AuthenticationError as e:
             self.log(
                 'debug',
-                f'org-level microagent directory {org_openhands_repo} not found: {str(e)}',
+                f'org-level microagent directory {org_vibengineering_repo} not found: {str(e)}',
             )
         except Exception as e:
             self.log(
                 'debug',
-                f'Error loading org-level microagents from {org_openhands_repo}: {str(e)}',
+                f'Error loading org-level microagents from {org_vibengineering_repo}: {str(e)}',
             )
 
         return loaded_microagents
@@ -908,14 +908,14 @@ fi
 
         This method also checks for user/org level microagents stored in a repository.
         For example, if the repository is github.com/acme-co/api, it will also check for
-        github.com/acme-co/.openhands and load microagents from there if it exists.
+        github.com/acme-co/.vibengineering and load microagents from there if it exists.
 
-        For GitLab repositories, it will use openhands-config instead of .openhands
+        For GitLab repositories, it will use vibengineering-config instead of .vibengineering
         since GitLab doesn't support repository names starting with non-alphanumeric
         characters.
         """
         loaded_microagents: list[BaseMicroagent] = []
-        microagents_dir = self.workspace_root / '.openhands' / 'microagents'
+        microagents_dir = self.workspace_root / '.vibengineering' / 'microagents'
         repo_root = None
 
         # Check for user/org level microagents if a repository is selected
@@ -926,7 +926,7 @@ fi
 
             # Continue with repository-specific microagents
             repo_root = self.workspace_root / selected_repository.split('/')[-1]
-            microagents_dir = repo_root / '.openhands' / 'microagents'
+            microagents_dir = repo_root / '.vibengineering' / 'microagents'
 
         self.log(
             'info',
@@ -934,25 +934,25 @@ fi
         )
 
         # Legacy Repo Instructions
-        # Check for legacy .openhands_instructions file
+        # Check for legacy .vibengineering_instructions file
         obs = self.read(
-            FileReadAction(path=str(self.workspace_root / '.openhands_instructions'))
+            FileReadAction(path=str(self.workspace_root / '.vibengineering_instructions'))
         )
         if isinstance(obs, ErrorObservation) and repo_root is not None:
             # If the instructions file is not found in the workspace root, try to load it from the repo root
             self.log(
                 'debug',
-                f'.openhands_instructions not present, trying to load from repository microagents_dir={microagents_dir}',
+                f'.vibengineering_instructions not present, trying to load from repository microagents_dir={microagents_dir}',
             )
             obs = self.read(
-                FileReadAction(path=str(repo_root / '.openhands_instructions'))
+                FileReadAction(path=str(repo_root / '.vibengineering_instructions'))
             )
 
         if isinstance(obs, FileReadObservation):
-            self.log('info', 'openhands_instructions microagent loaded.')
+            self.log('info', 'vibengineering_instructions microagent loaded.')
             loaded_microagents.append(
                 BaseMicroagent.load(
-                    path='.openhands_instructions',
+                    path='.vibengineering_instructions',
                     microagent_dir=None,
                     file_content=obs.content,
                 )
@@ -1273,9 +1273,9 @@ fi
         return False
 
     @classmethod
-    def setup(cls, config: OpenHandsConfig, headless_mode: bool = False):
+    def setup(cls, config: VibengineeringConfig, headless_mode: bool = False):
         """Set up the environment for runtimes to be created."""
 
     @classmethod
-    def teardown(cls, config: OpenHandsConfig):
+    def teardown(cls, config: VibengineeringConfig):
         """Tear down the environment in which runtimes are created."""

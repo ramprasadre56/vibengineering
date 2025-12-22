@@ -10,8 +10,8 @@ from server.constants import (
 from storage.saas_settings_store import SaasSettingsStore
 from storage.user_settings import UserSettings
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.server.settings import Settings
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.server.settings import Settings
 
 
 @pytest.fixture
@@ -74,7 +74,7 @@ def mock_github_user():
 
 @pytest.fixture
 def mock_config():
-    config = MagicMock(spec=OpenHandsConfig)
+    config = MagicMock(spec=VibengineeringConfig)
     config.jwt_secret = SecretStr('test_secret')
     config.file_store = 'google_cloud'
     config.file_store_path = 'bucket'

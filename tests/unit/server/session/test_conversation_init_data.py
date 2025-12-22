@@ -9,9 +9,9 @@ from types import MappingProxyType
 import pytest
 from pydantic import SecretStr
 
-from openhands.integrations.provider import CustomSecret, ProviderToken, ProviderType
-from openhands.server.session.conversation_init_data import ConversationInitData
-from openhands.storage.data_models.settings import Settings
+from vibengineering.integrations.provider import CustomSecret, ProviderToken, ProviderType
+from vibengineering.server.session.conversation_init_data import ConversationInitData
+from vibengineering.storage.data_models.settings import Settings
 
 
 @pytest.fixture

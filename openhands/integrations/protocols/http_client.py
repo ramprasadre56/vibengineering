@@ -6,8 +6,8 @@ from typing import Any
 from httpx import AsyncClient, HTTPError, HTTPStatusError
 from pydantic import SecretStr
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.service_types import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.service_types import (
     AuthenticationError,
     RateLimitError,
     RequestMethod,

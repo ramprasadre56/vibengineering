@@ -2,9 +2,9 @@
 
 from datetime import datetime
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.azure_devops.service.base import AzureDevOpsMixinBase
-from openhands.integrations.service_types import Comment, RequestMethod
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.azure_devops.service.base import AzureDevOpsMixinBase
+from vibengineering.integrations.service_types import Comment, RequestMethod
 
 
 class AzureDevOpsWorkItemsMixin(AzureDevOpsMixinBase):
@@ -125,5 +125,5 @@ class AzureDevOpsWorkItemsMixin(AzureDevOpsMixinBase):
     async def add_work_item_reaction(
         self, repository: str, work_item_id: int, reaction_type: str = ':thumbsup:'
     ) -> dict:
-        comment_text = f'{reaction_type} OpenHands is processing this work item...'
+        comment_text = f'{reaction_type} Vibengineering is processing this work item...'
         return await self.add_work_item_comment(repository, work_item_id, comment_text)

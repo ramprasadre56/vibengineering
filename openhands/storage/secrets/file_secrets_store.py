@@ -3,12 +3,12 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.storage import get_file_store
-from openhands.storage.data_models.secrets import Secrets
-from openhands.storage.files import FileStore
-from openhands.storage.secrets.secrets_store import SecretsStore
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.storage import get_file_store
+from vibengineering.storage.data_models.secrets import Secrets
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.secrets.secrets_store import SecretsStore
+from vibengineering.utils.async_utils import call_sync_from_async
 
 
 @dataclass
@@ -37,7 +37,7 @@ class FileSecretsStore(SecretsStore):
 
     @classmethod
     async def get_instance(
-        cls, config: OpenHandsConfig, user_id: str | None
+        cls, config: VibengineeringConfig, user_id: str | None
     ) -> FileSecretsStore:
         file_store = get_file_store(
             file_store_type=config.file_store,

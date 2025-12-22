@@ -1,4 +1,4 @@
-from openhands_aci.indexing.locagent.tools import (
+from vibengineering_aci.indexing.locagent.tools import (
     explore_tree_structure,
     get_entity_contents,
     search_code_snippets,

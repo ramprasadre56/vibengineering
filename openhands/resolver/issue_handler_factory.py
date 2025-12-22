@@ -1,13 +1,13 @@
-from openhands.core.config import LLMConfig
-from openhands.integrations.provider import ProviderType
-from openhands.resolver.interfaces.azure_devops import AzureDevOpsIssueHandler
-from openhands.resolver.interfaces.bitbucket import (
+from vibengineering.core.config import LLMConfig
+from vibengineering.integrations.provider import ProviderType
+from vibengineering.resolver.interfaces.azure_devops import AzureDevOpsIssueHandler
+from vibengineering.resolver.interfaces.bitbucket import (
     BitbucketIssueHandler,
     BitbucketPRHandler,
 )
-from openhands.resolver.interfaces.github import GithubIssueHandler, GithubPRHandler
-from openhands.resolver.interfaces.gitlab import GitlabIssueHandler, GitlabPRHandler
-from openhands.resolver.interfaces.issue_definitions import (
+from vibengineering.resolver.interfaces.github import GithubIssueHandler, GithubPRHandler
+from vibengineering.resolver.interfaces.gitlab import GitlabIssueHandler, GitlabPRHandler
+from vibengineering.resolver.interfaces.issue_definitions import (
     ServiceContextIssue,
     ServiceContextPR,
 )

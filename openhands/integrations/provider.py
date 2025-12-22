@@ -14,17 +14,17 @@ from pydantic import (
     SecretStr,
 )
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.action import Action
-from openhands.events.action.commands import CmdRunAction
-from openhands.events.stream import EventStream
-from openhands.integrations.azure_devops.azure_devops_service import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.action import Action
+from vibengineering.events.action.commands import CmdRunAction
+from vibengineering.events.stream import EventStream
+from vibengineering.integrations.azure_devops.azure_devops_service import (
     AzureDevOpsServiceImpl,
 )
-from openhands.integrations.bitbucket.bitbucket_service import BitBucketServiceImpl
-from openhands.integrations.github.github_service import GithubServiceImpl
-from openhands.integrations.gitlab.gitlab_service import GitLabServiceImpl
-from openhands.integrations.service_types import (
+from vibengineering.integrations.bitbucket.bitbucket_service import BitBucketServiceImpl
+from vibengineering.integrations.github.github_service import GithubServiceImpl
+from vibengineering.integrations.gitlab.gitlab_service import GitLabServiceImpl
+from vibengineering.integrations.service_types import (
     AuthenticationError,
     Branch,
     GitService,
@@ -38,9 +38,9 @@ from openhands.integrations.service_types import (
     TokenResponse,
     User,
 )
-from openhands.microagent.types import MicroagentContentResponse, MicroagentResponse
-from openhands.server.types import AppMode
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.microagent.types import MicroagentContentResponse, MicroagentResponse
+from vibengineering.server.types import AppMode
+from vibengineering.utils.http_session import httpx_verify_option
 
 
 class ProviderToken(BaseModel):

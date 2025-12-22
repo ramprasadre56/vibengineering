@@ -12,15 +12,15 @@ from uuid import UUID
 
 from fastapi import Request
 
-from openhands.agent_server.models import EventPage, EventSortOrder
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+from vibengineering.agent_server.models import EventPage, EventSortOrder
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
 )
-from openhands.app_server.errors import OpenHandsError
-from openhands.app_server.event.event_service import EventService, EventServiceInjector
-from openhands.app_server.event_callback.event_callback_models import EventKind
-from openhands.app_server.services.injector import InjectorState
-from openhands.sdk import Event
+from vibengineering.app_server.errors import VibengineeringError
+from vibengineering.app_server.event.event_service import EventService, EventServiceInjector
+from vibengineering.app_server.event_callback.event_callback_models import EventKind
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.sdk import Event
 
 _logger = logging.getLogger(__name__)
 
@@ -302,7 +302,7 @@ class FilesystemEventService(EventService):
         )
         if not conversation:
             # This is either an illegal state or somebody is trying to hack
-            raise OpenHandsError('No such conversation: {conversaiont_id}')
+            raise VibengineeringError('No such conversation: {conversaiont_id}')
         self._save_event_to_file(conversation_id, event)
 
 
@@ -310,7 +310,7 @@ class FilesystemEventServiceInjector(EventServiceInjector):
     async def inject(
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[EventService, None]:
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_app_conversation_info_service,
             get_global_config,
         )

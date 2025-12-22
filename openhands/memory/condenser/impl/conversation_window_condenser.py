@@ -1,16 +1,16 @@
 from __future__ import annotations
 
-from openhands.core.config.condenser_config import ConversationWindowCondenserConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.agent import (
+from vibengineering.core.config.condenser_config import ConversationWindowCondenserConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.agent import (
     CondensationAction,
     RecallAction,
 )
-from openhands.events.action.message import MessageAction, SystemMessageAction
-from openhands.events.event import EventSource
-from openhands.events.observation import Observation
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.memory.condenser.condenser import Condensation, RollingCondenser, View
+from vibengineering.events.action.message import MessageAction, SystemMessageAction
+from vibengineering.events.event import EventSource
+from vibengineering.events.observation import Observation
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.memory.condenser.condenser import Condensation, RollingCondenser, View
 
 
 class ConversationWindowCondenser(RollingCondenser):

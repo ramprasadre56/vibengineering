@@ -1,9 +1,9 @@
 import os
 import re
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.server.shared import config as shared_config
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.server.shared import config as shared_config
 
 FILES_TO_IGNORE = [
     '.git/',
@@ -30,7 +30,7 @@ def sanitize_filename(filename: str) -> str:
 
 
 def load_file_upload_config(
-    config: OpenHandsConfig = shared_config,
+    config: VibengineeringConfig = shared_config,
 ) -> tuple[int, bool, list[str]]:
     """Load file upload configuration from the config object.
 

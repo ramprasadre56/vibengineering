@@ -2,19 +2,19 @@ import os
 
 from pydantic import SecretStr
 
-from openhands.integrations.gitlab.service import (
+from vibengineering.integrations.gitlab.service import (
     GitLabBranchesMixin,
     GitLabFeaturesMixin,
     GitLabPRsMixin,
     GitLabReposMixin,
     GitLabResolverMixin,
 )
-from openhands.integrations.service_types import (
+from vibengineering.integrations.service_types import (
     BaseGitService,
     GitService,
     ProviderType,
 )
-from openhands.utils.import_utils import get_impl
+from vibengineering.utils.import_utils import get_impl
 
 
 class GitLabService(
@@ -30,13 +30,13 @@ class GitLabService(
     Assembled GitLab service class combining mixins by feature area.
 
     TODO: This doesn't seem a good candidate for the get_impl() pattern. What are the abstract methods we should actually separate and implement here?
-    This is an extension point in OpenHands that allows applications to customize GitLab
+    This is an extension point in Vibengineering that allows applications to customize GitLab
     integration behavior. Applications can substitute their own implementation by:
     1. Creating a class that inherits from GitService
     2. Implementing all required methods
     3. Setting server_config.gitlab_service_class to the fully qualified name of the class
 
-    The class is instantiated via get_impl() in openhands.server.shared.py.
+    The class is instantiated via get_impl() in vibengineering.server.shared.py.
     """
 
     BASE_URL = 'https://gitlab.com/api/v4'
@@ -77,6 +77,6 @@ class GitLabService(
 
 gitlab_service_cls = os.environ.get(
     'OPENHANDS_GITLAB_SERVICE_CLS',
-    'openhands.integrations.gitlab.gitlab_service.GitLabService',
+    'vibengineering.integrations.gitlab.gitlab_service.GitLabService',
 )
 GitLabServiceImpl = get_impl(GitLabService, gitlab_service_cls)

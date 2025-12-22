@@ -4,28 +4,28 @@ from pathlib import Path
 
 from alembic import context
 
-# Add the project root to the Python path so we can import OpenHands modules
-# From alembic/env.py, we need to go up 5 levels to reach the OpenHands project root
+# Add the project root to the Python path so we can import Vibengineering modules
+# From alembic/env.py, we need to go up 5 levels to reach the Vibengineering project root
 project_root = Path(__file__).absolute().parent.parent.parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 # Import the Base metadata for autogenerate support
 # Import all models to ensure they are registered with the metadata
 # This is necessary for alembic autogenerate to detect all tables
-from openhands.app_server.app_conversation.sql_app_conversation_info_service import (  # noqa: E402
+from vibengineering.app_server.app_conversation.sql_app_conversation_info_service import (  # noqa: E402
     StoredConversationMetadata,  # noqa: F401
 )
-from openhands.app_server.app_conversation.sql_app_conversation_start_task_service import (  # noqa: E402
+from vibengineering.app_server.app_conversation.sql_app_conversation_start_task_service import (  # noqa: E402
     StoredAppConversationStartTask,  # noqa: F401
 )
-from openhands.app_server.config import get_global_config  # noqa: E402
-from openhands.app_server.event_callback.sql_event_callback_service import (  # noqa: E402
+from vibengineering.app_server.config import get_global_config  # noqa: E402
+from vibengineering.app_server.event_callback.sql_event_callback_service import (  # noqa: E402
     StoredEventCallback,  # noqa: F401
 )
-from openhands.app_server.sandbox.remote_sandbox_service import (  # noqa: E402
+from vibengineering.app_server.sandbox.remote_sandbox_service import (  # noqa: E402
     StoredRemoteSandbox,  # noqa: F401
 )
-from openhands.app_server.utils.sql_utils import Base  # noqa: E402
+from vibengineering.app_server.utils.sql_utils import Base  # noqa: E402
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -77,7 +77,7 @@ def run_migrations_offline() -> None:
         )
         url = f'postgresql://{db_session.user}:{password_value}@{db_session.host}:{db_session.port}/{db_session.name}'
     else:
-        url = f'sqlite:///{db_session.persistence_dir}/openhands.db'
+        url = f'sqlite:///{db_session.persistence_dir}/vibengineering.db'
 
     context.configure(
         url=url,

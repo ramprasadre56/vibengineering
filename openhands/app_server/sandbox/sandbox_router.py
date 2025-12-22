@@ -1,13 +1,13 @@
-"""Runtime Containers router for OpenHands Server."""
+"""Runtime Containers router for Vibengineering Server."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, status
 
-from openhands.agent_server.models import Success
-from openhands.app_server.config import depends_sandbox_service
-from openhands.app_server.sandbox.sandbox_models import SandboxInfo, SandboxPage
-from openhands.app_server.sandbox.sandbox_service import (
+from vibengineering.agent_server.models import Success
+from vibengineering.app_server.config import depends_sandbox_service
+from vibengineering.app_server.sandbox.sandbox_models import SandboxInfo, SandboxPage
+from vibengineering.app_server.sandbox.sandbox_service import (
     SandboxService,
 )
 

@@ -1,20 +1,20 @@
 from pydantic import BaseModel, Field
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     Action,
     ChangeAgentStateAction,
     MessageAction,
     NullAction,
 )
-from openhands.events.event import EventSource
-from openhands.events.observation import (
+from vibengineering.events.event import EventSource
+from vibengineering.events.observation import (
     AgentStateChangedObservation,
     NullObservation,
     Observation,
 )
-from openhands.events.serialization.event import event_to_dict
-from openhands.security.invariant.nodes import Function, Message, ToolCall, ToolOutput
+from vibengineering.events.serialization.event import event_to_dict
+from vibengineering.security.invariant.nodes import Function, Message, ToolCall, ToolOutput
 
 TraceElement = Message | ToolCall | ToolOutput | Function
 

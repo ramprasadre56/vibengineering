@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.action import Action
-from openhands.events.action.message import MessageAction
-from openhands.events.event import Event, EventSource
-from openhands.events.observation.empty import NullObservation
-from openhands.events.serialization.event import event_from_dict
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.action import Action
+from vibengineering.events.action.message import MessageAction
+from vibengineering.events.event import Event, EventSource
+from vibengineering.events.observation.empty import NullObservation
+from vibengineering.events.serialization.event import event_from_dict
 
 
 class ReplayManager:

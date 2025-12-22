@@ -11,10 +11,10 @@ from server.conversation_callback_processor.slack_callback_processor import (
 )
 from storage.conversation_callback import ConversationCallback
 
-from openhands.core.schema.agent import AgentState
-from openhands.events.action import MessageAction
-from openhands.events.observation.agent import AgentStateChangedObservation
-from openhands.server.shared import conversation_manager
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.action import MessageAction
+from vibengineering.events.observation.agent import AgentStateChangedObservation
+from vibengineering.server.shared import conversation_manager
 
 
 @pytest.fixture

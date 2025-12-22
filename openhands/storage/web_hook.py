@@ -1,9 +1,9 @@
 import httpx
 import tenacity
 
-from openhands.storage.files import FileStore
-from openhands.utils.async_utils import EXECUTOR
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.async_utils import EXECUTOR
+from vibengineering.utils.http_session import httpx_verify_option
 
 
 class WebHookFileStore(FileStore):

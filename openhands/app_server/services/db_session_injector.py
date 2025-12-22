@@ -1,4 +1,4 @@
-"""Database configuration and session management for OpenHands Server."""
+"""Database configuration and session management for Vibengineering Server."""
 
 import asyncio
 import logging
@@ -16,7 +16,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import NullPool
 from sqlalchemy.util import await_only
 
-from openhands.app_server.services.injector import Injector, InjectorState
+from vibengineering.app_server.services.injector import Injector, InjectorState
 
 _logger = logging.getLogger(__name__)
 DB_SESSION_ATTR = 'db_session'
@@ -51,7 +51,7 @@ class DbSessionInjector(BaseModel, Injector[async_sessionmaker]):
         if self.port is None:
             self.port = int(os.getenv('DB_PORT', '5432'))
         if self.name is None:
-            self.name = os.getenv('DB_NAME', 'openhands')
+            self.name = os.getenv('DB_NAME', 'vibengineering')
         if self.user is None:
             self.user = os.getenv('DB_USER', 'postgres')
         if self.password is None:
@@ -167,7 +167,7 @@ class DbSessionInjector(BaseModel, Injector[async_sessionmaker]):
                     database=self.name,
                 )
             else:
-                url = f'sqlite+aiosqlite:///{str(self.persistence_dir)}/openhands.db'
+                url = f'sqlite+aiosqlite:///{str(self.persistence_dir)}/vibengineering.db'
 
             if self.host:
                 async_engine = create_async_engine(
@@ -209,7 +209,7 @@ class DbSessionInjector(BaseModel, Injector[async_sessionmaker]):
                     database=self.name,
                 )
             else:
-                url = f'sqlite:///{self.persistence_dir}/openhands.db'
+                url = f'sqlite:///{self.persistence_dir}/vibengineering.db'
             engine = create_engine(
                 url,
                 pool_size=self.pool_size,

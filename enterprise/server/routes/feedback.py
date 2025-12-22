@@ -7,10 +7,10 @@ from storage.database import session_maker
 from storage.feedback import ConversationFeedback
 from storage.stored_conversation_metadata import StoredConversationMetadata
 
-from openhands.events.event_store import EventStore
-from openhands.server.shared import file_store
-from openhands.server.user_auth import get_user_id
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.events.event_store import EventStore
+from vibengineering.server.shared import file_store
+from vibengineering.server.user_auth import get_user_id
+from vibengineering.utils.async_utils import call_sync_from_async
 
 router = APIRouter(prefix='/feedback', tags=['feedback'])
 

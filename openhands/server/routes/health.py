@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from openhands.runtime.utils.system_stats import get_system_info
+from vibengineering.runtime.utils.system_stats import get_system_info
 
 
 def add_health_endpoints(app: FastAPI):

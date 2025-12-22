@@ -1,14 +1,14 @@
 import asyncio
 from abc import ABC, abstractmethod
 
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     SandboxInfo,
     SandboxPage,
     SandboxStatus,
 )
-from openhands.app_server.services.injector import Injector
-from openhands.sdk.utils.models import DiscriminatedUnionMixin
-from openhands.sdk.utils.paging import page_iterator
+from vibengineering.app_server.services.injector import Injector
+from vibengineering.sdk.utils.models import DiscriminatedUnionMixin
+from vibengineering.sdk.utils.paging import page_iterator
 
 
 class SandboxService(ABC):

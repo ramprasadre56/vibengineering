@@ -6,19 +6,19 @@ import docker
 from fastapi import Request
 from pydantic import Field
 
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.sandbox.preset_sandbox_spec_service import (
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.sandbox.preset_sandbox_spec_service import (
     PresetSandboxSpecService,
 )
-from openhands.app_server.sandbox.sandbox_spec_models import (
+from vibengineering.app_server.sandbox.sandbox_spec_models import (
     SandboxSpecInfo,
 )
-from openhands.app_server.sandbox.sandbox_spec_service import (
+from vibengineering.app_server.sandbox.sandbox_spec_service import (
     SandboxSpecService,
     SandboxSpecServiceInjector,
     get_default_agent_server_image,
 )
-from openhands.app_server.services.injector import InjectorState
+from vibengineering.app_server.services.injector import InjectorState
 
 _global_docker_client: docker.DockerClient | None = None
 _logger = logging.getLogger(__name__)
@@ -37,7 +37,7 @@ def get_default_sandbox_specs():
             id=get_default_agent_server_image(),
             command=['--port', '8000'],
             initial_env={
-                'OPENVSCODE_SERVER_ROOT': '/openhands/.openvscode-server',
+                'OPENVSCODE_SERVER_ROOT': '/vibengineering/.openvscode-server',
                 'OH_ENABLE_VNC': '0',
                 'LOG_JSON': 'true',
                 'OH_CONVERSATIONS_PATH': '/workspace/conversations',

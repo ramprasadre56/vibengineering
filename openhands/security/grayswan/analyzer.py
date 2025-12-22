@@ -1,4 +1,4 @@
-"""GraySwan security analyzer for OpenHands."""
+"""GraySwan security analyzer for Vibengineering."""
 
 import asyncio
 import os
@@ -7,12 +7,12 @@ from typing import Any
 import aiohttp
 from fastapi import Request
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.action import Action, ActionSecurityRisk
-from openhands.events.event_store_abc import EventStoreABC
-from openhands.memory.view import View
-from openhands.security.analyzer import SecurityAnalyzer
-from openhands.security.grayswan.utils import convert_events_to_openai_messages
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.action import Action, ActionSecurityRisk
+from vibengineering.events.event_store_abc import EventStoreABC
+from vibengineering.memory.view import View
+from vibengineering.security.analyzer import SecurityAnalyzer
+from vibengineering.security.grayswan.utils import convert_events_to_openai_messages
 
 
 class GraySwanAnalyzer(SecurityAnalyzer):
@@ -107,7 +107,7 @@ class GraySwanAnalyzer(SecurityAnalyzer):
         return self.session
 
     def _map_violation_to_risk(self, violation_score: float) -> ActionSecurityRisk:
-        """Map GraySwan violation score to OpenHands ActionSecurityRisk."""
+        """Map GraySwan violation score to Vibengineering ActionSecurityRisk."""
         if violation_score <= self.violation_thresholds['low']:
             return ActionSecurityRisk.LOW
         elif violation_score <= self.violation_thresholds['medium']:

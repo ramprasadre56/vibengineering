@@ -11,7 +11,7 @@ interface SystemMessageModalProps {
   systemMessage: {
     content: string;
     tools: Array<Record<string, unknown>> | null;
-    openhands_version: string | null;
+    vibengineering_version: string | null;
     agent_class: string | null;
   } | null;
 }
@@ -46,7 +46,7 @@ export function SystemMessageModal({
         >
           <SystemMessageHeader
             agentClass={systemMessage.agent_class}
-            openhandsVersion={systemMessage.openhands_version}
+            vibengineeringVersion={systemMessage.vibengineering_version}
           />
 
           <div className="w-full">

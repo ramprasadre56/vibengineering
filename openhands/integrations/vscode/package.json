@@ -1,77 +1,77 @@
 {
-  "name": "openhands-vscode",
-  "displayName": "OpenHands Integration",
-  "description": "Integrates OpenHands with VS Code for easy conversation starting and context passing.",
+  "name": "vibengineering-vscode",
+  "displayName": "Vibengineering Integration",
+  "description": "Integrates Vibengineering with VS Code for easy conversation starting and context passing.",
   "version": "0.0.1",
-  "publisher": "openhands",
+  "publisher": "vibengineering",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/openhands/OpenHands.git"
+    "url": "https://github.com/vibengineering/Vibengineering.git"
   },
   "engines": {
     "vscode": "^1.98.2",
     "node": ">=18.0.0"
   },
   "activationEvents": [
-    "onCommand:openhands.startConversation",
-    "onCommand:openhands.startConversationWithFileContext",
-    "onCommand:openhands.startConversationWithSelectionContext"
+    "onCommand:vibengineering.startConversation",
+    "onCommand:vibengineering.startConversationWithFileContext",
+    "onCommand:vibengineering.startConversationWithSelectionContext"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "openhands.startConversation",
+        "command": "vibengineering.startConversation",
         "title": "Start New Conversation",
-        "category": "OpenHands"
+        "category": "Vibengineering"
       },
       {
-        "command": "openhands.startConversationWithFileContext",
+        "command": "vibengineering.startConversationWithFileContext",
         "title": "Start with File Content",
-        "category": "OpenHands"
+        "category": "Vibengineering"
       },
       {
-        "command": "openhands.startConversationWithSelectionContext",
+        "command": "vibengineering.startConversationWithSelectionContext",
         "title": "Start with Selected Text",
-        "category": "OpenHands"
+        "category": "Vibengineering"
       }
     ],
     "submenus": [
       {
-        "id": "openhands.contextMenu",
-        "label": "OpenHands"
+        "id": "vibengineering.contextMenu",
+        "label": "Vibengineering"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "submenu": "openhands.contextMenu",
+          "submenu": "vibengineering.contextMenu",
           "group": "navigation@1"
         }
       ],
-      "openhands.contextMenu": [
+      "vibengineering.contextMenu": [
         {
           "when": "editorHasSelection",
-          "command": "openhands.startConversationWithSelectionContext",
+          "command": "vibengineering.startConversationWithSelectionContext",
           "group": "1@1"
         },
         {
-          "command": "openhands.startConversationWithFileContext",
+          "command": "vibengineering.startConversationWithFileContext",
           "group": "1@2"
         }
       ],
       "commandPalette": [
         {
-          "command": "openhands.startConversation",
+          "command": "vibengineering.startConversation",
           "when": "true"
         },
         {
-          "command": "openhands.startConversationWithFileContext",
+          "command": "vibengineering.startConversationWithFileContext",
           "when": "editorIsOpen"
         },
         {
-          "command": "openhands.startConversationWithSelectionContext",
+          "command": "vibengineering.startConversationWithSelectionContext",
           "when": "editorHasSelection"
         }
       ]

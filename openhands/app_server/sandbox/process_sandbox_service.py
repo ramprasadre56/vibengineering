@@ -21,23 +21,23 @@ import psutil
 from fastapi import Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from openhands.agent_server.utils import utc_now
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.agent_server.utils import utc_now
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     ExposedUrl,
     SandboxInfo,
     SandboxPage,
     SandboxStatus,
 )
-from openhands.app_server.sandbox.sandbox_service import (
+from vibengineering.app_server.sandbox.sandbox_service import (
     SandboxService,
     SandboxServiceInjector,
 )
-from openhands.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
-from openhands.app_server.sandbox.sandbox_spec_service import SandboxSpecService
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.utils.docker_utils import (
+from vibengineering.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
+from vibengineering.app_server.sandbox.sandbox_spec_service import SandboxSpecService
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
 
@@ -408,7 +408,7 @@ class ProcessSandboxServiceInjector(SandboxServiceInjector):
     """Dependency injector for process sandbox services."""
 
     base_working_dir: str = Field(
-        default='/tmp/openhands-sandboxes',
+        default='/tmp/vibengineering-sandboxes',
         description='Base directory for sandbox working directories',
     )
     base_port: int = Field(
@@ -419,7 +419,7 @@ class ProcessSandboxServiceInjector(SandboxServiceInjector):
         description='Python executable to use for agent processes',
     )
     agent_server_module: str = Field(
-        default='openhands.agent_server',
+        default='vibengineering.agent_server',
         description='Python module for the agent server',
     )
     health_check_path: str = Field(
@@ -430,7 +430,7 @@ class ProcessSandboxServiceInjector(SandboxServiceInjector):
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[SandboxService, None]:
         # Define inline to prevent circular lookup
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_httpx_client,
             get_sandbox_spec_service,
             get_user_context,

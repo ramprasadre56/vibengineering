@@ -4,27 +4,27 @@ from abc import ABC, abstractmethod
 
 import socketio
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.config.llm_config import LLMConfig
-from openhands.events.action import MessageAction
-from openhands.server.config.server_config import ServerConfig
-from openhands.server.data_models.agent_loop_info import AgentLoopInfo
-from openhands.server.monitoring import MonitoringListener
-from openhands.server.session.agent_session import AgentSession
-from openhands.server.session.conversation import ServerConversation
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.files import FileStore
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.events.action import MessageAction
+from vibengineering.server.config.server_config import ServerConfig
+from vibengineering.server.data_models.agent_loop_info import AgentLoopInfo
+from vibengineering.server.monitoring import MonitoringListener
+from vibengineering.server.session.agent_session import AgentSession
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.files import FileStore
 
 
 class ConversationManager(ABC):
-    """Abstract base class for managing conversations in OpenHands.
+    """Abstract base class for managing conversations in Vibengineering.
 
     This class defines the interface for managing conversations, whether in standalone
     or clustered mode. It handles the lifecycle of conversations, including creation,
     attachment, detachment, and cleanup.
 
-    This is an extension point in OpenHands, that applications built on it can use to modify behavior via server configuration, without modifying its code.
+    This is an extension point in Vibengineering, that applications built on it can use to modify behavior via server configuration, without modifying its code.
     Applications can provide their own
     implementation by:
     1. Creating a class that inherits from ConversationManager
@@ -40,11 +40,11 @@ class ConversationManager(ABC):
     - Integration with external conversation management systems
     - Enhanced monitoring or logging capabilities
 
-    The implementation class is instantiated via get_impl() in openhands.server.shared.py.
+    The implementation class is instantiated via get_impl() in vibengineering.server.shared.py.
     """
 
     sio: socketio.AsyncServer
-    config: OpenHandsConfig
+    config: VibengineeringConfig
     file_store: FileStore
     conversation_store: ConversationStore
 
@@ -152,7 +152,7 @@ class ConversationManager(ABC):
     def get_instance(
         cls,
         sio: socketio.AsyncServer,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         file_store: FileStore,
         server_config: ServerConfig,
         monitoring_listener: MonitoringListener,

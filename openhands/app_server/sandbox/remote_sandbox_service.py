@@ -11,20 +11,20 @@ from pydantic import Field
 from sqlalchemy import Column, String, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.agent_server.models import ConversationInfo, EventPage
-from openhands.agent_server.utils import utc_now
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+from vibengineering.agent_server.models import ConversationInfo, EventPage
+from vibengineering.agent_server.utils import utc_now
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
 )
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationInfo,
 )
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.event.event_service import EventService
-from openhands.app_server.event_callback.event_callback_service import (
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.event.event_service import EventService
+from vibengineering.app_server.event_callback.event_callback_service import (
     EventCallbackService,
 )
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     VSCODE,
     WORKER_1,
@@ -34,17 +34,17 @@ from openhands.app_server.sandbox.sandbox_models import (
     SandboxPage,
     SandboxStatus,
 )
-from openhands.app_server.sandbox.sandbox_service import (
+from vibengineering.app_server.sandbox.sandbox_service import (
     SandboxService,
     SandboxServiceInjector,
 )
-from openhands.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
-from openhands.app_server.sandbox.sandbox_spec_service import SandboxSpecService
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.user.specifiy_user_context import ADMIN, USER_CONTEXT_ATTR
-from openhands.app_server.user.user_context import UserContext
-from openhands.app_server.utils.sql_utils import Base, UtcDateTime
-from openhands.sdk.utils.paging import page_iterator
+from vibengineering.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
+from vibengineering.app_server.sandbox.sandbox_spec_service import SandboxSpecService
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.user.specifiy_user_context import ADMIN, USER_CONTEXT_ATTR
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.app_server.utils.sql_utils import Base, UtcDateTime
+from vibengineering.sdk.utils.paging import page_iterator
 
 _logger = logging.getLogger(__name__)
 WEBHOOK_CALLBACK_VARIABLE = 'OH_WEBHOOKS_0_BASE_URL'
@@ -602,7 +602,7 @@ async def poll_agent_servers(api_url: str, api_key: str, sleep_interval: int):
     servers for the most recent data.
 
     This is because webhook callbacks cannot be invoked."""
-    from openhands.app_server.config import (
+    from vibengineering.app_server.config import (
         get_app_conversation_info_service,
         get_event_callback_service,
         get_event_service,
@@ -778,7 +778,7 @@ class RemoteSandboxServiceInjector(SandboxServiceInjector):
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[SandboxService, None]:
         # Define inline to prevent circular lookup
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_db_session,
             get_global_config,
             get_httpx_client,

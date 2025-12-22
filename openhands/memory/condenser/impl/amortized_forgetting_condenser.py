@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from openhands.core.config.condenser_config import AmortizedForgettingCondenserConfig
-from openhands.events.action.agent import CondensationAction
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.memory.condenser.condenser import (
+from vibengineering.core.config.condenser_config import AmortizedForgettingCondenserConfig
+from vibengineering.events.action.agent import CondensationAction
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.memory.condenser.condenser import (
     Condensation,
     RollingCondenser,
     View,

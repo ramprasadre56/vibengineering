@@ -5,39 +5,39 @@ from unittest.mock import MagicMock, Mock
 import pytest
 from litellm import ChatCompletionMessageToolCall
 
-from openhands.controller.state.state import State
-from openhands.core.config.agent_config import AgentConfig
-from openhands.core.message import ImageContent, Message, TextContent
-from openhands.events.action import (
+from vibengineering.controller.state.state import State
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.core.message import ImageContent, Message, TextContent
+from vibengineering.events.action import (
     AgentFinishAction,
     CmdRunAction,
     MessageAction,
 )
-from openhands.events.action.message import SystemMessageAction
-from openhands.events.event import (
+from vibengineering.events.action.message import SystemMessageAction
+from vibengineering.events.event import (
     Event,
     EventSource,
     FileEditSource,
     FileReadSource,
     RecallType,
 )
-from openhands.events.observation import CmdOutputObservation
-from openhands.events.observation.agent import (
+from vibengineering.events.observation import CmdOutputObservation
+from vibengineering.events.observation.agent import (
     MicroagentKnowledge,
     RecallObservation,
 )
-from openhands.events.observation.browse import BrowserOutputObservation
-from openhands.events.observation.commands import (
+from vibengineering.events.observation.browse import BrowserOutputObservation
+from vibengineering.events.observation.commands import (
     CmdOutputMetadata,
     IPythonRunCellObservation,
 )
-from openhands.events.observation.delegate import AgentDelegateObservation
-from openhands.events.observation.error import ErrorObservation
-from openhands.events.observation.files import FileEditObservation, FileReadObservation
-from openhands.events.observation.reject import UserRejectObservation
-from openhands.events.tool import ToolCallMetadata
-from openhands.memory.conversation_memory import ConversationMemory
-from openhands.utils.prompt import PromptManager, RepositoryInfo, RuntimeInfo
+from vibengineering.events.observation.delegate import AgentDelegateObservation
+from vibengineering.events.observation.error import ErrorObservation
+from vibengineering.events.observation.files import FileEditObservation, FileReadObservation
+from vibengineering.events.observation.reject import UserRejectObservation
+from vibengineering.events.tool import ToolCallMetadata
+from vibengineering.memory.conversation_memory import ConversationMemory
+from vibengineering.utils.prompt import PromptManager, RepositoryInfo, RuntimeInfo
 
 
 @pytest.fixture
@@ -69,9 +69,9 @@ def conversation_memory(agent_config):
 
 @pytest.fixture
 def prompt_dir(tmp_path):
-    # Copy contents from "openhands/agenthub/codeact_agent" to the temp directory
+    # Copy contents from "vibengineering/agenthub/codeact_agent" to the temp directory
     shutil.copytree(
-        'openhands/agenthub/codeact_agent/prompts', tmp_path, dirs_exist_ok=True
+        'vibengineering/agenthub/codeact_agent/prompts', tmp_path, dirs_exist_ok=True
     )
 
     # Return the temporary directory path
@@ -1670,7 +1670,7 @@ def test_process_events_does_not_reinsert_condensed_initial_message(
     initial_user_message._id = 1
 
     # Create a condensation summary observation
-    from openhands.events.observation.agent import AgentCondensationObservation
+    from vibengineering.events.observation.agent import AgentCondensationObservation
 
     condensation_summary = AgentCondensationObservation(
         content='Summary: User requested tasks A, B, C. Task A was completed successfully.'

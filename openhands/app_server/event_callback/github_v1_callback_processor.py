@@ -7,24 +7,24 @@ import httpx
 from github import Github, GithubIntegration
 from pydantic import Field
 
-from openhands.agent_server.models import AskAgentRequest, AskAgentResponse
-from openhands.app_server.event_callback.event_callback_models import (
+from vibengineering.agent_server.models import AskAgentRequest, AskAgentResponse
+from vibengineering.app_server.event_callback.event_callback_models import (
     EventCallback,
     EventCallbackProcessor,
 )
-from openhands.app_server.event_callback.event_callback_result_models import (
+from vibengineering.app_server.event_callback.event_callback_result_models import (
     EventCallbackResult,
     EventCallbackResultStatus,
 )
-from openhands.app_server.event_callback.util import (
+from vibengineering.app_server.event_callback.util import (
     ensure_conversation_found,
     ensure_running_sandbox,
     get_agent_server_url_from_sandbox,
     get_conversation_url,
     get_prompt_template,
 )
-from openhands.sdk import Event
-from openhands.sdk.event import ConversationStateUpdateEvent
+from vibengineering.sdk import Event
+from vibengineering.sdk.event import ConversationStateUpdateEvent
 
 _logger = logging.getLogger(__name__)
 
@@ -86,7 +86,7 @@ class GithubV1CallbackProcessor(EventCallbackProcessor):
                     and os.getenv('GITHUB_APP_PRIVATE_KEY')
                 ):
                     await self._post_summary_to_github(
-                        f'OpenHands encountered an error: **{str(e)}**.\n\n'
+                        f'Vibengineering encountered an error: **{str(e)}**.\n\n'
                         f'[See the conversation]({get_conversation_url().format(conversation_id)})'
                         'for more information.'
                     )
@@ -241,13 +241,13 @@ class GithubV1CallbackProcessor(EventCallbackProcessor):
         is handled by __call__.
         """
         # Import services within the method to avoid circular imports
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_app_conversation_info_service,
             get_httpx_client,
             get_sandbox_service,
         )
-        from openhands.app_server.services.injector import InjectorState
-        from openhands.app_server.user.specifiy_user_context import (
+        from vibengineering.app_server.services.injector import InjectorState
+        from vibengineering.app_server.user.specifiy_user_context import (
             ADMIN,
             USER_CONTEXT_ATTR,
         )

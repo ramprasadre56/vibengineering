@@ -1,5 +1,5 @@
-from openhands.security.analyzer import SecurityAnalyzer
-from openhands.security.llm import LLMRiskAnalyzer
+from vibengineering.security.analyzer import SecurityAnalyzer
+from vibengineering.security.llm import LLMRiskAnalyzer
 
 __all__ = [
     'SecurityAnalyzer',

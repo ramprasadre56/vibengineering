@@ -17,23 +17,23 @@ from uuid import uuid4
 import httpx
 import pytest
 
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationInfo,
 )
-from openhands.app_server.event_callback.event_callback_models import EventCallback
-from openhands.app_server.event_callback.event_callback_result_models import (
+from vibengineering.app_server.event_callback.event_callback_models import EventCallback
+from vibengineering.app_server.event_callback.event_callback_result_models import (
     EventCallbackResultStatus,
 )
-from openhands.app_server.event_callback.github_v1_callback_processor import (
+from vibengineering.app_server.event_callback.github_v1_callback_processor import (
     GithubV1CallbackProcessor,
 )
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     ExposedUrl,
     SandboxInfo,
     SandboxStatus,
 )
-from openhands.events.action.message import MessageAction
-from openhands.sdk.event import ConversationStateUpdateEvent
+from vibengineering.events.action.message import MessageAction
+from vibengineering.sdk.event import ConversationStateUpdateEvent
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -205,16 +205,16 @@ class TestGithubV1CallbackProcessor:
             'GITHUB_APP_PRIVATE_KEY': 'test_private_key',
         },
     )
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
     )
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
     )
-    @patch('openhands.app_server.event_callback.github_v1_callback_processor.Github')
+    @patch('vibengineering.app_server.event_callback.github_v1_callback_processor.Github')
     async def test_successful_callback_execution(
         self,
         mock_github,
@@ -295,16 +295,16 @@ class TestGithubV1CallbackProcessor:
             'GITHUB_APP_PRIVATE_KEY': 'test_private_key',
         },
     )
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
     )
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
     )
-    @patch('openhands.app_server.event_callback.github_v1_callback_processor.Github')
+    @patch('vibengineering.app_server.event_callback.github_v1_callback_processor.Github')
     async def test_successful_inline_pr_comment(
         self,
         mock_github,
@@ -362,9 +362,9 @@ class TestGithubV1CallbackProcessor:
     # Error paths
     # ------------------------------------------------------------------ #
 
-    @patch('openhands.app_server.config.get_httpx_client')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
     async def test_missing_installation_id(
         self,
         mock_get_app_conversation_info_service,
@@ -399,9 +399,9 @@ class TestGithubV1CallbackProcessor:
         assert 'Missing installation ID' in result.detail
 
     @patch.dict(os.environ, {}, clear=True)
-    @patch('openhands.app_server.config.get_httpx_client')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
     async def test_missing_github_credentials(
         self,
         mock_get_app_conversation_info_service,
@@ -440,8 +440,8 @@ class TestGithubV1CallbackProcessor:
             'GITHUB_APP_PRIVATE_KEY': 'test_private_key',
         },
     )
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
-    @patch('openhands.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
     async def test_sandbox_not_running(
         self,
         mock_get_sandbox_service,
@@ -491,11 +491,11 @@ class TestGithubV1CallbackProcessor:
             'GITHUB_APP_PRIVATE_KEY': 'test_private_key',
         },
     )
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
     )
     async def test_agent_server_http_error(
         self,
@@ -549,11 +549,11 @@ class TestGithubV1CallbackProcessor:
             'GITHUB_APP_PRIVATE_KEY': 'test_private_key',
         },
     )
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.get_prompt_template'
     )
     async def test_agent_server_timeout(
         self,
@@ -619,7 +619,7 @@ class TestGithubV1CallbackProcessor:
         },
     )
     @patch(
-        'openhands.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
+        'vibengineering.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
     )
     def test_get_installation_access_token_success(
         self, mock_github_integration, github_callback_processor
@@ -638,7 +638,7 @@ class TestGithubV1CallbackProcessor:
         )
         mock_integration_instance.get_access_token.assert_called_once_with(12345)
 
-    @patch('openhands.app_server.event_callback.github_v1_callback_processor.Github')
+    @patch('vibengineering.app_server.event_callback.github_v1_callback_processor.Github')
     async def test_post_summary_to_github_issue_comment(
         self, mock_github, github_callback_processor
     ):
@@ -661,7 +661,7 @@ class TestGithubV1CallbackProcessor:
         mock_repo.get_issue.assert_called_once_with(number=42)
         mock_issue.create_comment.assert_called_once_with('Test summary')
 
-    @patch('openhands.app_server.event_callback.github_v1_callback_processor.Github')
+    @patch('vibengineering.app_server.event_callback.github_v1_callback_processor.Github')
     async def test_post_summary_to_github_pr_comment(
         self, mock_github, github_callback_processor_inline
     ):
@@ -705,9 +705,9 @@ class TestGithubV1CallbackProcessor:
             'WEB_HOST': 'test.example.com',
         },
     )
-    @patch('openhands.app_server.config.get_httpx_client')
-    @patch('openhands.app_server.config.get_sandbox_service')
-    @patch('openhands.app_server.config.get_app_conversation_info_service')
+    @patch('vibengineering.app_server.config.get_httpx_client')
+    @patch('vibengineering.app_server.config.get_sandbox_service')
+    @patch('vibengineering.app_server.config.get_app_conversation_info_service')
     async def test_exception_handling_posts_error_to_github(
         self,
         mock_get_app_conversation_info_service,
@@ -733,10 +733,10 @@ class TestGithubV1CallbackProcessor:
 
         with (
             patch(
-                'openhands.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
+                'vibengineering.app_server.event_callback.github_v1_callback_processor.GithubIntegration'
             ) as mock_github_integration,
             patch(
-                'openhands.app_server.event_callback.github_v1_callback_processor.Github'
+                'vibengineering.app_server.event_callback.github_v1_callback_processor.Github'
             ) as mock_github,
         ):
             mock_integration = MagicMock()
@@ -764,7 +764,7 @@ class TestGithubV1CallbackProcessor:
         call_args = mock_issue.create_comment.call_args
         error_comment = call_args[1].get('body') or call_args[0][0]
         assert (
-            'OpenHands encountered an error: **Simulated agent server error**'
+            'Vibengineering encountered an error: **Simulated agent server error**'
             in error_comment
         )
         assert f'conversations/{conversation_id}' in error_comment

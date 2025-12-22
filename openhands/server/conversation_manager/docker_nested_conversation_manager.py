@@ -13,38 +13,38 @@ import httpx
 import socketio
 from docker.models.containers import Container
 
-from openhands.controller.agent import Agent
-from openhands.core.config import OpenHandsConfig
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import MessageAction
-from openhands.events.nested_event_store import NestedEventStore
-from openhands.events.stream import EventStream
-from openhands.experiments.experiment_manager import ExperimentManagerImpl
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderHandler
-from openhands.runtime import get_runtime_cls
-from openhands.runtime.impl.docker.docker_runtime import DockerRuntime
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.server.config.server_config import ServerConfig
-from openhands.server.constants import ROOM_KEY
-from openhands.server.conversation_manager.conversation_manager import (
+from vibengineering.controller.agent import Agent
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import MessageAction
+from vibengineering.events.nested_event_store import NestedEventStore
+from vibengineering.events.stream import EventStream
+from vibengineering.experiments.experiment_manager import ExperimentManagerImpl
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderHandler
+from vibengineering.runtime import get_runtime_cls
+from vibengineering.runtime.impl.docker.docker_runtime import DockerRuntime
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.server.config.server_config import ServerConfig
+from vibengineering.server.constants import ROOM_KEY
+from vibengineering.server.conversation_manager.conversation_manager import (
     ConversationManager,
 )
-from openhands.server.data_models.agent_loop_info import AgentLoopInfo
-from openhands.server.monitoring import MonitoringListener
-from openhands.server.session.conversation import ServerConversation
-from openhands.server.session.conversation_init_data import ConversationInitData
-from openhands.server.session.session import WebSession as Session
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.data_models.conversation_metadata import ConversationMetadata
-from openhands.storage.data_models.conversation_status import ConversationStatus
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.files import FileStore
-from openhands.storage.locations import get_conversation_dir
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.http_session import httpx_verify_option
-from openhands.utils.import_utils import get_impl
-from openhands.utils.utils import create_registry_and_conversation_stats
+from vibengineering.server.data_models.agent_loop_info import AgentLoopInfo
+from vibengineering.server.monitoring import MonitoringListener
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.server.session.conversation_init_data import ConversationInitData
+from vibengineering.server.session.session import WebSession as Session
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.data_models.conversation_metadata import ConversationMetadata
+from vibengineering.storage.data_models.conversation_status import ConversationStatus
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.locations import get_conversation_dir
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.http_session import httpx_verify_option
+from vibengineering.utils.import_utils import get_impl
+from vibengineering.utils.utils import create_registry_and_conversation_stats
 
 
 @dataclass
@@ -52,7 +52,7 @@ class DockerNestedConversationManager(ConversationManager):
     """ServerConversation manager where the agent loops exist inside the docker containers."""
 
     sio: socketio.AsyncServer
-    config: OpenHandsConfig
+    config: VibengineeringConfig
     server_config: ServerConfig
     file_store: FileStore
     docker_client: docker.DockerClient = field(default_factory=docker.from_env)
@@ -96,9 +96,9 @@ class DockerNestedConversationManager(ConversationManager):
         containers: list[Container] = self.docker_client.containers.list()
         names = (container.name or '' for container in containers)
         conversation_ids = {
-            name[len('openhands-runtime-') :]
+            name[len('vibengineering-runtime-') :]
             for name in names
-            if name.startswith('openhands-runtime-')
+            if name.startswith('vibengineering-runtime-')
         }
         if filter_to_sids is not None:
             conversation_ids = {
@@ -316,7 +316,7 @@ class DockerNestedConversationManager(ConversationManager):
     async def close_session(self, sid: str):
         # First try to graceful stop server.
         try:
-            container = self.docker_client.containers.get(f'openhands-runtime-{sid}')
+            container = self.docker_client.containers.get(f'vibengineering-runtime-{sid}')
         except docker.errors.NotFound:
             return
         try:
@@ -394,10 +394,10 @@ class DockerNestedConversationManager(ConversationManager):
         containers: list[Container] = self.docker_client.containers.list()
         for container in containers:
             if not container.name or not container.name.startswith(
-                'openhands-runtime-'
+                'vibengineering-runtime-'
             ):
                 continue
-            conversation_id = container.name[len('openhands-runtime-') :]
+            conversation_id = container.name[len('vibengineering-runtime-') :]
             if filter_to_sids is not None and conversation_id not in filter_to_sids:
                 continue
             nested_url = self.get_nested_url_for_container(container)
@@ -438,7 +438,7 @@ class DockerNestedConversationManager(ConversationManager):
     def get_instance(
         cls,
         sio: socketio.AsyncServer,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         file_store: FileStore,
         server_config: ServerConfig,
         monitoring_listener: MonitoringListener,
@@ -472,14 +472,14 @@ class DockerNestedConversationManager(ConversationManager):
         return store
 
     def _get_nested_url(self, sid: str) -> str:
-        container = self.docker_client.containers.get(f'openhands-runtime-{sid}')
+        container = self.docker_client.containers.get(f'vibengineering-runtime-{sid}')
         return self.get_nested_url_for_container(container)
 
     def get_nested_url_for_container(self, container: Container) -> str:
         env = container.attrs['Config']['Env']
         container_port = int(next(e[5:] for e in env if e.startswith('port=')))
         container_name = container.name or ''
-        conversation_id = container_name[len('openhands-runtime-') :]
+        conversation_id = container_name[len('vibengineering-runtime-') :]
         nested_url = f'{self.config.sandbox.local_runtime_url}:{container_port}/api/conversations/{conversation_id}'
         return nested_url
 
@@ -543,7 +543,7 @@ class DockerNestedConversationManager(ConversationManager):
         # This session is created here only because it is the easiest way to get a runtime, which
         # is the easiest way to create the needed docker container
 
-        config: OpenHandsConfig = ExperimentManagerImpl.run_config_variant_test(
+        config: VibengineeringConfig = ExperimentManagerImpl.run_config_variant_test(
             user_id, sid, self.config
         )
 
@@ -568,12 +568,12 @@ class DockerNestedConversationManager(ConversationManager):
         config = config.model_copy(deep=True)
         env_vars = config.sandbox.runtime_startup_env_vars
         env_vars['CONVERSATION_MANAGER_CLASS'] = (
-            'openhands.server.conversation_manager.standalone_conversation_manager.StandaloneConversationManager'
+            'vibengineering.server.conversation_manager.standalone_conversation_manager.StandaloneConversationManager'
         )
         env_vars['SERVE_FRONTEND'] = '0'
         env_vars['RUNTIME'] = 'local'
         # TODO: In the long term we may come up with a more secure strategy for user management within the nested runtime.
-        env_vars['USER'] = 'openhands' if config.run_as_openhands else 'root'
+        env_vars['USER'] = 'vibengineering' if config.run_as_vibengineering else 'root'
         env_vars['SANDBOX_USER_ID'] = str(config.sandbox.user_id)
         env_vars['SESSION_API_KEY'] = self._get_session_api_key_for_conversation(sid)
         # We need to be able to specify the nested conversation id within the nested runtime
@@ -598,7 +598,7 @@ class DockerNestedConversationManager(ConversationManager):
             )
 
             volumes.append(
-                f'{file_store_path}/{conversation_dir}:/root/.openhands/{conversation_dir}:rw'
+                f'{file_store_path}/{conversation_dir}:/root/.vibengineering/{conversation_dir}:rw'
             )
 
         config.sandbox.volumes = ','.join([v for v in volumes if v is not None])
@@ -615,7 +615,7 @@ class DockerNestedConversationManager(ConversationManager):
             plugins=agent.sandbox_plugins,
             headless_mode=False,
             attach_to_existing=False,
-            main_module='openhands.server',
+            main_module='vibengineering.server',
             llm_registry=llm_registry,
         )
 

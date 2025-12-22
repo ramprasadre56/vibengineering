@@ -4,17 +4,17 @@ from datetime import datetime
 from typing import AsyncGenerator
 from uuid import UUID
 
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversation,
     AppConversationPage,
     AppConversationSortOrder,
     AppConversationStartRequest,
     AppConversationStartTask,
 )
-from openhands.app_server.sandbox.sandbox_models import SandboxInfo
-from openhands.app_server.services.injector import Injector
-from openhands.sdk.utils.models import DiscriminatedUnionMixin
-from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+from vibengineering.app_server.sandbox.sandbox_models import SandboxInfo
+from vibengineering.app_server.services.injector import Injector
+from vibengineering.sdk.utils.models import DiscriminatedUnionMixin
+from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
 
 
 class AppConversationService(ABC):
@@ -78,7 +78,7 @@ class AppConversationService(ABC):
         the progress of the task.
         """
         # This is an abstract method - concrete implementations should provide real values
-        from openhands.app_server.app_conversation.app_conversation_models import (
+        from vibengineering.app_server.app_conversation.app_conversation_models import (
             AppConversationStartRequest,
         )
 

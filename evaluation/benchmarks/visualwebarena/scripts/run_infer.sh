@@ -24,7 +24,7 @@ if [ -z "$AGENT" ]; then
   AGENT="VisualBrowsingAgent"
 fi
 
-get_openhands_version
+get_vibengineering_version
 
 echo "AGENT: $AGENT"
 echo "AGENT_VERSION: $OPENHANDS_VERSION"

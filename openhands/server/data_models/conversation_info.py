@@ -1,10 +1,10 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
-from openhands.integrations.service_types import ProviderType
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.storage.data_models.conversation_metadata import ConversationTrigger
-from openhands.storage.data_models.conversation_status import ConversationStatus
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.storage.data_models.conversation_metadata import ConversationTrigger
+from vibengineering.storage.data_models.conversation_status import ConversationStatus
 
 
 @dataclass

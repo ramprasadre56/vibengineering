@@ -1,11 +1,11 @@
-import { OpenHandsAction } from "./actions";
-import { OpenHandsObservation } from "./observations";
-import { OpenHandsVariance } from "./variances";
+import { VibengineeringAction } from "./actions";
+import { VibengineeringObservation } from "./observations";
+import { VibengineeringVariance } from "./variances";
 
 /**
  * @deprecated Will be removed once we fully transition to v1 events
  */
-export type OpenHandsParsedEvent =
-  | OpenHandsAction
-  | OpenHandsObservation
-  | OpenHandsVariance;
+export type VibengineeringParsedEvent =
+  | VibengineeringAction
+  | VibengineeringObservation
+  | VibengineeringVariance;

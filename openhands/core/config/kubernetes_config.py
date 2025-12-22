@@ -5,7 +5,7 @@ class KubernetesConfig(BaseModel):
     """Configuration for Kubernetes runtime.
 
     Attributes:
-        namespace: The Kubernetes namespace to use for OpenHands resources
+        namespace: The Kubernetes namespace to use for Vibengineering resources
         ingress_domain: Domain for ingress resources
         pvc_storage_size: Size of the persistent volume claim (e.g. "2Gi")
         pvc_storage_class: Storage class for persistent volume claims
@@ -21,7 +21,7 @@ class KubernetesConfig(BaseModel):
 
     namespace: str = Field(
         default='default',
-        description='The Kubernetes namespace to use for OpenHands resources',
+        description='The Kubernetes namespace to use for Vibengineering resources',
     )
     ingress_domain: str = Field(
         default='localhost', description='Domain for ingress resources'

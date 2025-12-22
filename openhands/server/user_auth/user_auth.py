@@ -6,13 +6,13 @@ from enum import Enum
 from fastapi import Request
 from pydantic import SecretStr
 
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.server.settings import Settings
-from openhands.server.shared import server_config
-from openhands.storage.data_models.secrets import Secrets
-from openhands.storage.secrets.secrets_store import SecretsStore
-from openhands.storage.settings.settings_store import SettingsStore
-from openhands.utils.import_utils import get_impl
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.server.settings import Settings
+from vibengineering.server.shared import server_config
+from vibengineering.storage.data_models.secrets import Secrets
+from vibengineering.storage.secrets.secrets_store import SecretsStore
+from vibengineering.storage.settings.settings_store import SettingsStore
+from vibengineering.utils.import_utils import get_impl
 
 
 class AuthType(Enum):
@@ -23,13 +23,13 @@ class AuthType(Enum):
 class UserAuth(ABC):
     """Abstract base class for user authentication.
 
-    This is an extension point in OpenHands that allows applications to provide their own
+    This is an extension point in Vibengineering that allows applications to provide their own
     authentication mechanisms. Applications can substitute their own implementation by:
     1. Creating a class that inherits from UserAuth
     2. Implementing all required methods
     3. Setting server_config.user_auth_class to the fully qualified name of the class
 
-    The class is instantiated via get_impl() in openhands.server.shared.py.
+    The class is instantiated via get_impl() in vibengineering.server.shared.py.
     """
 
     _settings: Settings | None

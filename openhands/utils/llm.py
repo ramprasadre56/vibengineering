@@ -6,12 +6,12 @@ with warnings.catch_warnings():
     warnings.simplefilter('ignore')
     import litellm
 
-from openhands.core.config import LLMConfig, OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.llm import bedrock
+from vibengineering.core.config import LLMConfig, VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.llm import bedrock
 
 
-def get_supported_llm_models(config: OpenHandsConfig) -> list[str]:
+def get_supported_llm_models(config: VibengineeringConfig) -> list[str]:
     """Get all models supported by LiteLLM.
 
     This function combines models from litellm and Bedrock, removing any
@@ -53,24 +53,24 @@ def get_supported_llm_models(config: OpenHandsConfig) -> list[str]:
             except httpx.HTTPError as e:
                 logger.error(f'Error getting OLLAMA models: {e}')
 
-    # Add OpenHands provider models
-    openhands_models = [
-        'openhands/claude-sonnet-4-20250514',
-        'openhands/claude-sonnet-4-5-20250929',
-        'openhands/gpt-5-2025-08-07',
-        'openhands/gpt-5-mini-2025-08-07',
-        'openhands/claude-opus-4-20250514',
-        'openhands/claude-opus-4-5-20251101',
-        'openhands/gemini-2.5-pro',
-        'openhands/o3',
-        'openhands/o4-mini',
-        'openhands/devstral-small-2505',
-        'openhands/devstral-small-2507',
-        'openhands/devstral-medium-2507',
-        'openhands/kimi-k2-0711-preview',
-        'openhands/qwen3-coder-480b',
+    # Add Vibengineering provider models
+    vibengineering_models = [
+        'vibengineering/claude-sonnet-4-20250514',
+        'vibengineering/claude-sonnet-4-5-20250929',
+        'vibengineering/gpt-5-2025-08-07',
+        'vibengineering/gpt-5-mini-2025-08-07',
+        'vibengineering/claude-opus-4-20250514',
+        'vibengineering/claude-opus-4-5-20251101',
+        'vibengineering/gemini-2.5-pro',
+        'vibengineering/o3',
+        'vibengineering/o4-mini',
+        'vibengineering/devstral-small-2505',
+        'vibengineering/devstral-small-2507',
+        'vibengineering/devstral-medium-2507',
+        'vibengineering/kimi-k2-0711-preview',
+        'vibengineering/qwen3-coder-480b',
     ]
-    model_list = openhands_models + model_list
+    model_list = vibengineering_models + model_list
 
     # Add Clarifai provider models (via OpenAI-compatible endpoint)
     clarifai_models = [

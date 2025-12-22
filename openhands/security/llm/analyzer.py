@@ -4,9 +4,9 @@ from typing import Any
 
 from fastapi import Request
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.action import Action, ActionSecurityRisk
-from openhands.security.analyzer import SecurityAnalyzer
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.action import Action, ActionSecurityRisk
+from vibengineering.security.analyzer import SecurityAnalyzer
 
 
 class LLMRiskAnalyzer(SecurityAnalyzer):

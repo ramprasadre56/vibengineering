@@ -5,12 +5,12 @@ import time
 
 import docker
 
-from openhands.core.exceptions import AgentRuntimeBuildError
-from openhands.core.logger import RollingLogger
-from openhands.core.logger import openhands_logger as logger
-from openhands.runtime.builder.base import RuntimeBuilder
-from openhands.utils.term_color import TermColor, colorize
-from openhands.version import get_version
+from vibengineering.core.exceptions import AgentRuntimeBuildError
+from vibengineering.core.logger import RollingLogger
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.runtime.builder.base import RuntimeBuilder
+from vibengineering.utils.term_color import TermColor, colorize
+from vibengineering.version import get_version
 
 
 class DockerRuntimeBuilder(RuntimeBuilder):
@@ -97,12 +97,12 @@ class DockerRuntimeBuilder(RuntimeBuilder):
             raise AgentRuntimeBuildError('Podman server version must be >= 4.9.0')
 
         if not DockerRuntimeBuilder.check_buildx(self.is_podman):
-            # when running openhands in a container, there might not be a "docker"
+            # when running vibengineering in a container, there might not be a "docker"
             # binary available, in which case we need to download docker binary.
-            # since the official openhands app image is built from debian, we use
+            # since the official vibengineering app image is built from debian, we use
             # debian way to install docker binary
             logger.info(
-                'No docker binary available inside openhands-app container, trying to download online...'
+                'No docker binary available inside vibengineering-app container, trying to download online...'
             )
             commands = [
                 'apt-get update',

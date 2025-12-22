@@ -1,9 +1,9 @@
 {
-    "name": "openhands-memory-monitor",
-    "displayName": "OpenHands Memory Monitor",
+    "name": "vibengineering-memory-monitor",
+    "displayName": "Vibengineering Memory Monitor",
     "description": "A VSCode extension for monitoring system and process memory usage",
     "version": "0.1.0",
-    "publisher": "openhands",
+    "publisher": "vibengineering",
     "engines": {
         "vscode": "^1.98.2"
     },
@@ -18,31 +18,31 @@
     "contributes": {
         "commands": [
             {
-                "command": "openhands-memory-monitor.startMemoryMonitor",
+                "command": "vibengineering-memory-monitor.startMemoryMonitor",
                 "title": "Start Memory Monitor"
             },
             {
-                "command": "openhands-memory-monitor.stopMemoryMonitor",
+                "command": "vibengineering-memory-monitor.stopMemoryMonitor",
                 "title": "Stop Memory Monitor"
             },
             {
-                "command": "openhands-memory-monitor.showMemoryDetails",
+                "command": "vibengineering-memory-monitor.showMemoryDetails",
                 "title": "Show Memory Details"
             }
         ],
         "menus": {
             "commandPalette": [
                 {
-                    "command": "openhands-memory-monitor.startMemoryMonitor",
-                    "group": "OpenHands"
+                    "command": "vibengineering-memory-monitor.startMemoryMonitor",
+                    "group": "Vibengineering"
                 },
                 {
-                    "command": "openhands-memory-monitor.stopMemoryMonitor",
-                    "group": "OpenHands"
+                    "command": "vibengineering-memory-monitor.stopMemoryMonitor",
+                    "group": "Vibengineering"
                 },
                 {
-                    "command": "openhands-memory-monitor.showMemoryDetails",
-                    "group": "OpenHands"
+                    "command": "vibengineering-memory-monitor.showMemoryDetails",
+                    "group": "Vibengineering"
                 }
             ]
         }

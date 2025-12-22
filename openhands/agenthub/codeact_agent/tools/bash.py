@@ -1,11 +1,11 @@
 from litellm import ChatCompletionToolParam, ChatCompletionToolParamFunctionChunk
 
-from openhands.agenthub.codeact_agent.tools.prompt import refine_prompt
-from openhands.agenthub.codeact_agent.tools.security_utils import (
+from vibengineering.agenthub.codeact_agent.tools.prompt import refine_prompt
+from vibengineering.agenthub.codeact_agent.tools.security_utils import (
     RISK_LEVELS,
     SECURITY_RISK_DESC,
 )
-from openhands.llm.tool_names import EXECUTE_BASH_TOOL_NAME
+from vibengineering.llm.tool_names import EXECUTE_BASH_TOOL_NAME
 
 _DETAILED_BASH_DESCRIPTION = """Execute a bash command in the terminal within a persistent shell session.
 

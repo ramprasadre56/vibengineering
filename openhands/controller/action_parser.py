@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-from openhands.events.action import Action
+from vibengineering.events.action import Action
 
 
 class ActionParseError(Exception):

@@ -3,13 +3,13 @@ from urllib.parse import quote
 
 import httpx
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.resolver.interfaces.issue import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.resolver.interfaces.issue import (
     Issue,
     IssueHandlerInterface,
     ReviewThread,
 )
-from openhands.resolver.utils import extract_issue_references
+from vibengineering.resolver.utils import extract_issue_references
 
 
 class GitlabIssueHandler(IssueHandlerInterface):
@@ -220,7 +220,7 @@ class GitlabIssueHandler(IssueHandlerInterface):
         discussions = response.json()
         if len(discussions.get('notes', [])) > 0:
             data = {
-                'body': f'Openhands fix success summary\n\n\n{reply}',
+                'body': f'Vibengineering fix success summary\n\n\n{reply}',
                 'note_id': discussions.get('notes', [])[-1]['id'],
             }
             response = httpx.post(

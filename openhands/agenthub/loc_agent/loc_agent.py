@@ -1,14 +1,14 @@
 from typing import TYPE_CHECKING
 
-import openhands.agenthub.loc_agent.function_calling as locagent_function_calling
-from openhands.agenthub.codeact_agent import CodeActAgent
-from openhands.core.config import AgentConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.llm.llm_registry import LLMRegistry
+import vibengineering.agenthub.loc_agent.function_calling as locagent_function_calling
+from vibengineering.agenthub.codeact_agent import CodeActAgent
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.llm.llm_registry import LLMRegistry
 
 if TYPE_CHECKING:
-    from openhands.events.action import Action
-    from openhands.llm.llm import ModelResponse
+    from vibengineering.events.action import Action
+    from vibengineering.llm.llm import ModelResponse
 
 
 class LocAgent(CodeActAgent):

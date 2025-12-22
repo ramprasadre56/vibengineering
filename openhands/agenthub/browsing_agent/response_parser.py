@@ -1,9 +1,9 @@
 import ast
 import re
 
-from openhands.controller.action_parser import ActionParser, ResponseParser
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.controller.action_parser import ActionParser, ResponseParser
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     Action,
     BrowseInteractiveAction,
 )

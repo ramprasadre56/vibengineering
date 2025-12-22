@@ -4,8 +4,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
-from openhands.agent_server.utils import OpenHandsUUID, utc_now
-from openhands.sdk.event.types import EventID
+from vibengineering.agent_server.utils import VibengineeringUUID, utc_now
+from vibengineering.sdk.event.types import EventID
 
 
 class EventCallbackResultStatus(Enum):
@@ -21,11 +21,11 @@ class EventCallbackResultSortOrder(Enum):
 class EventCallbackResult(BaseModel):
     """Object representing the result of an event callback."""
 
-    id: OpenHandsUUID = Field(default_factory=uuid4)
+    id: VibengineeringUUID = Field(default_factory=uuid4)
     status: EventCallbackResultStatus
-    event_callback_id: OpenHandsUUID
+    event_callback_id: VibengineeringUUID
     event_id: EventID
-    conversation_id: OpenHandsUUID
+    conversation_id: VibengineeringUUID
     detail: str | None = None
     created_at: datetime = Field(default_factory=utc_now)
 

@@ -2,7 +2,7 @@ import abc
 
 from pydantic import BaseModel
 
-from openhands.events import Event
+from vibengineering.events import Event
 
 
 class CriticResult(BaseModel):

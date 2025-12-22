@@ -5789,15 +5789,15 @@ files = [
 numpy = {version = ">=2,<2.3.0", markers = "python_version >= \"3.9\""}
 
 [[package]]
-name = "openhands-aci"
+name = "vibengineering-aci"
 version = "0.3.2"
-description = "An Agent-Computer Interface (ACI) designed for software development agents OpenHands."
+description = "An Agent-Computer Interface (ACI) designed for software development agents Vibengineering."
 optional = false
 python-versions = "<4.0,>=3.12"
 groups = ["main"]
 files = [
-    {file = "openhands_aci-0.3.2-py3-none-any.whl", hash = "sha256:a3ff6fe3dd50124598b8bc3aff8d9742d6e75f933f7e7635a9d0b37d45eb826e"},
-    {file = "openhands_aci-0.3.2.tar.gz", hash = "sha256:df7b64df6acb70b45b23e88c13508e7af8f27725bed30c3e88691a0f3d1f7a44"},
+    {file = "vibengineering_aci-0.3.2-py3-none-any.whl", hash = "sha256:a3ff6fe3dd50124598b8bc3aff8d9742d6e75f933f7e7635a9d0b37d45eb826e"},
+    {file = "vibengineering_aci-0.3.2.tar.gz", hash = "sha256:df7b64df6acb70b45b23e88c13508e7af8f27725bed30c3e88691a0f3d1f7a44"},
 ]
 
 [package.dependencies]
@@ -5835,15 +5835,15 @@ youtube-transcript-api = ">=0.6.2"
 llama = ["llama-index (>=0.12.29,<0.13.0)", "llama-index-core (>=0.12.29,<0.13.0)", "llama-index-retrievers-bm25 (>=0.5.2,<0.6.0)"]
 
 [[package]]
-name = "openhands-agent-server"
+name = "vibengineering-agent-server"
 version = "1.6.0"
-description = "OpenHands Agent Server - REST/WebSocket interface for OpenHands AI Agent"
+description = "Vibengineering Agent Server - REST/WebSocket interface for Vibengineering AI Agent"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "openhands_agent_server-1.6.0-py3-none-any.whl", hash = "sha256:e6ae865ac3e7a96b234e10a0faad23f6210e025bbf7721cb66bc7a71d160848c"},
-    {file = "openhands_agent_server-1.6.0.tar.gz", hash = "sha256:44ce7694ae2d4bb0666d318ef13e6618bd4dc73022c60354839fe6130e67d02a"},
+    {file = "vibengineering_agent_server-1.6.0-py3-none-any.whl", hash = "sha256:e6ae865ac3e7a96b234e10a0faad23f6210e025bbf7721cb66bc7a71d160848c"},
+    {file = "vibengineering_agent_server-1.6.0.tar.gz", hash = "sha256:44ce7694ae2d4bb0666d318ef13e6618bd4dc73022c60354839fe6130e67d02a"},
 ]
 
 [package.dependencies]
@@ -5851,7 +5851,7 @@ aiosqlite = ">=0.19"
 alembic = ">=1.13"
 docker = ">=7.1,<8"
 fastapi = ">=0.104"
-openhands-sdk = "*"
+vibengineering-sdk = "*"
 pydantic = ">=2"
 sqlalchemy = ">=2"
 uvicorn = ">=0.31.1"
@@ -5859,9 +5859,9 @@ websockets = ">=12"
 wsproto = ">=1.2.0"
 
 [[package]]
-name = "openhands-ai"
+name = "vibengineering-ai"
 version = "0.0.0-post.5687+7853b41ad"
-description = "OpenHands: Code Less, Make More"
+description = "Vibengineering: Code Less, Make More"
 optional = false
 python-versions = "^3.12,<3.14"
 groups = ["main"]
@@ -5901,10 +5901,10 @@ lmnr = "^0.7.20"
 memory-profiler = "^0.61.0"
 numpy = "*"
 openai = "2.8.0"
-openhands-aci = "0.3.2"
-openhands-agent-server = "1.6.0"
-openhands-sdk = "1.6.0"
-openhands-tools = "1.6.0"
+vibengineering-aci = "0.3.2"
+vibengineering-agent-server = "1.6.0"
+vibengineering-sdk = "1.6.0"
+vibengineering-tools = "1.6.0"
 opentelemetry-api = "^1.33.1"
 opentelemetry-exporter-otlp-proto-grpc = "^1.33.1"
 pathspec = "^0.12.1"
@@ -5959,15 +5959,15 @@ type = "directory"
 url = ".."
 
 [[package]]
-name = "openhands-sdk"
+name = "vibengineering-sdk"
 version = "1.6.0"
-description = "OpenHands SDK - Core functionality for building AI agents"
+description = "Vibengineering SDK - Core functionality for building AI agents"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "openhands_sdk-1.6.0-py3-none-any.whl", hash = "sha256:94d2f87fb35406373da6728ae2d88584137f9e9b67fa0e940444c72f2e44e7d3"},
-    {file = "openhands_sdk-1.6.0.tar.gz", hash = "sha256:f45742350e3874a7f5b08befc4a9d5adc7e4454f7ab5f8391c519eee3116090f"},
+    {file = "vibengineering_sdk-1.6.0-py3-none-any.whl", hash = "sha256:94d2f87fb35406373da6728ae2d88584137f9e9b67fa0e940444c72f2e44e7d3"},
+    {file = "vibengineering_sdk-1.6.0.tar.gz", hash = "sha256:f45742350e3874a7f5b08befc4a9d5adc7e4454f7ab5f8391c519eee3116090f"},
 ]
 
 [package.dependencies]
@@ -5986,15 +5986,15 @@ websockets = ">=12"
 boto3 = ["boto3 (>=1.35.0)"]
 
 [[package]]
-name = "openhands-tools"
+name = "vibengineering-tools"
 version = "1.6.0"
-description = "OpenHands Tools - Runtime tools for AI agents"
+description = "Vibengineering Tools - Runtime tools for AI agents"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "openhands_tools-1.6.0-py3-none-any.whl", hash = "sha256:176556d44186536751b23fe052d3505492cc2afb8d52db20fb7a2cc0169cd57a"},
-    {file = "openhands_tools-1.6.0.tar.gz", hash = "sha256:d07ba31050fd4a7891a4c48388aa53ce9f703e17064ddbd59146d6c77e5980b3"},
+    {file = "vibengineering_tools-1.6.0-py3-none-any.whl", hash = "sha256:176556d44186536751b23fe052d3505492cc2afb8d52db20fb7a2cc0169cd57a"},
+    {file = "vibengineering_tools-1.6.0.tar.gz", hash = "sha256:d07ba31050fd4a7891a4c48388aa53ce9f703e17064ddbd59146d6c77e5980b3"},
 ]
 
 [package.dependencies]
@@ -6004,7 +6004,7 @@ browser-use = ">=0.8.0"
 cachetools = "*"
 func-timeout = ">=4.3.5"
 libtmux = ">=0.46.2"
-openhands-sdk = "*"
+vibengineering-sdk = "*"
 pydantic = ">=2.11.7"
 tom-swe = ">=1.0.3"
 

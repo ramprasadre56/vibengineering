@@ -5,8 +5,8 @@ import os
 import pytest
 from conftest import _close_test_runtime, _load_runtime
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import CmdRunAction
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import CmdRunAction
 
 # ============================================================================================================================
 # Image-specific tests

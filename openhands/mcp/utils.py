@@ -4,26 +4,26 @@ import shutil
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from openhands.controller.agent import Agent
-    from openhands.memory.memory import Memory
+    from vibengineering.controller.agent import Agent
+    from vibengineering.memory.memory import Memory
 
 
 from mcp import McpError
 
-from openhands.core.config.mcp_config import (
+from vibengineering.core.config.mcp_config import (
     MCPConfig,
     MCPSHTTPServerConfig,
     MCPSSEServerConfig,
     MCPStdioServerConfig,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.mcp import MCPAction
-from openhands.events.observation.mcp import MCPObservation
-from openhands.events.observation.observation import Observation
-from openhands.mcp.client import MCPClient
-from openhands.mcp.error_collector import mcp_error_collector
-from openhands.runtime.base import Runtime
-from openhands.runtime.impl.cli.cli_runtime import CLIRuntime
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.observation.mcp import MCPObservation
+from vibengineering.events.observation.observation import Observation
+from vibengineering.mcp.client import MCPClient
+from vibengineering.mcp.error_collector import mcp_error_collector
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.impl.cli.cli_runtime import CLIRuntime
 
 
 def convert_mcp_clients_to_tools(mcp_clients: list[MCPClient] | None) -> list[dict]:
@@ -221,7 +221,7 @@ async def call_tool_mcp(mcp_clients: list[MCPClient], action: MCPAction) -> Obse
     """
     import sys
 
-    from openhands.events.observation import ErrorObservation
+    from vibengineering.events.observation import ErrorObservation
 
     # Skip MCP tools on Windows
     if sys.platform == 'win32':

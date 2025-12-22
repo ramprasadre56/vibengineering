@@ -5,16 +5,16 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, Field
 
-from openhands.agent_server.models import SendMessageRequest
-from openhands.agent_server.utils import OpenHandsUUID, utc_now
-from openhands.app_server.event_callback.event_callback_models import (
+from vibengineering.agent_server.models import SendMessageRequest
+from vibengineering.agent_server.utils import VibengineeringUUID, utc_now
+from vibengineering.app_server.event_callback.event_callback_models import (
     EventCallbackProcessor,
 )
-from openhands.app_server.sandbox.sandbox_models import SandboxStatus
-from openhands.integrations.service_types import ProviderType
-from openhands.sdk.conversation.state import ConversationExecutionStatus
-from openhands.sdk.llm import MetricsSnapshot
-from openhands.storage.data_models.conversation_metadata import ConversationTrigger
+from vibengineering.app_server.sandbox.sandbox_models import SandboxStatus
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.sdk.conversation.state import ConversationExecutionStatus
+from vibengineering.sdk.llm import MetricsSnapshot
+from vibengineering.storage.data_models.conversation_metadata import ConversationTrigger
 
 
 class AgentType(Enum):
@@ -27,7 +27,7 @@ class AgentType(Enum):
 class AppConversationInfo(BaseModel):
     """Conversation info which does not contain status."""
 
-    id: OpenHandsUUID = Field(default_factory=uuid4)
+    id: VibengineeringUUID = Field(default_factory=uuid4)
 
     created_by_user_id: str | None
     sandbox_id: str
@@ -42,8 +42,8 @@ class AppConversationInfo(BaseModel):
 
     metrics: MetricsSnapshot | None = None
 
-    parent_conversation_id: OpenHandsUUID | None = None
-    sub_conversation_ids: list[OpenHandsUUID] = Field(default_factory=list)
+    parent_conversation_id: VibengineeringUUID | None = None
+    sub_conversation_ids: list[VibengineeringUUID] = Field(default_factory=list)
 
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
@@ -111,7 +111,7 @@ class AppConversationStartRequest(BaseModel):
     title: str | None = None
     trigger: ConversationTrigger | None = None
     pr_number: list[int] = Field(default_factory=list)
-    parent_conversation_id: OpenHandsUUID | None = None
+    parent_conversation_id: VibengineeringUUID | None = None
     agent_type: AgentType = Field(default=AgentType.DEFAULT)
 
 
@@ -141,11 +141,11 @@ class AppConversationStartTask(BaseModel):
     we kick off a background task for it. Once the conversation is started, the app_conversation_id
     is populated."""
 
-    id: OpenHandsUUID = Field(default_factory=uuid4)
+    id: VibengineeringUUID = Field(default_factory=uuid4)
     created_by_user_id: str | None
     status: AppConversationStartTaskStatus = AppConversationStartTaskStatus.WORKING
     detail: str | None = None
-    app_conversation_id: OpenHandsUUID | None = Field(
+    app_conversation_id: VibengineeringUUID | None = Field(
         default=None, description='The id of the app_conversation, if READY'
     )
     sandbox_id: str | None = Field(

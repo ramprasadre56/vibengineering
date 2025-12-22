@@ -41,7 +41,7 @@ if [ -z "$MAX_ITER" ]; then
 fi
 
 checkout_eval_branch
-get_openhands_version
+get_vibengineering_version
 
 echo "AGENT: $AGENT"
 echo "OPENHANDS_VERSION: $OPENHANDS_VERSION"

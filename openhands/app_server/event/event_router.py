@@ -1,4 +1,4 @@
-"""Event router for OpenHands Server."""
+"""Event router for Vibengineering Server."""
 
 from datetime import datetime
 from typing import Annotated
@@ -6,11 +6,11 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query
 
-from openhands.agent_server.models import EventPage, EventSortOrder
-from openhands.app_server.config import depends_event_service
-from openhands.app_server.event.event_service import EventService
-from openhands.app_server.event_callback.event_callback_models import EventKind
-from openhands.sdk import Event
+from vibengineering.agent_server.models import EventPage, EventSortOrder
+from vibengineering.app_server.config import depends_event_service
+from vibengineering.app_server.event.event_service import EventService
+from vibengineering.app_server.event_callback.event_callback_models import EventKind
+from vibengineering.sdk import Event
 
 router = APIRouter(prefix='/events', tags=['Events'])
 event_service_dependency = depends_event_service()

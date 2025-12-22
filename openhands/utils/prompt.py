@@ -4,9 +4,9 @@ from itertools import islice
 
 from jinja2 import Environment, FileSystemLoader, Template
 
-from openhands.controller.state.state import State
-from openhands.core.message import Message, TextContent
-from openhands.events.observation.agent import MicroagentKnowledge
+from vibengineering.controller.state.state import State
+from vibengineering.core.message import Message, TextContent
+from vibengineering.events.observation.agent import MicroagentKnowledge
 
 
 @dataclass
@@ -87,7 +87,7 @@ class PromptManager:
             raise FileNotFoundError(f'Prompt file {template_path} not found')
 
     def get_system_message(self, **context) -> str:
-        from openhands.agenthub.codeact_agent.tools.prompt import refine_prompt
+        from vibengineering.agenthub.codeact_agent.tools.prompt import refine_prompt
 
         system_message = self.system_template.render(**context).strip()
         return refine_prompt(system_message)

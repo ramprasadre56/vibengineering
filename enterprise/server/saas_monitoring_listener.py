@@ -1,13 +1,13 @@
 from prometheus_client import Counter, Histogram
 from server.logger import logger
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.schema.agent import AgentState
-from openhands.events.event import Event
-from openhands.events.observation import (
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.event import Event
+from vibengineering.events.observation import (
     AgentStateChangedObservation,
 )
-from openhands.server.monitoring import MonitoringListener
+from vibengineering.server.monitoring import MonitoringListener
 
 AGENT_STATUS_ERROR_COUNT = Counter(
     'saas_agent_status_errors', 'Agent Status change events to status error'
@@ -70,6 +70,6 @@ class SaaSMonitoringListener(MonitoringListener):
     @classmethod
     def get_instance(
         cls,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
     ) -> 'SaaSMonitoringListener':
         return cls()

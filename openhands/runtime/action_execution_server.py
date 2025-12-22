@@ -1,5 +1,5 @@
 """This is the main file for the runtime client.
-It is responsible for executing actions received from OpenHands backend and producing observations.
+It is responsible for executing actions received from Vibengineering backend and producing observations.
 
 NOTE: this will be executed inside the docker sandbox.
 """
@@ -24,20 +24,20 @@ from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import APIKeyHeader
-from openhands_aci.editor.editor import OHEditor
-from openhands_aci.editor.exceptions import ToolError
-from openhands_aci.editor.results import ToolResult
-from openhands_aci.utils.diff import get_diff
+from vibengineering_aci.editor.editor import OHEditor
+from vibengineering_aci.editor.exceptions import ToolError
+from vibengineering_aci.editor.results import ToolResult
+from vibengineering_aci.utils.diff import get_diff
 from pydantic import BaseModel
 from starlette.background import BackgroundTask
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from uvicorn import run
 
-from openhands.core.config.mcp_config import MCPStdioServerConfig
-from openhands.core.exceptions import BrowserUnavailableException
-from openhands.core.logger import get_uvicorn_json_log_config
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.config.mcp_config import MCPStdioServerConfig
+from vibengineering.core.exceptions import BrowserUnavailableException
+from vibengineering.core.logger import get_uvicorn_json_log_config
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     Action,
     BrowseInteractiveAction,
     BrowseURLAction,
@@ -47,8 +47,8 @@ from openhands.events.action import (
     FileWriteAction,
     IPythonRunCellAction,
 )
-from openhands.events.event import FileEditSource, FileReadSource
-from openhands.events.observation import (
+from vibengineering.events.event import FileEditSource, FileReadSource
+from vibengineering.events.observation import (
     CmdOutputObservation,
     ErrorObservation,
     FileDownloadObservation,
@@ -58,27 +58,27 @@ from openhands.events.observation import (
     IPythonRunCellObservation,
     Observation,
 )
-from openhands.events.serialization import event_from_dict, event_to_dict
-from openhands.runtime.browser import browse
-from openhands.runtime.browser.browser_env import BrowserEnv
-from openhands.runtime.file_viewer_server import start_file_viewer_server
+from vibengineering.events.serialization import event_from_dict, event_to_dict
+from vibengineering.runtime.browser import browse
+from vibengineering.runtime.browser.browser_env import BrowserEnv
+from vibengineering.runtime.file_viewer_server import start_file_viewer_server
 
 # Import our custom MCP Proxy Manager
-from openhands.runtime.mcp.proxy import MCPProxyManager
-from openhands.runtime.plugins import ALL_PLUGINS, JupyterPlugin, Plugin, VSCodePlugin
-from openhands.runtime.utils import find_available_tcp_port
-from openhands.runtime.utils.bash import BashSession
-from openhands.runtime.utils.files import insert_lines, read_lines
-from openhands.runtime.utils.memory_monitor import MemoryMonitor
-from openhands.runtime.utils.runtime_init import init_user_and_working_directory
-from openhands.runtime.utils.system_stats import (
+from vibengineering.runtime.mcp.proxy import MCPProxyManager
+from vibengineering.runtime.plugins import ALL_PLUGINS, JupyterPlugin, Plugin, VSCodePlugin
+from vibengineering.runtime.utils import find_available_tcp_port
+from vibengineering.runtime.utils.bash import BashSession
+from vibengineering.runtime.utils.files import insert_lines, read_lines
+from vibengineering.runtime.utils.memory_monitor import MemoryMonitor
+from vibengineering.runtime.utils.runtime_init import init_user_and_working_directory
+from vibengineering.runtime.utils.system_stats import (
     get_system_stats,
     update_last_execution_time,
 )
-from openhands.utils.async_utils import call_sync_from_async, wait_all
+from vibengineering.utils.async_utils import call_sync_from_async, wait_all
 
 if sys.platform == 'win32':
-    from openhands.runtime.utils.windows_bash import WindowsPowershellSession
+    from vibengineering.runtime.utils.windows_bash import WindowsPowershellSession
 
 
 class ActionRequest(BaseModel):
@@ -165,7 +165,7 @@ def _execute_file_editor(
 
 class ActionExecutor:
     """ActionExecutor is running inside docker sandbox.
-    It is responsible for executing actions received from OpenHands backend and producing observations.
+    It is responsible for executing actions received from Vibengineering backend and producing observations.
     """
 
     def __init__(
@@ -311,7 +311,7 @@ class ActionExecutor:
         if 'agent_skills' in self.plugins and 'jupyter' in self.plugins:
             obs = await self.run_ipython(
                 IPythonRunCellAction(
-                    code='from openhands.runtime.plugins.agent_skills.agentskills import *\n'
+                    code='from vibengineering.runtime.plugins.agent_skills.agentskills import *\n'
                 )
             )
             logger.debug(f'AgentSkills initialized: {obs}')
@@ -358,7 +358,7 @@ class ActionExecutor:
 
         INIT_COMMANDS.append(no_pager_cmd)
 
-        # Hack: for some reason when you set the openhands user to anything but root, tmux changes out
+        # Hack: for some reason when you set the vibengineering user to anything but root, tmux changes out
         # of the mount directory on the first invocation.
         if self.user_id != 0:
             INIT_COMMANDS.append(f'cd {self._initial_cwd}')
@@ -657,7 +657,7 @@ if __name__ == '__main__':
     parser.add_argument('--working-dir', type=str, help='Working directory')
     parser.add_argument('--plugins', type=str, help='Plugins to initialize', nargs='+')
     parser.add_argument(
-        '--username', type=str, help='User to run as', default='openhands'
+        '--username', type=str, help='User to run as', default='vibengineering'
     )
     parser.add_argument('--user-id', type=int, help='User ID to run as', default=1000)
     parser.add_argument(

@@ -1,12 +1,12 @@
 import asyncio
 
-from openhands.core.config import OpenHandsConfig
-from openhands.events.stream import EventStream
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime import get_runtime_cls
-from openhands.runtime.base import Runtime
-from openhands.storage.files import FileStore
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.events.stream import EventStream
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime import get_runtime_cls
+from vibengineering.runtime.base import Runtime
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.async_utils import call_sync_from_async
 
 
 class ServerConversation:
@@ -21,7 +21,7 @@ class ServerConversation:
         self,
         sid: str,
         file_store: FileStore,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         user_id: str | None,
         event_stream: EventStream | None = None,
         runtime: Runtime | None = None,

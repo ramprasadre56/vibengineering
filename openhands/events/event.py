@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 
-from openhands.events.tool import ToolCallMetadata
-from openhands.llm.metrics import Metrics
+from vibengineering.events.tool import ToolCallMetadata
+from vibengineering.llm.metrics import Metrics
 
 
 class EventSource(str, Enum):
@@ -14,11 +14,11 @@ class EventSource(str, Enum):
 
 class FileEditSource(str, Enum):
     LLM_BASED_EDIT = 'llm_based_edit'
-    OH_ACI = 'oh_aci'  # openhands-aci
+    OH_ACI = 'oh_aci'  # vibengineering-aci
 
 
 class FileReadSource(str, Enum):
-    OH_ACI = 'oh_aci'  # openhands-aci
+    OH_ACI = 'oh_aci'  # vibengineering-aci
     DEFAULT = 'default'
 
 

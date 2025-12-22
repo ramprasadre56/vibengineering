@@ -7,7 +7,7 @@ import tempfile
 import time
 from typing import Optional
 
-from openhands.core.logger import openhands_logger as logger
+from vibengineering.core.logger import vibengineering_logger as logger
 
 # Import fcntl only on Unix systems
 try:
@@ -24,7 +24,7 @@ class PortLock:
     def __init__(self, port: int, lock_dir: Optional[str] = None):
         self.port = port
         self.lock_dir = lock_dir or os.path.join(
-            tempfile.gettempdir(), 'openhands_port_locks'
+            tempfile.gettempdir(), 'vibengineering_port_locks'
         )
         self.lock_file_path = os.path.join(self.lock_dir, f'port_{port}.lock')
         self.lock_fd: Optional[int] = None
@@ -236,7 +236,7 @@ def cleanup_stale_locks(max_age_seconds: int = 300) -> int:
     Returns:
         Number of lock files cleaned up
     """
-    lock_dir = os.path.join(tempfile.gettempdir(), 'openhands_port_locks')
+    lock_dir = os.path.join(tempfile.gettempdir(), 'vibengineering_port_locks')
     if not os.path.exists(lock_dir):
         return 0
 

@@ -10,24 +10,24 @@ from litellm import (
     ModelResponse,
 )
 
-from openhands.agenthub.codeact_agent.function_calling import combine_thought
-from openhands.agenthub.codeact_agent.tools import FinishTool
-from openhands.agenthub.loc_agent.tools import (
+from vibengineering.agenthub.codeact_agent.function_calling import combine_thought
+from vibengineering.agenthub.codeact_agent.tools import FinishTool
+from vibengineering.agenthub.loc_agent.tools import (
     SearchEntityTool,
     SearchRepoTool,
     create_explore_tree_structure_tool,
 )
-from openhands.core.exceptions import (
+from vibengineering.core.exceptions import (
     FunctionCallNotExistsError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     Action,
     AgentFinishAction,
     IPythonRunCellAction,
     MessageAction,
 )
-from openhands.events.tool import ToolCallMetadata
+from vibengineering.events.tool import ToolCallMetadata
 
 
 def response_to_actions(
@@ -49,7 +49,7 @@ def response_to_actions(
                 if msg['type'] == 'text':
                     thought += msg['text']
 
-        # Process each tool call to OpenHands action
+        # Process each tool call to Vibengineering action
         for i, tool_call in enumerate(assistant_msg.tool_calls):
             action: Action
             logger.debug(f'Tool call in function_calling.py: {tool_call}')

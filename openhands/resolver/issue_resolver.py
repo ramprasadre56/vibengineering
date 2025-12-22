@@ -13,37 +13,37 @@ from uuid import uuid4
 
 from termcolor import colored
 
-import openhands
-from openhands.controller.state.state import State
-from openhands.core.config import AgentConfig, OpenHandsConfig, SandboxConfig
-from openhands.core.config.utils import load_openhands_config
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.main import create_runtime, run_controller
-from openhands.events.action import CmdRunAction, MessageAction
-from openhands.events.event import Event
-from openhands.events.observation import (
+import vibengineering
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import AgentConfig, VibengineeringConfig, SandboxConfig
+from vibengineering.core.config.utils import load_vibengineering_config
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.main import create_runtime, run_controller
+from vibengineering.events.action import CmdRunAction, MessageAction
+from vibengineering.events.event import Event
+from vibengineering.events.observation import (
     CmdOutputObservation,
     ErrorObservation,
     Observation,
 )
-from openhands.events.stream import EventStreamSubscriber
-from openhands.integrations.service_types import ProviderType
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.resolver.interfaces.issue import Issue
-from openhands.resolver.interfaces.issue_definitions import (
+from vibengineering.events.stream import EventStreamSubscriber
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.resolver.interfaces.issue import Issue
+from vibengineering.resolver.interfaces.issue_definitions import (
     ServiceContextIssue,
     ServiceContextPR,
 )
-from openhands.resolver.issue_handler_factory import IssueHandlerFactory
-from openhands.resolver.resolver_output import ResolverOutput
-from openhands.resolver.utils import (
+from vibengineering.resolver.issue_handler_factory import IssueHandlerFactory
+from vibengineering.resolver.resolver_output import ResolverOutput
+from vibengineering.resolver.utils import (
     codeact_user_response,
     get_unique_uid,
     identify_token,
     reset_logger_for_multiprocessing,
 )
-from openhands.runtime.base import Runtime
-from openhands.utils.async_utils import GENERAL_TIMEOUT, call_async_from_sync
+from vibengineering.runtime.base import Runtime
+from vibengineering.utils.async_utils import GENERAL_TIMEOUT, call_async_from_sync
 
 # Don't make this configurable for now, unless we have other competitive agents
 AGENT_CLASS = 'CodeActAgent'
@@ -145,8 +145,8 @@ class IssueResolver:
 
         self.max_iterations = args.max_iterations
 
-        self.app_config = self.update_openhands_config(
-            load_openhands_config(),
+        self.app_config = self.update_vibengineering_config(
+            load_vibengineering_config(),
             self.max_iterations,
             self.workspace_base,
             args.base_container_image,
@@ -178,16 +178,16 @@ class IssueResolver:
         self.issue_handler = factory.create()
 
     @classmethod
-    def update_openhands_config(
+    def update_vibengineering_config(
         cls,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         max_iterations: int,
         workspace_base: str,
         base_container_image: str | None,
         runtime_container_image: str | None,
         is_experimental: bool,
         runtime: str | None = None,
-    ) -> OpenHandsConfig:
+    ) -> VibengineeringConfig:
         config.default_agent = 'CodeActAgent'
         # Use provided runtime or fallback to config value or default to 'docker'
         config.runtime = runtime or config.runtime or 'docker'
@@ -211,7 +211,7 @@ class IssueResolver:
     @classmethod
     def update_sandbox_config(
         cls,
-        openhands_config: OpenHandsConfig,
+        vibengineering_config: VibengineeringConfig,
         base_container_image: str | None,
         runtime_container_image: str | None,
         is_experimental: bool,
@@ -225,7 +225,7 @@ class IssueResolver:
             and not is_experimental
         ):
             runtime_container_image = (
-                f'ghcr.io/openhands/runtime:{openhands.__version__}-nikolaik'
+                f'ghcr.io/vibengineering/runtime:{vibengineering.__version__}-nikolaik'
             )
 
         # Convert container image values to string or None
@@ -255,17 +255,17 @@ class IssueResolver:
             if user_id == 0:
                 sandbox_config.user_id = get_unique_uid()
 
-        openhands_config.sandbox.base_container_image = (
+        vibengineering_config.sandbox.base_container_image = (
             sandbox_config.base_container_image
         )
-        openhands_config.sandbox.runtime_container_image = (
+        vibengineering_config.sandbox.runtime_container_image = (
             sandbox_config.runtime_container_image
         )
-        openhands_config.sandbox.enable_auto_lint = sandbox_config.enable_auto_lint
-        openhands_config.sandbox.use_host_network = sandbox_config.use_host_network
-        openhands_config.sandbox.timeout = sandbox_config.timeout
-        openhands_config.sandbox.local_runtime_url = sandbox_config.local_runtime_url
-        openhands_config.sandbox.user_id = sandbox_config.user_id
+        vibengineering_config.sandbox.enable_auto_lint = sandbox_config.enable_auto_lint
+        vibengineering_config.sandbox.use_host_network = sandbox_config.use_host_network
+        vibengineering_config.sandbox.timeout = sandbox_config.timeout
+        vibengineering_config.sandbox.local_runtime_url = sandbox_config.local_runtime_url
+        vibengineering_config.sandbox.user_id = sandbox_config.user_id
 
     def initialize_runtime(
         self,
@@ -302,11 +302,11 @@ class IssueResolver:
             raise RuntimeError(f'Failed to set git config.\n{obs}')
 
         # Run setup script if it exists
-        logger.info('Checking for .openhands/setup.sh script...')
+        logger.info('Checking for .vibengineering/setup.sh script...')
         runtime.maybe_run_setup_script()
 
         # Setup git hooks if they exist
-        logger.info('Checking for .openhands/pre-commit.sh script...')
+        logger.info('Checking for .vibengineering/pre-commit.sh script...')
         runtime.maybe_setup_git_hooks()
 
     async def complete_runtime(
@@ -594,12 +594,12 @@ class IssueResolver:
         logger.info(f'Base commit: {base_commit}')
 
         if self.repo_instruction is None:
-            # Check for .openhands_instructions file in the workspace directory
-            openhands_instructions_path = os.path.join(
-                repo_dir, '.openhands_instructions'
+            # Check for .vibengineering_instructions file in the workspace directory
+            vibengineering_instructions_path = os.path.join(
+                repo_dir, '.vibengineering_instructions'
             )
-            if os.path.exists(openhands_instructions_path):
-                with open(openhands_instructions_path, 'r') as f:
+            if os.path.exists(vibengineering_instructions_path):
+                with open(vibengineering_instructions_path, 'r') as f:
                     self.repo_instruction = f.read()
 
         # OUTPUT FILE

@@ -2,15 +2,15 @@
 
 from typing import Optional
 
-from openhands.core.config import LLMConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.message import MessageAction
-from openhands.events.event import EventSource
-from openhands.events.event_store import EventStore
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.files import FileStore
-from openhands.utils.environment import get_effective_llm_base_url
+from vibengineering.core.config import LLMConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.message import MessageAction
+from vibengineering.events.event import EventSource
+from vibengineering.events.event_store import EventStore
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.environment import get_effective_llm_base_url
 
 
 async def generate_conversation_title(
@@ -43,7 +43,7 @@ async def generate_conversation_title(
         messages = [
             {
                 'role': 'system',
-                'content': 'You are a helpful assistant that generates concise, descriptive titles for conversations with OpenHands. OpenHands is a helpful AI agent that can interact with a computer to solve tasks using bash terminal, file editor, and browser. Given a user message (which may be truncated), generate a concise, descriptive title for the conversation. Return only the title, with no additional text, quotes, or explanations.',
+                'content': 'You are a helpful assistant that generates concise, descriptive titles for conversations with Vibengineering. Vibengineering is a helpful AI agent that can interact with a computer to solve tasks using bash terminal, file editor, and browser. Given a user message (which may be truncated), generate a concise, descriptive title for the conversation. Return only the title, with no additional text, quotes, or explanations.',
             },
             {
                 'role': 'user',

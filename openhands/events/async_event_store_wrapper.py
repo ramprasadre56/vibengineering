@@ -1,8 +1,8 @@
 import asyncio
 from typing import Any, AsyncIterator
 
-from openhands.events.event import Event
-from openhands.events.event_store import EventStore
+from vibengineering.events.event import Event
+from vibengineering.events.event_store import EventStore
 
 
 class AsyncEventStoreWrapper:

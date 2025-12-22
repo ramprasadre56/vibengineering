@@ -3,23 +3,23 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     SandboxInfo,
     SandboxStatus,
 )
-from openhands.app_server.utils.docker_utils import (
+from vibengineering.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
 
 if TYPE_CHECKING:
-    from openhands.app_server.app_conversation.app_conversation_models import (
+    from vibengineering.app_server.app_conversation.app_conversation_models import (
         AppConversationInfo,
     )
 
 
 def get_conversation_url() -> str:
-    from openhands.app_server.config import get_global_config
+    from vibengineering.app_server.config import get_global_config
 
     web_url = get_global_config().web_url
     conversation_prefix = 'conversations/{}'
@@ -74,7 +74,7 @@ def get_prompt_template(template_name: str) -> str:
     from jinja2 import Environment, FileSystemLoader
 
     jinja_env = Environment(
-        loader=FileSystemLoader('openhands/integrations/templates/resolver/')
+        loader=FileSystemLoader('vibengineering/integrations/templates/resolver/')
     )
     summary_instruction_template = jinja_env.get_template(template_name)
     summary_instruction = summary_instruction_template.render()

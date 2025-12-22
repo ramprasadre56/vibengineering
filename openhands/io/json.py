@@ -4,14 +4,14 @@ from datetime import datetime
 from json_repair import repair_json
 from litellm.types.utils import ModelResponse
 
-from openhands.core.exceptions import LLMResponseError
-from openhands.events.event import Event
-from openhands.events.observation import CmdOutputMetadata
-from openhands.events.serialization import event_to_dict
-from openhands.llm.metrics import Metrics
+from vibengineering.core.exceptions import LLMResponseError
+from vibengineering.events.event import Event
+from vibengineering.events.observation import CmdOutputMetadata
+from vibengineering.events.serialization import event_to_dict
+from vibengineering.llm.metrics import Metrics
 
 
-class OpenHandsJSONEncoder(json.JSONEncoder):
+class VibengineeringJSONEncoder(json.JSONEncoder):
     """Custom JSON encoder that handles datetime and event objects"""
 
     def default(self, obj):
@@ -29,7 +29,7 @@ class OpenHandsJSONEncoder(json.JSONEncoder):
 
 
 # Create a single reusable encoder instance
-_json_encoder = OpenHandsJSONEncoder()
+_json_encoder = VibengineeringJSONEncoder()
 
 
 def dumps(obj, **kwargs):
@@ -42,7 +42,7 @@ def dumps(obj, **kwargs):
 
     # If cls is specified, use it; otherwise use our custom encoder
     if 'cls' not in encoder_kwargs:
-        encoder_kwargs['cls'] = OpenHandsJSONEncoder
+        encoder_kwargs['cls'] = VibengineeringJSONEncoder
 
     return json.dumps(obj, **encoder_kwargs)
 

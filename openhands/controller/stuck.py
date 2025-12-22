@@ -1,21 +1,21 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from openhands.controller.state.state import State
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import Event, EventSource
-from openhands.events.action.action import Action
-from openhands.events.action.commands import IPythonRunCellAction
-from openhands.events.action.empty import NullAction
-from openhands.events.action.message import MessageAction
-from openhands.events.observation import (
+from vibengineering.controller.state.state import State
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import Event, EventSource
+from vibengineering.events.action.action import Action
+from vibengineering.events.action.commands import IPythonRunCellAction
+from vibengineering.events.action.empty import NullAction
+from vibengineering.events.action.message import MessageAction
+from vibengineering.events.observation import (
     CmdOutputObservation,
     IPythonRunCellObservation,
 )
-from openhands.events.observation.agent import AgentCondensationObservation
-from openhands.events.observation.empty import NullObservation
-from openhands.events.observation.error import ErrorObservation
-from openhands.events.observation.observation import Observation
+from vibengineering.events.observation.agent import AgentCondensationObservation
+from vibengineering.events.observation.empty import NullObservation
+from vibengineering.events.observation.error import ErrorObservation
+from vibengineering.events.observation.observation import Observation
 
 
 class StuckDetector:

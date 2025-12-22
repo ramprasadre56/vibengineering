@@ -34,38 +34,38 @@ from kubernetes.client.models import (
     V1VolumeMount,
 )
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.exceptions import (
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.exceptions import (
     AgentRuntimeDisconnectedError,
     AgentRuntimeNotFoundError,
 )
-from openhands.core.logger import DEBUG
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventStream
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.impl.action_execution.action_execution_client import (
+from vibengineering.core.logger import DEBUG
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventStream
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.impl.action_execution.action_execution_client import (
     ActionExecutionClient,
 )
-from openhands.runtime.plugins import PluginRequirement
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.runtime.utils.command import get_action_execution_server_startup_command
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.shutdown_listener import add_shutdown_listener
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.runtime.plugins import PluginRequirement
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.runtime.utils.command import get_action_execution_server_startup_command
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.shutdown_listener import add_shutdown_listener
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
-POD_NAME_PREFIX = 'openhands-runtime-'
-POD_LABEL = 'openhands-runtime'
+POD_NAME_PREFIX = 'vibengineering-runtime-'
+POD_LABEL = 'vibengineering-runtime'
 
 
 class KubernetesRuntime(ActionExecutionClient):
-    """A Kubernetes runtime for OpenHands that works with Kind.
+    """A Kubernetes runtime for Vibengineering that works with Kind.
 
     This runtime creates pods in a Kubernetes cluster to run the agent code.
     It uses the Kubernetes Python client to create and manage the pods.
 
     Args:
-        config (OpenHandsConfig): The application configuration.
+        config (VibengineeringConfig): The application configuration.
         event_stream (EventStream): The event stream to subscribe to.
         sid (str, optional): The session ID. Defaults to 'default'.
         plugins (list[PluginRequirement] | None, optional): List of plugin requirements. Defaults to None.
@@ -80,7 +80,7 @@ class KubernetesRuntime(ActionExecutionClient):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -514,7 +514,7 @@ class KubernetesRuntime(ActionExecutionClient):
             server_port=self._container_port,
             plugins=self.plugins,
             app_config=self.config,
-            override_user_id=0,  # if we use the default of app_config.run_as_openhands then we cant edit files in vscode due to file perms.
+            override_user_id=0,  # if we use the default of app_config.run_as_vibengineering then we cant edit files in vscode due to file perms.
             override_username='root',
         )
 
@@ -538,7 +538,7 @@ class KubernetesRuntime(ActionExecutionClient):
             env=environment,
             ports=container_ports,
             volume_mounts=volume_mounts,
-            working_dir='/openhands/code/',
+            working_dir='/vibengineering/code/',
             resources=resources,
             readiness_probe=health_check,
             security_context=security_context,

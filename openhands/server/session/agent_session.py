@@ -5,35 +5,35 @@ from logging import LoggerAdapter
 from types import MappingProxyType
 from typing import Callable, cast
 
-from openhands.controller import AgentController
-from openhands.controller.agent import Agent
-from openhands.controller.replay import ReplayManager
-from openhands.controller.state.state import State
-from openhands.core.config import AgentConfig, LLMConfig, OpenHandsConfig
-from openhands.core.exceptions import AgentRuntimeUnavailableError
-from openhands.core.logger import OpenHandsLoggerAdapter
-from openhands.core.schema.agent import AgentState
-from openhands.events.action import ChangeAgentStateAction, MessageAction
-from openhands.events.event import Event, EventSource
-from openhands.events.stream import EventStream
-from openhands.integrations.provider import (
+from vibengineering.controller import AgentController
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.replay import ReplayManager
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import AgentConfig, LLMConfig, VibengineeringConfig
+from vibengineering.core.exceptions import AgentRuntimeUnavailableError
+from vibengineering.core.logger import VibengineeringLoggerAdapter
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.action import ChangeAgentStateAction, MessageAction
+from vibengineering.events.event import Event, EventSource
+from vibengineering.events.stream import EventStream
+from vibengineering.integrations.provider import (
     CUSTOM_SECRETS_TYPE,
     PROVIDER_TOKEN_TYPE,
     ProviderHandler,
 )
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.mcp import add_mcp_tools_to_agent
-from openhands.memory.memory import Memory
-from openhands.microagent.microagent import BaseMicroagent
-from openhands.runtime import get_runtime_cls
-from openhands.runtime.base import Runtime
-from openhands.runtime.impl.remote.remote_runtime import RemoteRuntime
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.server.services.conversation_stats import ConversationStats
-from openhands.storage.data_models.secrets import Secrets
-from openhands.storage.files import FileStore
-from openhands.utils.async_utils import EXECUTOR, call_sync_from_async
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.mcp import add_mcp_tools_to_agent
+from vibengineering.memory.memory import Memory
+from vibengineering.microagent.microagent import BaseMicroagent
+from vibengineering.runtime import get_runtime_cls
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.impl.remote.remote_runtime import RemoteRuntime
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.server.services.conversation_stats import ConversationStats
+from vibengineering.storage.data_models.secrets import Secrets
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.async_utils import EXECUTOR, call_sync_from_async
+from vibengineering.utils.shutdown_listener import should_continue
 
 WAIT_TIME_BEFORE_CLOSE = 90
 WAIT_TIME_BEFORE_CLOSE_INTERVAL = 5
@@ -81,7 +81,7 @@ class AgentSession:
         self.file_store = file_store
         self._status_callback = status_callback
         self.user_id = user_id
-        self.logger = OpenHandsLoggerAdapter(
+        self.logger = VibengineeringLoggerAdapter(
             extra={'session_id': sid, 'user_id': user_id}
         )
         self.llm_registry = llm_registry
@@ -90,7 +90,7 @@ class AgentSession:
     async def start(
         self,
         runtime_name: str,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         agent: Agent,
         max_iterations: int,
         git_provider_tokens: PROVIDER_TOKEN_TYPE | None = None,
@@ -249,7 +249,7 @@ class AgentSession:
         initial_message: MessageAction | None,
         replay_json: str,
         agent: Agent,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         max_iterations: int,
         max_budget_per_task: float | None,
         agent_to_llm_config: dict[str, LLMConfig] | None,
@@ -296,7 +296,7 @@ class AgentSession:
     async def _create_runtime(
         self,
         runtime_name: str,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         agent: Agent,
         git_provider_tokens: PROVIDER_TOKEN_TYPE | None = None,
         custom_secrets: CUSTOM_SECRETS_TYPE | None = None,
@@ -414,7 +414,7 @@ class AgentSession:
             )
 
         msg = (
-            '\n--------------------------------- OpenHands Configuration ---------------------------------\n'
+            '\n--------------------------------- Vibengineering Configuration ---------------------------------\n'
             f'LLM: {agent.llm.config.model}\n'
             f'Base URL: {agent.llm.config.base_url}\n'
             f'Agent: {agent.name}\n'
@@ -467,7 +467,7 @@ class AgentSession:
             )
             memory.set_conversation_instructions(conversation_instructions)
 
-            # loads microagents from repo/.openhands/microagents
+            # loads microagents from repo/.vibengineering/microagents
             microagents: list[BaseMicroagent] = await call_sync_from_async(
                 self.runtime.get_microagents_from_selected_repo,
                 selected_repository or None,

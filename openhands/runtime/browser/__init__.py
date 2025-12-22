@@ -1,3 +1,3 @@
-from openhands.runtime.browser.utils import browse
+from vibengineering.runtime.browser.utils import browse
 
 __all__ = ['browse']

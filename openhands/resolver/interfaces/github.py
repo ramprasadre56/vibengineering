@@ -2,13 +2,13 @@ from typing import Any
 
 import httpx
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.resolver.interfaces.issue import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.resolver.interfaces.issue import (
     Issue,
     IssueHandlerInterface,
     ReviewThread,
 )
-from openhands.resolver.utils import extract_issue_references
+from vibengineering.resolver.utils import extract_issue_references
 
 
 class GithubIssueHandler(IssueHandlerInterface):
@@ -228,7 +228,7 @@ class GithubIssueHandler(IssueHandlerInterface):
             }
             """
 
-        comment_reply = f'Openhands fix success summary\n\n\n{reply}'
+        comment_reply = f'Vibengineering fix success summary\n\n\n{reply}'
         variables = {'body': comment_reply, 'pullRequestReviewThreadId': comment_id}
         url = self.get_graphql_url()
         headers = {

@@ -5,7 +5,7 @@ source "evaluation/utils/version_control.sh"
 
 MODEL_CONFIG=$1
 
-get_openhands_version
+get_vibengineering_version
 
 echo "OPENHANDS_VERSION: $OPENHANDS_VERSION"
 echo "MODEL_CONFIG: $MODEL_CONFIG"

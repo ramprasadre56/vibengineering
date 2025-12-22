@@ -7,7 +7,7 @@ from typing import Any
 import base62
 from pydantic import BaseModel, Field, SecretStr, TypeAdapter, field_serializer
 
-from openhands.agent_server.utils import utc_now
+from vibengineering.agent_server.utils import utc_now
 
 
 class EncryptionKey(BaseModel):

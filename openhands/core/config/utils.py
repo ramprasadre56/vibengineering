@@ -12,32 +12,32 @@ import toml
 from dotenv import load_dotenv
 from pydantic import BaseModel, SecretStr, ValidationError
 
-from openhands.core import logger
-from openhands.core.config.agent_config import AgentConfig
-from openhands.core.config.arg_utils import get_headless_parser
-from openhands.core.config.condenser_config import (
+from vibengineering.core import logger
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.core.config.arg_utils import get_headless_parser
+from vibengineering.core.config.condenser_config import (
     CondenserConfig,
     condenser_config_from_toml_section,
     create_condenser_config,
 )
-from openhands.core.config.extended_config import ExtendedConfig
-from openhands.core.config.kubernetes_config import KubernetesConfig
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.config.mcp_config import MCPConfig
-from openhands.core.config.model_routing_config import ModelRoutingConfig
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.config.sandbox_config import SandboxConfig
-from openhands.core.config.security_config import SecurityConfig
-from openhands.storage import get_file_store
-from openhands.storage.files import FileStore
-from openhands.utils.import_utils import get_impl
+from vibengineering.core.config.extended_config import ExtendedConfig
+from vibengineering.core.config.kubernetes_config import KubernetesConfig
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.config.mcp_config import MCPConfig
+from vibengineering.core.config.model_routing_config import ModelRoutingConfig
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.config.sandbox_config import SandboxConfig
+from vibengineering.core.config.security_config import SecurityConfig
+from vibengineering.storage import get_file_store
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.import_utils import get_impl
 
 JWT_SECRET = '.jwt_secret'
 load_dotenv()
 
 
 def load_from_env(
-    cfg: OpenHandsConfig, env_or_toml_dict: dict | MutableMapping[str, str]
+    cfg: VibengineeringConfig, env_or_toml_dict: dict | MutableMapping[str, str]
 ) -> None:
     """Sets config attributes from environment variables or TOML dictionary.
 
@@ -46,7 +46,7 @@ def load_from_env(
     (e.g., AGENT_MEMORY_ENABLED), sandbox settings (e.g., SANDBOX_TIMEOUT), and more.
 
     Args:
-        cfg: The OpenHandsConfig object to set attributes on.
+        cfg: The VibengineeringConfig object to set attributes on.
         env_or_toml_dict: The environment variables or a config.toml dict.
     """
 
@@ -119,7 +119,7 @@ def load_from_env(
                             cast_value = field_type(value)
                     setattr(sub_config, field_name, cast_value)
                 except (ValueError, TypeError):
-                    logger.openhands_logger.error(
+                    logger.vibengineering_logger.error(
                         f'Error setting env var {env_var_name}={value}: check that the value is of the right type'
                     )
 
@@ -134,11 +134,11 @@ def load_from_env(
     set_attr_from_env(default_agent_config, 'AGENT_')
 
 
-def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None:
+def load_from_toml(cfg: VibengineeringConfig, toml_file: str = 'config.toml') -> None:
     """Load the config from the toml file. Supports both styles of config vars.
 
     Args:
-        cfg: The OpenHandsConfig object to update attributes of.
+        cfg: The VibengineeringConfig object to update attributes of.
         toml_file: The path to the toml file. Defaults to 'config.toml'.
 
     See Also:
@@ -149,19 +149,19 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
         with open(toml_file, 'r', encoding='utf-8') as toml_contents:
             toml_config = toml.load(toml_contents)
     except FileNotFoundError as e:
-        logger.openhands_logger.info(
+        logger.vibengineering_logger.info(
             f'{toml_file} not found: {e}. Toml values have not been applied.'
         )
         return
     except toml.TomlDecodeError as e:
-        logger.openhands_logger.warning(
+        logger.vibengineering_logger.warning(
             f'Cannot parse config from toml, toml values have not been applied.\nError: {e}',
         )
         return
 
     # Check for the [core] section
     if 'core' not in toml_config:
-        logger.openhands_logger.warning(
+        logger.vibengineering_logger.warning(
             f'No [core] section found in {toml_file}. Core settings will use defaults.'
         )
         core_config = {}
@@ -187,7 +187,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
 
             setattr(cfg, key, value)
         else:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Unknown config key "{key}" in [core] section'
             )
 
@@ -198,7 +198,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
             for agent_key, agent_conf in agent_mapping.items():
                 cfg.set_agent_config(agent_conf, agent_key)
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [agent] config from toml, values have not been applied.\nError: {e}'
             )
 
@@ -209,7 +209,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
             for llm_key, llm_conf in llm_mapping.items():
                 cfg.set_llm_config(llm_conf, llm_key)
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [llm] config from toml, values have not been applied.\nError: {e}'
             )
 
@@ -221,7 +221,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
             if 'security' in security_mapping:
                 cfg.security = security_mapping['security']
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [security] config from toml, values have not been applied.\nError: {e}'
             )
         except ValueError:
@@ -249,11 +249,11 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
                     llms_for_routing_dict
                 )
 
-                logger.openhands_logger.debug(
+                logger.vibengineering_logger.debug(
                     'Default model routing configuration loaded from config toml and assigned to default agent'
                 )
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [model_routing] config from toml, values have not been applied.\nError: {e}'
             )
 
@@ -265,7 +265,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
             if 'sandbox' in sandbox_mapping:
                 cfg.sandbox = sandbox_mapping['sandbox']
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [sandbox] config from toml, values have not been applied.\nError: {e}'
             )
         except ValueError as e:
@@ -280,7 +280,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
             if 'mcp' in mcp_mapping:
                 cfg.mcp = mcp_mapping['mcp']
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse MCP config from toml, values have not been applied.\nError: {e}'
             )
         except ValueError:
@@ -296,7 +296,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
             if 'kubernetes' in kubernetes_mapping:
                 cfg.kubernetes = kubernetes_mapping['kubernetes']
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [kubernetes] config from toml, values have not been applied.\nError: {e}'
             )
 
@@ -312,17 +312,17 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
                 # Get the default agent config and assign the condenser config to it
                 default_agent_config = cfg.get_agent_config()
                 default_agent_config.condenser = condenser_mapping['condenser']
-                logger.openhands_logger.debug(
+                logger.vibengineering_logger.debug(
                     'Default condenser configuration loaded from config toml and assigned to default agent'
                 )
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [condenser] config from toml, values have not been applied.\nError: {e}'
             )
     # If no condenser section is in toml but enable_default_condenser is True,
     # set LLMSummarizingCondenserConfig as default
     elif cfg.enable_default_condenser:
-        from openhands.core.config.condenser_config import LLMSummarizingCondenserConfig
+        from vibengineering.core.config.condenser_config import LLMSummarizingCondenserConfig
 
         # Get default agent config
         default_agent_config = cfg.get_agent_config()
@@ -335,7 +335,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
 
         # Set as default condenser
         default_agent_config.condenser = default_condenser
-        logger.openhands_logger.debug(
+        logger.vibengineering_logger.debug(
             'Default LLM summarizing condenser assigned to default agent (no condenser in config)'
         )
 
@@ -344,7 +344,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
         try:
             cfg.extended = ExtendedConfig(toml_config['extended'])
         except (TypeError, KeyError, ValidationError) as e:
-            logger.openhands_logger.warning(
+            logger.vibengineering_logger.warning(
                 f'Cannot parse [extended] config from toml, values have not been applied.\nError: {e}'
             )
 
@@ -363,7 +363,7 @@ def load_from_toml(cfg: OpenHandsConfig, toml_file: str = 'config.toml') -> None
     }
     for key in toml_config:
         if key.lower() not in known_sections:
-            logger.openhands_logger.warning(f'Unknown section [{key}] in {toml_file}')
+            logger.vibengineering_logger.warning(f'Unknown section [{key}] in {toml_file}')
 
 
 def get_or_create_jwt_secret(file_store: FileStore) -> str:
@@ -376,7 +376,7 @@ def get_or_create_jwt_secret(file_store: FileStore) -> str:
         return new_secret
 
 
-def finalize_config(cfg: OpenHandsConfig) -> None:
+def finalize_config(cfg: VibengineeringConfig) -> None:
     """More tweaks to the config after it's been loaded."""
     # Handle the sandbox.volumes parameter
     if cfg.sandbox.volumes is not None:
@@ -402,7 +402,7 @@ def finalize_config(cfg: OpenHandsConfig) -> None:
         # If no explicit /workspace mount was found, don't set any workspace mount
         # This allows users to mount volumes without affecting the workspace
         if not workspace_mount_found:
-            logger.openhands_logger.debug(
+            logger.vibengineering_logger.debug(
                 'No explicit /workspace mount found in SANDBOX_VOLUMES. '
                 'Using default workspace path in sandbox.'
             )
@@ -437,7 +437,7 @@ def finalize_config(cfg: OpenHandsConfig) -> None:
         llm.log_completions_folder = os.path.abspath(llm.log_completions_folder)
 
     if cfg.sandbox.use_host_network and platform.system() == 'Darwin':
-        logger.openhands_logger.warning(
+        logger.vibengineering_logger.warning(
             'Please upgrade to Docker Desktop 4.29.0 or later to use host network mode on macOS. '
             'See https://github.com/docker/roadmap/issues/238#issuecomment-2044688144 for more information.'
         )
@@ -461,7 +461,7 @@ def finalize_config(cfg: OpenHandsConfig) -> None:
                 agent_config.enable_jupyter = False
             if agent_config.enable_browsing:
                 agent_config.enable_browsing = False
-        logger.openhands_logger.debug(
+        logger.vibengineering_logger.debug(
             'Automatically disabled Jupyter plugin and browsing for all agents '
             'because CLIRuntime is selected and does not support IPython execution.'
         )
@@ -498,17 +498,17 @@ def get_agent_config_arg(
     if agent_config_arg.startswith('agent.'):
         agent_config_arg = agent_config_arg[6:]
 
-    logger.openhands_logger.debug(f'Loading agent config from {agent_config_arg}')
+    logger.vibengineering_logger.debug(f'Loading agent config from {agent_config_arg}')
 
     # load the toml file
     try:
         with open(toml_file, 'r', encoding='utf-8') as toml_contents:
             toml_config = toml.load(toml_contents)
     except FileNotFoundError as e:
-        logger.openhands_logger.info(f'Config file not found: {e}')
+        logger.vibengineering_logger.info(f'Config file not found: {e}')
         return None
     except toml.TomlDecodeError as e:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Cannot parse agent group from {agent_config_arg}. Exception: {e}'
         )
         return None
@@ -516,7 +516,7 @@ def get_agent_config_arg(
     # update the agent config with the specified section
     if 'agent' in toml_config and agent_config_arg in toml_config['agent']:
         return AgentConfig(**toml_config['agent'][agent_config_arg])
-    logger.openhands_logger.debug(f'Loading from toml failed for {agent_config_arg}')
+    logger.vibengineering_logger.debug(f'Loading from toml failed for {agent_config_arg}')
     return None
 
 
@@ -555,13 +555,13 @@ def get_llm_config_arg(
     if llm_config_arg.startswith('llm.'):
         llm_config_arg = llm_config_arg[4:]
 
-    logger.openhands_logger.debug(
+    logger.vibengineering_logger.debug(
         f'Loading llm config "{llm_config_arg}" from {toml_file}'
     )
 
     # Check if the file exists
     if not os.path.exists(toml_file):
-        logger.openhands_logger.debug(f'Config file not found: {toml_file}')
+        logger.vibengineering_logger.debug(f'Config file not found: {toml_file}')
         return None
 
     # load the toml file
@@ -569,10 +569,10 @@ def get_llm_config_arg(
         with open(toml_file, 'r', encoding='utf-8') as toml_contents:
             toml_config = toml.load(toml_contents)
     except FileNotFoundError as e:
-        logger.openhands_logger.info(f'Config file not found: {e}')
+        logger.vibengineering_logger.info(f'Config file not found: {e}')
         return None
     except toml.TomlDecodeError as e:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Cannot parse llm group from {llm_config_arg}. Exception: {e}'
         )
         return None
@@ -581,7 +581,7 @@ def get_llm_config_arg(
     if 'llm' in toml_config and llm_config_arg in toml_config['llm']:
         return LLMConfig(**toml_config['llm'][llm_config_arg])
 
-    logger.openhands_logger.debug(
+    logger.vibengineering_logger.debug(
         f'LLM config "{llm_config_arg}" not found in {toml_file}'
     )
     return None
@@ -605,12 +605,12 @@ def get_llms_for_routing_config(toml_file: str = 'config.toml') -> dict[str, LLM
         with open(toml_file, 'r', encoding='utf-8') as toml_contents:
             toml_config = toml.load(toml_contents)
     except FileNotFoundError as e:
-        logger.openhands_logger.info(
+        logger.vibengineering_logger.info(
             f'Config file not found: {e}. Toml values have not been applied.'
         )
         return llms_for_routing
     except toml.TomlDecodeError as e:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Cannot parse LLM configs from {toml_file}. Exception: {e}'
         )
         return llms_for_routing
@@ -661,7 +661,7 @@ def get_condenser_config_arg(
     if condenser_config_arg.startswith('condenser.'):
         condenser_config_arg = condenser_config_arg[10:]
 
-    logger.openhands_logger.debug(
+    logger.vibengineering_logger.debug(
         f'Loading condenser config [{condenser_config_arg}] from {toml_file}'
     )
 
@@ -670,10 +670,10 @@ def get_condenser_config_arg(
         with open(toml_file, 'r', encoding='utf-8') as toml_contents:
             toml_config = toml.load(toml_contents)
     except FileNotFoundError as e:
-        logger.openhands_logger.info(f'Config file not found: {toml_file}. Error: {e}')
+        logger.vibengineering_logger.info(f'Config file not found: {toml_file}. Error: {e}')
         return None
     except toml.TomlDecodeError as e:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Cannot parse condenser group [{condenser_config_arg}] from {toml_file}. Exception: {e}'
         )
         return None
@@ -683,7 +683,7 @@ def get_condenser_config_arg(
         'condenser' not in toml_config
         or condenser_config_arg not in toml_config['condenser']
     ):
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Condenser config section [condenser.{condenser_config_arg}] not found in {toml_file}'
         )
         return None
@@ -695,7 +695,7 @@ def get_condenser_config_arg(
     # Determine the type and handle potential LLM dependency
     condenser_type = condenser_data.get('type')
     if not condenser_type:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Missing "type" field in [condenser.{condenser_config_arg}] section of {toml_file}'
         )
         return None
@@ -707,7 +707,7 @@ def get_condenser_config_arg(
         and isinstance(condenser_data['llm_config'], str)
     ):
         llm_config_name = condenser_data['llm_config']
-        logger.openhands_logger.debug(
+        logger.vibengineering_logger.debug(
             f'Condenser [{condenser_config_arg}] requires LLM config [{llm_config_name}]. Loading it...'
         )
         # Use the existing function to load the specific LLM config
@@ -718,7 +718,7 @@ def get_condenser_config_arg(
             condenser_data['llm_config'] = referenced_llm_config
         else:
             # get_llm_config_arg already logs the error if not found
-            logger.openhands_logger.error(
+            logger.vibengineering_logger.error(
                 f"Failed to load required LLM config '{llm_config_name}' for condenser '{condenser_config_arg}'."
             )
             return None
@@ -726,12 +726,12 @@ def get_condenser_config_arg(
     # Create the condenser config instance
     try:
         config = create_condenser_config(condenser_type, condenser_data)
-        logger.openhands_logger.info(
+        logger.vibengineering_logger.info(
             f'Successfully loaded condenser config [{condenser_config_arg}] from {toml_file}'
         )
         return config
     except (ValidationError, ValueError) as e:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Invalid condenser configuration for [{condenser_config_arg}]: {e}.'
         )
         return None
@@ -746,7 +746,7 @@ def get_model_routing_config_arg(toml_file: str = 'config.toml') -> ModelRouting
     Returns:
         ModelRoutingConfig: The ModelRoutingConfig object with the settings from the config file, or the object with default values if not found/error.
     """
-    logger.openhands_logger.debug(
+    logger.vibengineering_logger.debug(
         f"Loading model routing config ['model_routing'] from {toml_file}"
     )
     default_cfg = ModelRoutingConfig()
@@ -756,10 +756,10 @@ def get_model_routing_config_arg(toml_file: str = 'config.toml') -> ModelRouting
         with open(toml_file, 'r', encoding='utf-8') as toml_contents:
             toml_config = toml.load(toml_contents)
     except FileNotFoundError as e:
-        logger.openhands_logger.info(f'Config file not found: {toml_file}. Error: {e}')
+        logger.vibengineering_logger.info(f'Config file not found: {toml_file}. Error: {e}')
         return default_cfg
     except toml.TomlDecodeError as e:
-        logger.openhands_logger.error(
+        logger.vibengineering_logger.error(
             f'Cannot parse model routing group [model_routing] from {toml_file}. Exception: {e}'
         )
         return default_cfg
@@ -770,12 +770,12 @@ def get_model_routing_config_arg(toml_file: str = 'config.toml') -> ModelRouting
             model_routing_data = toml_config['model_routing']
             return ModelRoutingConfig(**model_routing_data)
         except ValidationError as e:
-            logger.openhands_logger.error(
+            logger.vibengineering_logger.error(
                 f'Invalid model routing configuration for [model_routing]: {e}'
             )
             return default_cfg
 
-    logger.openhands_logger.warning(
+    logger.vibengineering_logger.warning(
         f'Model routing config section [model_routing] not found in {toml_file}'
     )
     return default_cfg
@@ -785,48 +785,48 @@ def parse_arguments() -> argparse.Namespace:
     """Parse command line arguments."""
     parser = get_headless_parser()
     args = parser.parse_args()
-    from openhands import get_version
+    from vibengineering import get_version
 
     if args.version:
-        print(f'OpenHands version: {get_version()}')
+        print(f'Vibengineering version: {get_version()}')
         sys.exit(0)
 
     return args
 
 
-def register_custom_agents(config: OpenHandsConfig) -> None:
+def register_custom_agents(config: VibengineeringConfig) -> None:
     """Register custom agents from configuration.
 
     This function is called after configuration is loaded to ensure all custom agents
     specified in the config are properly imported and registered.
     """
     # Import here to avoid circular dependency
-    from openhands.controller.agent import Agent
+    from vibengineering.controller.agent import Agent
 
     for agent_name, agent_config in config.agents.items():
         if agent_config.classpath:
             try:
                 agent_cls = get_impl(Agent, agent_config.classpath)
                 Agent.register(agent_name, agent_cls)
-                logger.openhands_logger.info(
+                logger.vibengineering_logger.info(
                     f"Registered custom agent '{agent_name}' from {agent_config.classpath}"
                 )
             except Exception as e:
-                logger.openhands_logger.error(
+                logger.vibengineering_logger.error(
                     f"Failed to register agent '{agent_name}': {e}"
                 )
 
 
-def load_openhands_config(
+def load_vibengineering_config(
     set_logging_levels: bool = True, config_file: str = 'config.toml'
-) -> OpenHandsConfig:
+) -> VibengineeringConfig:
     """Load the configuration from the specified config file and environment variables.
 
     Args:
         set_logging_levels: Whether to set the global variables for logging levels.
         config_file: Path to the config file. Defaults to 'config.toml' in the current directory.
     """
-    config = OpenHandsConfig()
+    config = VibengineeringConfig()
     load_from_toml(config, config_file)
     load_from_env(config, os.environ)
     finalize_config(config)
@@ -837,7 +837,7 @@ def load_openhands_config(
     return config
 
 
-def setup_config_from_args(args: argparse.Namespace) -> OpenHandsConfig:
+def setup_config_from_args(args: argparse.Namespace) -> VibengineeringConfig:
     """Load config from toml and override with command line arguments.
 
     Common setup used by both CLI and main.py entry points.
@@ -845,14 +845,14 @@ def setup_config_from_args(args: argparse.Namespace) -> OpenHandsConfig:
     Configuration precedence (from highest to lowest):
     1. CLI parameters (e.g., -l for LLM config)
     2. config.toml in current directory (or --config-file location if specified)
-    3. ~/.openhands/settings.json and ~/.openhands/config.toml
+    3. ~/.vibengineering/settings.json and ~/.vibengineering/config.toml
     """
     # Load base config from toml and env vars
-    config = load_openhands_config(config_file=args.config_file)
+    config = load_vibengineering_config(config_file=args.config_file)
 
     # Override with command line arguments if provided
     if args.llm_config:
-        logger.openhands_logger.debug(f'CLI specified LLM config: {args.llm_config}')
+        logger.vibengineering_logger.debug(f'CLI specified LLM config: {args.llm_config}')
 
         # Check if the LLM config is NOT in the loaded configs
         if args.llm_config not in config.llms:
@@ -861,20 +861,20 @@ def setup_config_from_args(args: argparse.Namespace) -> OpenHandsConfig:
 
             # If not found in the specified config file, try the user's config.toml
             if llm_config is None and args.config_file != os.path.join(
-                os.path.expanduser('~'), '.openhands', 'config.toml'
+                os.path.expanduser('~'), '.vibengineering', 'config.toml'
             ):
                 user_config = os.path.join(
-                    os.path.expanduser('~'), '.openhands', 'config.toml'
+                    os.path.expanduser('~'), '.vibengineering', 'config.toml'
                 )
                 if os.path.exists(user_config):
-                    logger.openhands_logger.debug(
+                    logger.vibengineering_logger.debug(
                         f"Trying to load LLM config '{args.llm_config}' from user config: {user_config}"
                     )
                     llm_config = get_llm_config_arg(args.llm_config, user_config)
         else:
             # If it's already in the loaded configs, use that
             llm_config = config.llms[args.llm_config]
-            logger.openhands_logger.debug(
+            logger.vibengineering_logger.debug(
                 f"Using LLM config '{args.llm_config}' from loaded configuration"
             )
         if llm_config is None:
@@ -884,7 +884,7 @@ def setup_config_from_args(args: argparse.Namespace) -> OpenHandsConfig:
 
         # Set this as the default LLM config (highest precedence)
         config.set_llm_config(llm_config)
-        logger.openhands_logger.debug(
+        logger.vibengineering_logger.debug(
             f'Set LLM config from CLI parameter: {args.llm_config}'
         )
 

@@ -12,11 +12,11 @@ import html2text
 import tenacity
 from browsergym.utils.obs import flatten_dom_to_str, overlay_som
 
-from openhands.core.exceptions import BrowserInitException
-from openhands.core.logger import openhands_logger as logger
-from openhands.runtime.browser.base64 import image_to_png_base64_url
-from openhands.utils.shutdown_listener import should_continue, should_exit
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.core.exceptions import BrowserInitException
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.runtime.browser.base64 import image_to_png_base64_url
+from vibengineering.utils.shutdown_listener import should_continue, should_exit
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
 BROWSER_EVAL_GET_GOAL_ACTION = 'GET_EVAL_GOAL'
 BROWSER_EVAL_GET_REWARDS_ACTION = 'GET_EVAL_REWARDS'

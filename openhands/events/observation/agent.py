@@ -1,8 +1,8 @@
 from dataclasses import dataclass, field
 
-from openhands.core.schema import ObservationType
-from openhands.events.event import RecallType
-from openhands.events.observation.observation import Observation
+from vibengineering.core.schema import ObservationType
+from vibengineering.events.event import RecallType
+from vibengineering.events.observation.observation import Observation
 
 
 @dataclass

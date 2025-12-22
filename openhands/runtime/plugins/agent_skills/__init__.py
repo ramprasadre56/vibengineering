@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 
-from openhands.events.action import Action
-from openhands.events.observation import Observation
-from openhands.runtime.plugins.agent_skills import agentskills
-from openhands.runtime.plugins.requirement import Plugin, PluginRequirement
+from vibengineering.events.action import Action
+from vibengineering.events.observation import Observation
+from vibengineering.runtime.plugins.agent_skills import agentskills
+from vibengineering.runtime.plugins.requirement import Plugin, PluginRequirement
 
 
 @dataclass

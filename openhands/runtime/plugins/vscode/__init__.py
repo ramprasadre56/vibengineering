@@ -8,12 +8,12 @@ from pathlib import Path
 from typing import Optional
 from urllib.parse import urlparse
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import Action
-from openhands.events.observation import Observation
-from openhands.runtime.plugins.requirement import Plugin, PluginRequirement
-from openhands.runtime.utils.system import check_port_available
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import Action
+from vibengineering.events.observation import Observation
+from vibengineering.runtime.plugins.requirement import Plugin, PluginRequirement
+from vibengineering.runtime.utils.system import check_port_available
+from vibengineering.utils.shutdown_listener import should_continue
 
 RUNTIME_USERNAME = os.getenv('RUNTIME_USERNAME')
 SU_TO_USER = os.getenv('SU_TO_USER', 'true').lower() in (
@@ -47,11 +47,11 @@ class VSCodePlugin(Plugin):
             )
             return
 
-        if username not in filter(None, [RUNTIME_USERNAME, 'root', 'openhands']):
+        if username not in filter(None, [RUNTIME_USERNAME, 'root', 'vibengineering']):
             self.vscode_port = None
             self.vscode_connection_token = None
             logger.warning(
-                'VSCodePlugin is only supported for root or openhands user. '
+                'VSCodePlugin is only supported for root or vibengineering user. '
                 'It is not yet supported for other users (i.e., when running LocalRuntime).'
             )
             return
@@ -99,9 +99,9 @@ class VSCodePlugin(Plugin):
                     if SU_TO_USER
                     else "/bin/bash << 'EOF'\n"
                 )
-                + f'sudo chown -R {username}:{username} /openhands/.openvscode-server\n'
+                + f'sudo chown -R {username}:{username} /vibengineering/.openvscode-server\n'
                 + f'cd {workspace_path}\n'
-                + 'exec /openhands/.openvscode-server/bin/openvscode-server '
+                + 'exec /vibengineering/.openvscode-server/bin/openvscode-server '
                 + f'--host 0.0.0.0 --connection-token {self.vscode_connection_token} '
                 + f'--port {self.vscode_port} --disable-workspace-trust{base_path_flag}\n'
                 + 'EOF'

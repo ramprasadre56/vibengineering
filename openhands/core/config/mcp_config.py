@@ -16,10 +16,10 @@ from pydantic import (
 )
 
 if TYPE_CHECKING:
-    from openhands.core.config.openhands_config import OpenHandsConfig
+    from vibengineering.core.config.vibengineering_config import VibengineeringConfig
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.utils.import_utils import get_impl
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.utils.import_utils import get_impl
 
 
 def _validate_mcp_url(url: str) -> str:
@@ -332,9 +332,9 @@ class MCPConfig(BaseModel):
         )
 
 
-class OpenHandsMCPConfig:
+class VibengineeringMCPConfig:
     @staticmethod
-    def add_search_engine(app_config: 'OpenHandsConfig') -> MCPStdioServerConfig | None:
+    def add_search_engine(app_config: 'VibengineeringConfig') -> MCPStdioServerConfig | None:
         """Add search engine to the MCP config."""
         if (
             app_config.search_api_key
@@ -349,24 +349,24 @@ class OpenHandsMCPConfig:
             )
         else:
             logger.warning('No search engine API key found, skipping search engine')
-        # Do not add search engine to MCP config in SaaS mode since it will be added by the OpenHands server
+        # Do not add search engine to MCP config in SaaS mode since it will be added by the Vibengineering server
         return None
 
     @staticmethod
     def create_default_mcp_server_config(
-        host: str, config: 'OpenHandsConfig', user_id: str | None = None
+        host: str, config: 'VibengineeringConfig', user_id: str | None = None
     ) -> tuple[MCPSHTTPServerConfig | None, list[MCPStdioServerConfig]]:
         """Create a default MCP server configuration.
 
         Args:
             host: Host string
-            config: OpenHandsConfig
+            config: VibengineeringConfig
             user_id: Optional user ID for the MCP server
         Returns:
             tuple[MCPSHTTPServerConfig | None, list[MCPStdioServerConfig]]: A tuple containing the default SHTTP server configuration (or None) and a list of MCP stdio server configurations
         """
         stdio_servers = []
-        search_engine_stdio_server = OpenHandsMCPConfig.add_search_engine(config)
+        search_engine_stdio_server = VibengineeringMCPConfig.add_search_engine(config)
         if search_engine_stdio_server:
             stdio_servers.append(search_engine_stdio_server)
 
@@ -375,9 +375,9 @@ class OpenHandsMCPConfig:
         return shttp_servers, stdio_servers
 
 
-openhands_mcp_config_cls = os.environ.get(
+vibengineering_mcp_config_cls = os.environ.get(
     'OPENHANDS_MCP_CONFIG_CLS',
-    'openhands.core.config.mcp_config.OpenHandsMCPConfig',
+    'vibengineering.core.config.mcp_config.VibengineeringMCPConfig',
 )
 
-OpenHandsMCPConfigImpl = get_impl(OpenHandsMCPConfig, openhands_mcp_config_cls)
+VibengineeringMCPConfigImpl = get_impl(VibengineeringMCPConfig, vibengineering_mcp_config_cls)

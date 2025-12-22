@@ -7,9 +7,9 @@ from typing import Any, Callable, cast
 
 import httpx
 
-from openhands.core.config import LLMConfig
-from openhands.llm.metrics import Metrics
-from openhands.llm.model_features import get_features
+from vibengineering.core.config import LLMConfig
+from vibengineering.llm.metrics import Metrics
+from vibengineering.llm.model_features import get_features
 
 with warnings.catch_warnings():
     warnings.simplefilter('ignore')
@@ -27,16 +27,16 @@ from litellm.exceptions import (
 from litellm.types.utils import CostPerToken, ModelResponse, Usage
 from litellm.utils import create_pretrained_tokenizer
 
-from openhands.core.exceptions import LLMNoResponseError
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.message import Message
-from openhands.llm.debug_mixin import DebugMixin
-from openhands.llm.fn_call_converter import (
+from vibengineering.core.exceptions import LLMNoResponseError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.message import Message
+from vibengineering.llm.debug_mixin import DebugMixin
+from vibengineering.llm.fn_call_converter import (
     STOP_WORDS,
     convert_fncall_messages_to_non_fncall_messages,
     convert_non_fncall_messages_to_fncall_messages,
 )
-from openhands.llm.retry_mixin import RetryMixin
+from vibengineering.llm.retry_mixin import RetryMixin
 
 __all__ = ['LLM']
 
@@ -122,13 +122,13 @@ class LLM(RetryMixin, DebugMixin):
             # openai doesn't expose top_p, but litellm does
             kwargs['top_p'] = self.config.top_p
 
-        # Handle OpenHands provider - rewrite to litellm_proxy
-        if self.config.model.startswith('openhands/'):
-            model_name = self.config.model.removeprefix('openhands/')
+        # Handle Vibengineering provider - rewrite to litellm_proxy
+        if self.config.model.startswith('vibengineering/'):
+            model_name = self.config.model.removeprefix('vibengineering/')
             self.config.model = f'litellm_proxy/{model_name}'
             self.config.base_url = 'https://llm-proxy.app.all-hands.dev/'
             logger.debug(
-                f'Rewrote openhands/{model_name} to {self.config.model} with base URL {self.config.base_url}'
+                f'Rewrote vibengineering/{model_name} to {self.config.model} with base URL {self.config.base_url}'
             )
 
         features = get_features(self.config.model)
@@ -161,7 +161,7 @@ class LLM(RetryMixin, DebugMixin):
                 'temperature'
             )  # temperature is not supported for reasoning models
             kwargs.pop('top_p')  # reasoning model like o3 doesn't support top_p
-        # Azure issue: https://github.com/OpenHands/OpenHands/issues/6777
+        # Azure issue: https://github.com/Vibengineering/Vibengineering/issues/6777
         if self.config.model.startswith('azure'):
             kwargs['max_tokens'] = self.config.max_output_tokens
             kwargs.pop('max_completion_tokens')
@@ -230,7 +230,7 @@ class LLM(RetryMixin, DebugMixin):
         )
         def wrapper(*args: Any, **kwargs: Any) -> Any:
             """Wrapper for the litellm completion function. Logs the input and output of the completion function."""
-            from openhands.io import json
+            from vibengineering.io import json
 
             messages_kwarg: (
                 dict[str, Any] | Message | list[dict[str, Any]] | list[Message]
@@ -274,7 +274,7 @@ class LLM(RetryMixin, DebugMixin):
             if mock_function_calling and 'tools' in kwargs:
                 add_in_context_learning_example = True
                 if (
-                    'openhands-lm' in self.config.model
+                    'vibengineering-lm' in self.config.model
                     or 'devstral' in self.config.model
                 ):
                     add_in_context_learning_example = False
@@ -294,8 +294,8 @@ class LLM(RetryMixin, DebugMixin):
                     kwargs['stop'] = STOP_WORDS
 
                 mock_fncall_tools = kwargs.pop('tools')
-                if 'openhands-lm' in self.config.model:
-                    # If we don't have this, we might run into issue when serving openhands-lm
+                if 'vibengineering-lm' in self.config.model:
+                    # If we don't have this, we might run into issue when serving vibengineering-lm
                     # using SGLang
                     # BadRequestError: litellm.BadRequestError: OpenAIException - Error code: 400 - {'object': 'error', 'message': '400', 'type': 'Failed to parse fc related info to json format!', 'param': None, 'code': 400}
                     kwargs['tool_choice'] = 'none'
@@ -490,7 +490,7 @@ class LLM(RetryMixin, DebugMixin):
             # noinspection PyBroadException
             except Exception:
                 pass
-        from openhands.io import json
+        from vibengineering.io import json
 
         logger.debug(
             f'Model info: {json.dumps({"model": self.config.model, "base_url": self.config.base_url}, indent=2)}'

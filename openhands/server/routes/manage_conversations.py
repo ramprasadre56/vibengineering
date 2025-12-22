@@ -16,71 +16,71 @@ from jinja2 import Environment, FileSystemLoader
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
 )
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversation,
 )
-from openhands.app_server.app_conversation.app_conversation_service import (
+from vibengineering.app_server.app_conversation.app_conversation_service import (
     AppConversationService,
 )
-from openhands.app_server.config import (
+from vibengineering.app_server.config import (
     depends_app_conversation_info_service,
     depends_app_conversation_service,
     depends_db_session,
     depends_httpx_client,
     depends_sandbox_service,
 )
-from openhands.app_server.sandbox.sandbox_service import SandboxService
-from openhands.app_server.services.db_session_injector import set_db_session_keep_open
-from openhands.app_server.services.httpx_client_injector import (
+from vibengineering.app_server.sandbox.sandbox_service import SandboxService
+from vibengineering.app_server.services.db_session_injector import set_db_session_keep_open
+from vibengineering.app_server.services.httpx_client_injector import (
     set_httpx_client_keep_open,
 )
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.config.mcp_config import MCPConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.config.mcp_config import MCPConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     ChangeAgentStateAction,
     NullAction,
 )
-from openhands.events.event_filter import EventFilter
-from openhands.events.event_store import EventStore
-from openhands.events.observation import (
+from vibengineering.events.event_filter import EventFilter
+from vibengineering.events.event_store import EventStore
+from vibengineering.events.observation import (
     AgentStateChangedObservation,
     NullObservation,
 )
-from openhands.experiments.experiment_manager import ExperimentConfig
-from openhands.integrations.provider import (
+from vibengineering.experiments.experiment_manager import ExperimentConfig
+from vibengineering.integrations.provider import (
     PROVIDER_TOKEN_TYPE,
     ProviderHandler,
 )
-from openhands.integrations.service_types import (
+from vibengineering.integrations.service_types import (
     CreateMicroagent,
     ProviderType,
     SuggestedTask,
 )
-from openhands.runtime import get_runtime_cls
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.sdk.conversation.state import ConversationExecutionStatus
-from openhands.server.data_models.agent_loop_info import AgentLoopInfo
-from openhands.server.data_models.conversation_info import ConversationInfo
-from openhands.server.data_models.conversation_info_result_set import (
+from vibengineering.runtime import get_runtime_cls
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.sdk.conversation.state import ConversationExecutionStatus
+from vibengineering.server.data_models.agent_loop_info import AgentLoopInfo
+from vibengineering.server.data_models.conversation_info import ConversationInfo
+from vibengineering.server.data_models.conversation_info_result_set import (
     ConversationInfoResultSet,
 )
-from openhands.server.dependencies import get_dependencies
-from openhands.server.services.conversation_service import (
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.services.conversation_service import (
     create_new_conversation,
     setup_init_conversation_settings,
 )
-from openhands.server.shared import (
+from vibengineering.server.shared import (
     ConversationStoreImpl,
     config,
     conversation_manager,
     file_store,
 )
-from openhands.server.types import LLMAuthenticationError, MissingSettingsError
-from openhands.server.user_auth import (
+from vibengineering.server.types import LLMAuthenticationError, MissingSettingsError
+from vibengineering.server.user_auth import (
     get_auth_type,
     get_provider_tokens,
     get_secrets,
@@ -88,22 +88,22 @@ from openhands.server.user_auth import (
     get_user_settings,
     get_user_settings_store,
 )
-from openhands.server.user_auth.user_auth import AuthType
-from openhands.server.utils import get_conversation as get_conversation_metadata
-from openhands.server.utils import get_conversation_store, validate_conversation_id
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.data_models.conversation_metadata import (
+from vibengineering.server.user_auth.user_auth import AuthType
+from vibengineering.server.utils import get_conversation as get_conversation_metadata
+from vibengineering.server.utils import get_conversation_store, validate_conversation_id
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.data_models.conversation_metadata import (
     ConversationMetadata,
     ConversationTrigger,
 )
-from openhands.storage.data_models.conversation_status import ConversationStatus
-from openhands.storage.data_models.secrets import Secrets
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.locations import get_experiment_config_filename
-from openhands.storage.settings.settings_store import SettingsStore
-from openhands.utils.async_utils import wait_all
-from openhands.utils.conversation_summary import get_default_conversation_title
-from openhands.utils.environment import get_effective_llm_base_url
+from vibengineering.storage.data_models.conversation_status import ConversationStatus
+from vibengineering.storage.data_models.secrets import Secrets
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.locations import get_experiment_config_filename
+from vibengineering.storage.settings.settings_store import SettingsStore
+from vibengineering.utils.async_utils import wait_all
+from vibengineering.utils.conversation_summary import get_default_conversation_title
+from vibengineering.utils.environment import get_effective_llm_base_url
 
 app = APIRouter(prefix='/api', dependencies=get_dependencies())
 app_conversation_service_dependency = depends_app_conversation_service()
@@ -643,7 +643,7 @@ async def get_prompt(
 
 
 def generate_prompt_template(events: str) -> str:
-    env = Environment(loader=FileSystemLoader('openhands/microagent/prompts'))
+    env = Environment(loader=FileSystemLoader('vibengineering/microagent/prompts'))
     template = env.get_template('generate_remember_prompt.j2')
     return template.render(events=events)
 
@@ -1445,7 +1445,7 @@ async def get_microagent_management_conversations(
 
 def _to_conversation_info(app_conversation: AppConversation) -> ConversationInfo:
     """Convert a V1 AppConversation into an old style ConversationInfo"""
-    from openhands.app_server.sandbox.sandbox_models import SandboxStatus
+    from vibengineering.app_server.sandbox.sandbox_models import SandboxStatus
 
     # Map SandboxStatus to ConversationStatus
     conversation_status_mapping = {

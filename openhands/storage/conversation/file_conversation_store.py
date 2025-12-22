@@ -6,21 +6,21 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.storage import get_file_store
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.data_models.conversation_metadata import ConversationMetadata
-from openhands.storage.data_models.conversation_metadata_result_set import (
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.storage import get_file_store
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.data_models.conversation_metadata import ConversationMetadata
+from vibengineering.storage.data_models.conversation_metadata_result_set import (
     ConversationMetadataResultSet,
 )
-from openhands.storage.files import FileStore
-from openhands.storage.locations import (
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.locations import (
     CONVERSATION_BASE_DIR,
     get_conversation_metadata_filename,
 )
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.search_utils import offset_to_page_id, page_id_to_offset
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.search_utils import offset_to_page_id, page_id_to_offset
 
 conversation_metadata_type_adapter = TypeAdapter(ConversationMetadata)
 
@@ -103,7 +103,7 @@ class FileConversationStore(ConversationStore):
 
     @classmethod
     async def get_instance(
-        cls, config: OpenHandsConfig, user_id: str | None
+        cls, config: VibengineeringConfig, user_id: str | None
     ) -> FileConversationStore:
         file_store = get_file_store(
             file_store_type=config.file_store,

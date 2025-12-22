@@ -1,4 +1,4 @@
-"""Configuration for the OpenHands App Server."""
+"""Configuration for the Vibengineering App Server."""
 
 import os
 from pathlib import Path
@@ -10,45 +10,45 @@ from pydantic import Field, SecretStr
 from sqlalchemy.ext.asyncio import AsyncSession
 
 # Import the event_callback module to ensure all processors are registered
-import openhands.app_server.event_callback  # noqa: F401
-from openhands.agent_server.env_parser import from_env
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+import vibengineering.app_server.event_callback  # noqa: F401
+from vibengineering.agent_server.env_parser import from_env
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
     AppConversationInfoServiceInjector,
 )
-from openhands.app_server.app_conversation.app_conversation_service import (
+from vibengineering.app_server.app_conversation.app_conversation_service import (
     AppConversationService,
     AppConversationServiceInjector,
 )
-from openhands.app_server.app_conversation.app_conversation_start_task_service import (
+from vibengineering.app_server.app_conversation.app_conversation_start_task_service import (
     AppConversationStartTaskService,
     AppConversationStartTaskServiceInjector,
 )
-from openhands.app_server.app_lifespan.app_lifespan_service import AppLifespanService
-from openhands.app_server.app_lifespan.oss_app_lifespan_service import (
+from vibengineering.app_server.app_lifespan.app_lifespan_service import AppLifespanService
+from vibengineering.app_server.app_lifespan.oss_app_lifespan_service import (
     OssAppLifespanService,
 )
-from openhands.app_server.event.event_service import EventService, EventServiceInjector
-from openhands.app_server.event_callback.event_callback_service import (
+from vibengineering.app_server.event.event_service import EventService, EventServiceInjector
+from vibengineering.app_server.event_callback.event_callback_service import (
     EventCallbackService,
     EventCallbackServiceInjector,
 )
-from openhands.app_server.sandbox.sandbox_service import (
+from vibengineering.app_server.sandbox.sandbox_service import (
     SandboxService,
     SandboxServiceInjector,
 )
-from openhands.app_server.sandbox.sandbox_spec_service import (
+from vibengineering.app_server.sandbox.sandbox_spec_service import (
     SandboxSpecService,
     SandboxSpecServiceInjector,
 )
-from openhands.app_server.services.db_session_injector import (
+from vibengineering.app_server.services.db_session_injector import (
     DbSessionInjector,
 )
-from openhands.app_server.services.httpx_client_injector import HttpxClientInjector
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.services.jwt_service import JwtService, JwtServiceInjector
-from openhands.app_server.user.user_context import UserContext, UserContextInjector
-from openhands.sdk.utils.models import OpenHandsModel
+from vibengineering.app_server.services.httpx_client_injector import HttpxClientInjector
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.services.jwt_service import JwtService, JwtServiceInjector
+from vibengineering.app_server.user.user_context import UserContext, UserContextInjector
+from vibengineering.sdk.utils.models import VibengineeringModel
 
 
 def get_default_persistence_dir() -> Path:
@@ -58,7 +58,7 @@ def get_default_persistence_dir() -> Path:
     if persistence_dir:
         result = Path(persistence_dir)
     else:
-        result = Path.home() / '.openhands'
+        result = Path.home() / '.vibengineering'
 
     result.mkdir(parents=True, exist_ok=True)
     return result
@@ -74,8 +74,8 @@ def get_default_web_url() -> str | None:
     return f'https://{web_host}'
 
 
-def get_openhands_provider_base_url() -> str | None:
-    """Return the base URL for the OpenHands provider, if configured."""
+def get_vibengineering_provider_base_url() -> str | None:
+    """Return the base URL for the Vibengineering provider, if configured."""
     return os.getenv('OPENHANDS_PROVIDER_BASE_URL') or None
 
 
@@ -87,15 +87,15 @@ def _get_default_lifespan():
     return OssAppLifespanService()
 
 
-class AppServerConfig(OpenHandsModel):
+class AppServerConfig(VibengineeringModel):
     persistence_dir: Path = Field(default_factory=get_default_persistence_dir)
     web_url: str | None = Field(
         default_factory=get_default_web_url,
-        description='The URL where OpenHands is running (e.g., http://localhost:3000)',
+        description='The URL where Vibengineering is running (e.g., http://localhost:3000)',
     )
-    openhands_provider_base_url: str | None = Field(
-        default_factory=get_openhands_provider_base_url,
-        description='Base URL for the OpenHands provider',
+    vibengineering_provider_base_url: str | None = Field(
+        default_factory=get_vibengineering_provider_base_url,
+        description='Base URL for the Vibengineering provider',
     )
     # Dependency Injection Injectors
     event: EventServiceInjector | None = None
@@ -120,40 +120,40 @@ class AppServerConfig(OpenHandsModel):
 
 def config_from_env() -> AppServerConfig:
     # Import defaults...
-    from openhands.app_server.app_conversation.live_status_app_conversation_service import (  # noqa: E501
+    from vibengineering.app_server.app_conversation.live_status_app_conversation_service import (  # noqa: E501
         LiveStatusAppConversationServiceInjector,
     )
-    from openhands.app_server.app_conversation.sql_app_conversation_info_service import (  # noqa: E501
+    from vibengineering.app_server.app_conversation.sql_app_conversation_info_service import (  # noqa: E501
         SQLAppConversationInfoServiceInjector,
     )
-    from openhands.app_server.app_conversation.sql_app_conversation_start_task_service import (  # noqa: E501
+    from vibengineering.app_server.app_conversation.sql_app_conversation_start_task_service import (  # noqa: E501
         SQLAppConversationStartTaskServiceInjector,
     )
-    from openhands.app_server.event.filesystem_event_service import (
+    from vibengineering.app_server.event.filesystem_event_service import (
         FilesystemEventServiceInjector,
     )
-    from openhands.app_server.event_callback.sql_event_callback_service import (
+    from vibengineering.app_server.event_callback.sql_event_callback_service import (
         SQLEventCallbackServiceInjector,
     )
-    from openhands.app_server.sandbox.docker_sandbox_service import (
+    from vibengineering.app_server.sandbox.docker_sandbox_service import (
         DockerSandboxServiceInjector,
     )
-    from openhands.app_server.sandbox.docker_sandbox_spec_service import (
+    from vibengineering.app_server.sandbox.docker_sandbox_spec_service import (
         DockerSandboxSpecServiceInjector,
     )
-    from openhands.app_server.sandbox.process_sandbox_service import (
+    from vibengineering.app_server.sandbox.process_sandbox_service import (
         ProcessSandboxServiceInjector,
     )
-    from openhands.app_server.sandbox.process_sandbox_spec_service import (
+    from vibengineering.app_server.sandbox.process_sandbox_spec_service import (
         ProcessSandboxSpecServiceInjector,
     )
-    from openhands.app_server.sandbox.remote_sandbox_service import (
+    from vibengineering.app_server.sandbox.remote_sandbox_service import (
         RemoteSandboxServiceInjector,
     )
-    from openhands.app_server.sandbox.remote_sandbox_spec_service import (
+    from vibengineering.app_server.sandbox.remote_sandbox_spec_service import (
         RemoteSandboxSpecServiceInjector,
     )
-    from openhands.app_server.user.auth_user_context import (
+    from vibengineering.app_server.user.auth_user_context import (
         AuthUserContextInjector,
     )
 

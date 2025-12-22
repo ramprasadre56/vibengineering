@@ -4,10 +4,10 @@ from typing import overload
 
 from pydantic import BaseModel
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.agent import CondensationAction, CondensationRequestAction
-from openhands.events.event import Event
-from openhands.events.observation.agent import AgentCondensationObservation
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.agent import CondensationAction, CondensationRequestAction
+from vibengineering.events.event import Event
+from vibengineering.events.observation.agent import AgentCondensationObservation
 
 
 class View(BaseModel):

@@ -27,20 +27,20 @@ from sqlalchemy import UUID as SQLUUID
 from sqlalchemy import Column, Enum, String, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.agent_server.models import utc_now
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.agent_server.models import utc_now
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationStartRequest,
     AppConversationStartTask,
     AppConversationStartTaskPage,
     AppConversationStartTaskSortOrder,
     AppConversationStartTaskStatus,
 )
-from openhands.app_server.app_conversation.app_conversation_start_task_service import (
+from vibengineering.app_server.app_conversation.app_conversation_start_task_service import (
     AppConversationStartTaskService,
     AppConversationStartTaskServiceInjector,
 )
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.utils.sql_utils import (
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.utils.sql_utils import (
     Base,
     UtcDateTime,
     create_json_type_decorator,
@@ -267,7 +267,7 @@ class SQLAppConversationStartTaskServiceInjector(
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[AppConversationStartTaskService, None]:
         # Define inline to prevent circular lookup
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_db_session,
             get_user_context,
         )

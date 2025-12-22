@@ -21,7 +21,7 @@ if [ -z "$AGENT" ]; then
   AGENT="CodeActAgent"
 fi
 
-get_openhands_version
+get_vibengineering_version
 
 if [ -z "$HUBS" ]; then
   HUBS="hf,torch,tf"

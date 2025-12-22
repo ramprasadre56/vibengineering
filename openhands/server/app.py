@@ -14,27 +14,27 @@ from fastapi import (
 )
 from fastapi.responses import JSONResponse
 
-import openhands.agenthub  # noqa F401 (we import this to get the agents registered)
-from openhands.app_server import v1_router
-from openhands.app_server.config import get_app_lifespan_service
-from openhands.integrations.service_types import AuthenticationError
-from openhands.server.routes.conversation import app as conversation_api_router
-from openhands.server.routes.feedback import app as feedback_api_router
-from openhands.server.routes.files import app as files_api_router
-from openhands.server.routes.git import app as git_api_router
-from openhands.server.routes.health import add_health_endpoints
-from openhands.server.routes.manage_conversations import (
+import vibengineering.agenthub  # noqa F401 (we import this to get the agents registered)
+from vibengineering.app_server import v1_router
+from vibengineering.app_server.config import get_app_lifespan_service
+from vibengineering.integrations.service_types import AuthenticationError
+from vibengineering.server.routes.conversation import app as conversation_api_router
+from vibengineering.server.routes.feedback import app as feedback_api_router
+from vibengineering.server.routes.files import app as files_api_router
+from vibengineering.server.routes.git import app as git_api_router
+from vibengineering.server.routes.health import add_health_endpoints
+from vibengineering.server.routes.manage_conversations import (
     app as manage_conversation_api_router,
 )
-from openhands.server.routes.mcp import mcp_server
-from openhands.server.routes.public import app as public_api_router
-from openhands.server.routes.secrets import app as secrets_router
-from openhands.server.routes.security import app as security_api_router
-from openhands.server.routes.settings import app as settings_router
-from openhands.server.routes.trajectory import app as trajectory_router
-from openhands.server.shared import conversation_manager, server_config
-from openhands.server.types import AppMode
-from openhands.version import get_version
+from vibengineering.server.routes.mcp import mcp_server
+from vibengineering.server.routes.public import app as public_api_router
+from vibengineering.server.routes.secrets import app as secrets_router
+from vibengineering.server.routes.security import app as security_api_router
+from vibengineering.server.routes.settings import app as settings_router
+from vibengineering.server.routes.trajectory import app as trajectory_router
+from vibengineering.server.shared import conversation_manager, server_config
+from vibengineering.server.types import AppMode
+from vibengineering.version import get_version
 
 mcp_app = mcp_server.http_app(path='/mcp', stateless_http=True)
 
@@ -64,8 +64,8 @@ if app_lifespan_:
 
 
 app = FastAPI(
-    title='OpenHands',
-    description='OpenHands: Code Less, Make More',
+    title='Vibengineering',
+    description='Vibengineering: Code Less, Make More',
     version=get_version(),
     lifespan=combine_lifespans(*lifespans),
     routes=[Mount(path='/mcp', app=mcp_app)],

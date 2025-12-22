@@ -4,7 +4,7 @@ from typing import Any
 
 import httpx
 
-from openhands.resolver.interfaces.issue import (
+from vibengineering.resolver.interfaces.issue import (
     Issue,
     IssueHandlerInterface,
     ReviewThread,
@@ -130,7 +130,7 @@ class AzureDevOpsIssueHandler(IssueHandlerInterface):
 
     def get_branch_name(self, base_branch_name: str) -> str:
         """Generate a branch name for a new pull request."""
-        return f'openhands/issue-{base_branch_name}'
+        return f'vibengineering/issue-{base_branch_name}'
 
     def get_default_branch_name(self) -> str:
         """Get the default branch name for the repository."""
@@ -219,7 +219,7 @@ class AzureDevOpsIssueHandler(IssueHandlerInterface):
 
         source_branch = data.get('source_branch')
         target_branch = data.get('target_branch', self.default_branch)
-        title = data.get('title', 'Pull request created by OpenHands')
+        title = data.get('title', 'Pull request created by Vibengineering')
         description = data.get('description', '')
 
         pr_data = {

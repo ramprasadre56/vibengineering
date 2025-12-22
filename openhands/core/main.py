@@ -6,19 +6,19 @@ import sys
 from pathlib import Path
 from typing import Callable, Protocol
 
-import openhands.agenthub  # noqa F401 (we import this to get the agents registered)
-from openhands.controller.replay import ReplayManager
-from openhands.controller.state.state import State
-from openhands.core.config import (
-    OpenHandsConfig,
+import vibengineering.agenthub  # noqa F401 (we import this to get the agents registered)
+from vibengineering.controller.replay import ReplayManager
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import (
+    VibengineeringConfig,
     parse_arguments,
     setup_config_from_args,
 )
-from openhands.core.config.mcp_config import OpenHandsMCPConfigImpl
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.loop import run_agent_until_done
-from openhands.core.schema import AgentState
-from openhands.core.setup import (
+from vibengineering.core.config.mcp_config import VibengineeringMCPConfigImpl
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.loop import run_agent_until_done
+from vibengineering.core.schema import AgentState
+from vibengineering.core.setup import (
     create_agent,
     create_controller,
     create_memory,
@@ -27,17 +27,17 @@ from openhands.core.setup import (
     get_provider_tokens,
     initialize_repository_for_runtime,
 )
-from openhands.events import EventSource, EventStreamSubscriber
-from openhands.events.action import MessageAction, NullAction
-from openhands.events.action.action import Action
-from openhands.events.event import Event
-from openhands.events.observation import AgentStateChangedObservation
-from openhands.io import read_input, read_task
-from openhands.mcp import add_mcp_tools_to_agent
-from openhands.memory.memory import Memory
-from openhands.runtime.base import Runtime
-from openhands.utils.async_utils import call_async_from_sync
-from openhands.utils.utils import create_registry_and_conversation_stats
+from vibengineering.events import EventSource, EventStreamSubscriber
+from vibengineering.events.action import MessageAction, NullAction
+from vibengineering.events.action.action import Action
+from vibengineering.events.event import Event
+from vibengineering.events.observation import AgentStateChangedObservation
+from vibengineering.io import read_input, read_task
+from vibengineering.mcp import add_mcp_tools_to_agent
+from vibengineering.memory.memory import Memory
+from vibengineering.runtime.base import Runtime
+from vibengineering.utils.async_utils import call_async_from_sync
+from vibengineering.utils.utils import create_registry_and_conversation_stats
 
 
 class FakeUserResponseFunc(Protocol):
@@ -50,7 +50,7 @@ class FakeUserResponseFunc(Protocol):
 
 
 async def run_controller(
-    config: OpenHandsConfig,
+    config: VibengineeringConfig,
     initial_user_action: Action,
     sid: str | None = None,
     runtime: Runtime | None = None,
@@ -62,7 +62,7 @@ async def run_controller(
 ) -> State | None:
     """Main coroutine to run the agent controller with task input flexibility.
 
-    It's only used when you launch openhands backend directly via cmdline.
+    It's only used when you launch vibengineering backend directly via cmdline.
 
     Args:
         config: The app config.
@@ -91,7 +91,7 @@ async def run_controller(
           config.max_budget_per_task.
 
     Example:
-        >>> config = load_openhands_config()
+        >>> config = load_vibengineering_config()
         >>> action = MessageAction(content="Write a hello world program")
         >>> state = await run_controller(config=config, initial_user_action=action)
     """
@@ -145,13 +145,13 @@ async def run_controller(
 
     # Add MCP tools to the agent
     if agent.config.enable_mcp:
-        # Add OpenHands' MCP server by default
-        _, openhands_mcp_stdio_servers = (
-            OpenHandsMCPConfigImpl.create_default_mcp_server_config(
+        # Add Vibengineering' MCP server by default
+        _, vibengineering_mcp_stdio_servers = (
+            VibengineeringMCPConfigImpl.create_default_mcp_server_config(
                 config.mcp_host, config, None
             )
         )
-        runtime.config.mcp.stdio_servers.extend(openhands_mcp_stdio_servers)
+        runtime.config.mcp.stdio_servers.extend(vibengineering_mcp_stdio_servers)
 
         await add_mcp_tools_to_agent(agent, runtime, memory)
 
@@ -353,7 +353,7 @@ def load_replay_log(trajectory_path: str) -> tuple[list[Event] | None, Action]:
 if __name__ == '__main__':
     args = parse_arguments()
 
-    config: OpenHandsConfig = setup_config_from_args(args)
+    config: VibengineeringConfig = setup_config_from_args(args)
 
     # Read task from file, CLI args, or stdin
     task_str = read_task(args, config.cli_multiline_input)

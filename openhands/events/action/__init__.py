@@ -1,9 +1,9 @@
-from openhands.events.action.action import (
+from vibengineering.events.action.action import (
     Action,
     ActionConfirmationStatus,
     ActionSecurityRisk,
 )
-from openhands.events.action.agent import (
+from vibengineering.events.action.agent import (
     AgentDelegateAction,
     AgentFinishAction,
     AgentRejectAction,
@@ -13,16 +13,16 @@ from openhands.events.action.agent import (
     RecallAction,
     TaskTrackingAction,
 )
-from openhands.events.action.browse import BrowseInteractiveAction, BrowseURLAction
-from openhands.events.action.commands import CmdRunAction, IPythonRunCellAction
-from openhands.events.action.empty import NullAction
-from openhands.events.action.files import (
+from vibengineering.events.action.browse import BrowseInteractiveAction, BrowseURLAction
+from vibengineering.events.action.commands import CmdRunAction, IPythonRunCellAction
+from vibengineering.events.action.empty import NullAction
+from vibengineering.events.action.files import (
     FileEditAction,
     FileReadAction,
     FileWriteAction,
 )
-from openhands.events.action.mcp import MCPAction
-from openhands.events.action.message import MessageAction, SystemMessageAction
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.action.message import MessageAction, SystemMessageAction
 
 __all__ = [
     'Action',

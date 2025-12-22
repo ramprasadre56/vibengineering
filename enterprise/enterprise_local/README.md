@@ -32,15 +32,15 @@ and see the changes in real-time.
 This option works best for most scenarios. The only thing it's missing is
 the GitHub events webhook, which is not necessary for most development.
 
-### 1. OpenHands location
+### 1. Vibengineering location
 
-The open source OpenHands repo should be cloned as a sibling directory,
-in `../OpenHands`. This is hard-coded in the pyproject.toml (edit if necessary)
+The open source Vibengineering repo should be cloned as a sibling directory,
+in `../Vibengineering`. This is hard-coded in the pyproject.toml (edit if necessary)
 
 If you're doing this the first time, you may need to run
 
 ```
-poetry update openhands-ai
+poetry update vibengineering-ai
 ```
 
 ### 2. Set up env
@@ -64,7 +64,7 @@ python enterprise_local/convert_to_env.py
 You'll also need to set up the runtime image, so that the dev server doesn't try to rebuild it.
 
 ```
-export SANDBOX_RUNTIME_CONTAINER_IMAGE=ghcr.io/openhands/runtime:main-nikolaik
+export SANDBOX_RUNTIME_CONTAINER_IMAGE=ghcr.io/vibengineering/runtime:main-nikolaik
 docker pull $SANDBOX_RUNTIME_CONTAINER_IMAGE
 ```
 
@@ -74,9 +74,9 @@ By default the application will log in json, you can override.
 export LOG_PLAIN_TEXT=1
 ```
 
-### 3. Start the OpenHands frontend
+### 3. Start the Vibengineering frontend
 
-Start the frontend like you normally would in the open source OpenHands repo.
+Start the frontend like you normally would in the open source Vibengineering repo.
 
 ### 4. Start the SaaS backend
 
@@ -94,7 +94,7 @@ Oauth should work properly.
 Follow all the steps above, then setup redis:
 
 ```bash
-docker run  -p 6379:6379 --name openhands-redis -d redis
+docker run  -p 6379:6379 --name vibengineering-redis -d redis
 export REDIS_HOST=host.docker.internal # you may want this to be localhost
 export REDIS_PORT=6379
 ```
@@ -105,20 +105,20 @@ export REDIS_PORT=6379
 
 (see above)
 
-### 2. Build OSS Openhands
+### 2. Build OSS Vibengineering
 
-Develop on [Openhands](https://github.com/All-Hands-AI/OpenHands) locally. When ready, run the following inside Openhands repo (not the Deploy repo)
-
-```
-docker build -f containers/app/Dockerfile -t openhands .
-```
-
-### 3. Build SAAS Openhands
-
-Build the SAAS image locally inside Deploy repo. Note that `openhands` is the name of the image built in Step 2
+Develop on [Vibengineering](https://github.com/All-Hands-AI/Vibengineering) locally. When ready, run the following inside Vibengineering repo (not the Deploy repo)
 
 ```
-docker build -t openhands-saas ./app/ --build-arg BASE="openhands"
+docker build -f containers/app/Dockerfile -t vibengineering .
+```
+
+### 3. Build SAAS Vibengineering
+
+Build the SAAS image locally inside Deploy repo. Note that `vibengineering` is the name of the image built in Step 2
+
+```
+docker build -t vibengineering-saas ./app/ --build-arg BASE="vibengineering"
 ```
 
 ### 4. Create a tunnel
@@ -143,10 +143,10 @@ Using the URL found in Step 4, add another callback URL (`https://bc71-2603-7000
 
 ### 6. Run
 
-This is the last step! Run SAAS openhands locally using
+This is the last step! Run SAAS vibengineering locally using
 
 ```
-docker run --env-file ./app/.env -p 3000:3000 openhands-saas
+docker run --env-file ./app/.env -p 3000:3000 vibengineering-saas
 ```
 
 Note `--env-file` is what injects the `.env` file created in Step 1
@@ -155,7 +155,7 @@ Visit the tunnel domain found in Step 4 to run the app (`https://bc71-2603-7000-
 
 ### Local Debugging with VSCode
 
-Local Development necessitates running a version of OpenHands that is as similar as possible to the version running in the SAAS Environment. Before running these steps, it is assumed you have a local development version of the OSS OpenHands project running.
+Local Development necessitates running a version of Vibengineering that is as similar as possible to the version running in the SAAS Environment. Before running these steps, it is assumed you have a local development version of the OSS Vibengineering project running.
 
 #### Redis
 
@@ -165,7 +165,7 @@ A Local redis instance is required for clustered communication between server no
 #### Postgres
 
 A Local postgres instance is required. I used the official docker image:
-`docker run -p 5432:5432 --name my-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=openhands -d postgres`
+`docker run -p 5432:5432 --name my-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=vibengineering -d postgres`
 Run the alembic migrations:
 `poetry run alembic upgrade head `
 
@@ -185,7 +185,7 @@ And then invoking `printenv`. NOTE: _DO NOT DO THIS WITH PROD!!!_ (Hopefully by 
             "program": "${file}"
         },
         {
-            "name": "OpenHands Deploy",
+            "name": "Vibengineering Deploy",
             "type": "debugpy",
             "request": "launch",
             "module": "uvicorn",
@@ -203,8 +203,8 @@ And then invoking `printenv`. NOTE: _DO NOT DO THIS WITH PROD!!!_ (Hopefully by 
                 "REDIS_HOST": "localhost:6379",
                 "OPENHANDS": "<YOUR LOCAL OSS OPENHANDS DIR>",
                 "FRONTEND_DIRECTORY": "<YOUR LOCAL OSS OPENHANDS DIR>/frontend/build",
-                "SANDBOX_RUNTIME_CONTAINER_IMAGE": "ghcr.io/openhands/runtime:main-nikolaik",
-                "FILE_STORE_PATH": "<YOUR HOME DIRECTORY>>/.openhands-state",
+                "SANDBOX_RUNTIME_CONTAINER_IMAGE": "ghcr.io/vibengineering/runtime:main-nikolaik",
+                "FILE_STORE_PATH": "<YOUR HOME DIRECTORY>>/.vibengineering-state",
                 "OPENHANDS_CONFIG_CLS": "server.config.SaaSServerConfig",
                 "GITHUB_APP_ID": "1062351",
                 "GITHUB_APP_PRIVATE_KEY": "<GITHUB PRIVATE KEY>",
@@ -219,7 +219,7 @@ And then invoking `printenv`. NOTE: _DO NOT DO THIS WITH PROD!!!_ (Hopefully by 
             "cwd": "${workspaceFolder}/app"
         },
         {
-            "name": "OpenHands Deploy 2",
+            "name": "Vibengineering Deploy 2",
             "type": "debugpy",
             "request": "launch",
             "module": "uvicorn",
@@ -237,8 +237,8 @@ And then invoking `printenv`. NOTE: _DO NOT DO THIS WITH PROD!!!_ (Hopefully by 
                 "REDIS_HOST": "localhost:6379",
                 "OPENHANDS": "<YOUR LOCAL OSS OPENHANDS DIR>",
                 "FRONTEND_DIRECTORY": "<YOUR LOCAL OSS OPENHANDS DIR>/frontend/build",
-                "SANDBOX_RUNTIME_CONTAINER_IMAGE": "ghcr.io/openhands/runtime:main-nikolaik",
-                "FILE_STORE_PATH": "<YOUR HOME DIRECTORY>>/.openhands-state",
+                "SANDBOX_RUNTIME_CONTAINER_IMAGE": "ghcr.io/vibengineering/runtime:main-nikolaik",
+                "FILE_STORE_PATH": "<YOUR HOME DIRECTORY>>/.vibengineering-state",
                 "OPENHANDS_CONFIG_CLS": "server.config.SaaSServerConfig",
                 "GITHUB_APP_ID": "1062351",
                 "GITHUB_APP_PRIVATE_KEY": "<GITHUB PRIVATE KEY>",

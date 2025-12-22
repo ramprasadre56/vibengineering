@@ -2,17 +2,17 @@ import asyncio
 import os
 from abc import ABC, abstractmethod
 
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.sandbox.sandbox_spec_models import (
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.sandbox.sandbox_spec_models import (
     SandboxSpecInfo,
     SandboxSpecInfoPage,
 )
-from openhands.app_server.services.injector import Injector
-from openhands.sdk.utils.models import DiscriminatedUnionMixin
+from vibengineering.app_server.services.injector import Injector
+from vibengineering.sdk.utils.models import DiscriminatedUnionMixin
 
 # The version of the agent server to use for deployments.
 # Typically this will be the same as the values from the pyproject.toml
-AGENT_SERVER_IMAGE = 'ghcr.io/openhands/agent-server:97652be-python'
+AGENT_SERVER_IMAGE = 'ghcr.io/vibengineering/agent-server:97652be-python'
 
 
 class SandboxSpecService(ABC):

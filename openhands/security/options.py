@@ -1,7 +1,7 @@
-from openhands.security.analyzer import SecurityAnalyzer
-from openhands.security.grayswan.analyzer import GraySwanAnalyzer
-from openhands.security.invariant.analyzer import InvariantAnalyzer
-from openhands.security.llm.analyzer import LLMRiskAnalyzer
+from vibengineering.security.analyzer import SecurityAnalyzer
+from vibengineering.security.grayswan.analyzer import GraySwanAnalyzer
+from vibengineering.security.invariant.analyzer import InvariantAnalyzer
+from vibengineering.security.llm.analyzer import LLMRiskAnalyzer
 
 SecurityAnalyzers: dict[str, type[SecurityAnalyzer]] = {
     'invariant': InvariantAnalyzer,

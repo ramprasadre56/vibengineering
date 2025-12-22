@@ -3,12 +3,12 @@ from unittest.mock import MagicMock, Mock
 import httpx
 import pytest
 
-from openhands.core.exceptions import (
+from vibengineering.core.exceptions import (
     AgentRuntimeDisconnectedError,
     AgentRuntimeTimeoutError,
 )
-from openhands.events.action import CmdRunAction
-from openhands.runtime.base import Runtime
+from vibengineering.events.action import CmdRunAction
+from vibengineering.runtime.base import Runtime
 
 
 @pytest.fixture

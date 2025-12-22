@@ -1,8 +1,8 @@
 """Feature operations for Azure DevOps integration (microagents, suggested tasks, user)."""
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.azure_devops.service.base import AzureDevOpsMixinBase
-from openhands.integrations.service_types import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.azure_devops.service.base import AzureDevOpsMixinBase
+from vibengineering.integrations.service_types import (
     MicroagentContentResponse,
     ProviderType,
     RequestMethod,
@@ -154,7 +154,7 @@ class AzureDevOpsFeaturesMixin(AzureDevOpsMixinBase):
     ) -> str:
         """Get the URL for checking microagents directory in Azure DevOps.
 
-        Note: For org-level microagents (e.g., 'org/.openhands'), Azure DevOps doesn't support
+        Note: For org-level microagents (e.g., 'org/.vibengineering'), Azure DevOps doesn't support
         this concept, so we raise ValueError to let the caller fall back to other providers.
         """
         parts = repository.split('/')

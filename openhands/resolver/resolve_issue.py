@@ -2,7 +2,7 @@
 
 import asyncio
 
-from openhands.resolver.issue_resolver import IssueResolver
+from vibengineering.resolver.issue_resolver import IssueResolver
 
 
 def main() -> None:

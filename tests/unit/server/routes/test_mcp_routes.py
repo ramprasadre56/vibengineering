@@ -3,9 +3,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from openhands.integrations.service_types import GitService
-from openhands.server.routes.mcp import get_conversation_link
-from openhands.server.types import AppMode
+from vibengineering.integrations.service_types import GitService
+from vibengineering.server.routes.mcp import get_conversation_link
+from vibengineering.server.types import AppMode
 
 
 def test_mcp_server_no_stateless_http_deprecation_warning():
@@ -22,7 +22,7 @@ def test_mcp_server_no_stateless_http_deprecation_warning():
         warnings.simplefilter('always')
 
         # Import the mcp_server which triggers FastMCP creation
-        from openhands.server.routes.mcp import mcp_server
+        from vibengineering.server.routes.mcp import mcp_server
 
         # Check that no deprecation warning about stateless_http was raised
         stateless_http_warnings = [
@@ -47,7 +47,7 @@ async def test_get_conversation_link_non_saas_mode():
     mock_service = AsyncMock(spec=GitService)
 
     # Test with non-SAAS mode
-    with patch('openhands.server.routes.mcp.server_config') as mock_config:
+    with patch('vibengineering.server.routes.mcp.server_config') as mock_config:
         mock_config.app_mode = AppMode.OSS
 
         # Call the function
@@ -72,9 +72,9 @@ async def test_get_conversation_link_saas_mode():
 
     # Test with SAAS mode
     with (
-        patch('openhands.server.routes.mcp.server_config') as mock_config,
+        patch('vibengineering.server.routes.mcp.server_config') as mock_config,
         patch(
-            'openhands.server.routes.mcp.CONVERSATION_URL',
+            'vibengineering.server.routes.mcp.CONVERSATION_URL',
             'https://test.example.com/conversations/{}',
         ),
     ):
@@ -104,9 +104,9 @@ async def test_get_conversation_link_empty_body():
 
     # Test with SAAS mode and empty body
     with (
-        patch('openhands.server.routes.mcp.server_config') as mock_config,
+        patch('vibengineering.server.routes.mcp.server_config') as mock_config,
         patch(
-            'openhands.server.routes.mcp.CONVERSATION_URL',
+            'vibengineering.server.routes.mcp.CONVERSATION_URL',
             'https://test.example.com/conversations/{}',
         ),
     ):

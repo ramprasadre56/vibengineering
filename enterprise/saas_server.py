@@ -38,12 +38,12 @@ from server.routes.oauth_device import oauth_device_router  # noqa: E402
 from server.routes.readiness import readiness_router  # noqa: E402
 from server.routes.user import saas_user_router  # noqa: E402
 
-from openhands.server.app import app as base_app  # noqa: E402
-from openhands.server.listen_socket import sio  # noqa: E402
-from openhands.server.middleware import (  # noqa: E402
+from vibengineering.server.app import app as base_app  # noqa: E402
+from vibengineering.server.listen_socket import sio  # noqa: E402
+from vibengineering.server.middleware import (  # noqa: E402
     CacheControlMiddleware,
 )
-from openhands.server.static import SPAStaticFiles  # noqa: E402
+from vibengineering.server.static import SPAStaticFiles  # noqa: E402
 
 directory = os.getenv('FRONTEND_DIRECTORY', './frontend/build')
 

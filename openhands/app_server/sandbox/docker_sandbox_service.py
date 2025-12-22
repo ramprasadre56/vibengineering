@@ -13,10 +13,10 @@ from docker.errors import APIError, NotFound
 from fastapi import Request
 from pydantic import BaseModel, ConfigDict, Field
 
-from openhands.agent_server.utils import utc_now
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.sandbox.docker_sandbox_spec_service import get_docker_client
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.agent_server.utils import utc_now
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.sandbox.docker_sandbox_spec_service import get_docker_client
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     VSCODE,
     WORKER_1,
@@ -26,13 +26,13 @@ from openhands.app_server.sandbox.sandbox_models import (
     SandboxPage,
     SandboxStatus,
 )
-from openhands.app_server.sandbox.sandbox_service import (
+from vibengineering.app_server.sandbox.sandbox_service import (
     SandboxService,
     SandboxServiceInjector,
 )
-from openhands.app_server.sandbox.sandbox_spec_service import SandboxSpecService
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.utils.docker_utils import (
+from vibengineering.app_server.sandbox.sandbox_spec_service import SandboxSpecService
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
 
@@ -404,7 +404,7 @@ class DockerSandboxService(SandboxService):
 
             # Remove associated volume
             try:
-                volume_name = f'openhands-workspace-{sandbox_id}'
+                volume_name = f'vibengineering-workspace-{sandbox_id}'
                 volume = self.docker_client.volumes.get(volume_name)
                 volume.remove()
             except (NotFound, APIError):
@@ -471,7 +471,7 @@ class DockerSandboxServiceInjector(SandboxServiceInjector):
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[SandboxService, None]:
         # Define inline to prevent circular lookup
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_httpx_client,
             get_sandbox_spec_service,
         )

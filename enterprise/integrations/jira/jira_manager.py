@@ -26,13 +26,13 @@ from storage.jira_integration_store import JiraIntegrationStore
 from storage.jira_user import JiraUser
 from storage.jira_workspace import JiraWorkspace
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.provider import ProviderHandler
-from openhands.integrations.service_types import Repository
-from openhands.server.shared import server_config
-from openhands.server.types import LLMAuthenticationError, MissingSettingsError
-from openhands.server.user_auth.user_auth import UserAuth
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.provider import ProviderHandler
+from vibengineering.integrations.service_types import Repository
+from vibengineering.server.shared import server_config
+from vibengineering.server.types import LLMAuthenticationError, MissingSettingsError
+from vibengineering.server.user_auth.user_auth import UserAuth
+from vibengineering.utils.http_session import httpx_verify_option
 
 JIRA_CLOUD_API_URL = 'https://api.atlassian.com/ex/jira'
 
@@ -48,7 +48,7 @@ class JiraManager(Manager):
     async def authenticate_user(
         self, jira_user_id: str, workspace_id: int
     ) -> tuple[JiraUser | None, UserAuth | None]:
-        """Authenticate Jira user and get their OpenHands user auth."""
+        """Authenticate Jira user and get their Vibengineering user auth."""
 
         # Find active Jira user by Keycloak user ID and workspace ID
         jira_user = await self.integration_store.get_active_user(
@@ -138,7 +138,7 @@ class JiraManager(Manager):
             comment_data = payload.get('comment', {})
             comment = comment_data.get('body', '')
 
-            if '@openhands' not in comment:
+            if '@vibengineering' not in comment:
                 return None
 
             issue_data = payload.get('issue', {})
@@ -159,7 +159,7 @@ class JiraManager(Manager):
                 if item.get('field') == 'labels' and 'toString' in item
             ]
 
-            if 'openhands' not in labels:
+            if 'vibengineering' not in labels:
                 return None
 
             issue_data = payload.get('issue', {})
@@ -374,11 +374,11 @@ class JiraManager(Manager):
 
         except MissingSettingsError as e:
             logger.warning(f'[Jira] Missing settings error: {str(e)}')
-            msg_info = f'Please re-login into [OpenHands Cloud]({HOST_URL}) before starting a job.'
+            msg_info = f'Please re-login into [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
         except LLMAuthenticationError as e:
             logger.warning(f'[Jira] LLM authentication error: {str(e)}')
-            msg_info = f'Please set a valid LLM API key in [OpenHands Cloud]({HOST_URL}) before starting a job.'
+            msg_info = f'Please set a valid LLM API key in [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
         except Exception as e:
             logger.error(

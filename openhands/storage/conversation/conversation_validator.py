@@ -1,19 +1,19 @@
 import os
 from datetime import datetime, timezone
 
-from openhands.core.config.utils import load_openhands_config
-from openhands.core.logger import openhands_logger as logger
-from openhands.server.config.server_config import ServerConfig
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.data_models.conversation_metadata import ConversationMetadata
-from openhands.utils.conversation_summary import get_default_conversation_title
-from openhands.utils.import_utils import get_impl
+from vibengineering.core.config.utils import load_vibengineering_config
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.server.config.server_config import ServerConfig
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.data_models.conversation_metadata import ConversationMetadata
+from vibengineering.utils.conversation_summary import get_default_conversation_title
+from vibengineering.utils.import_utils import get_impl
 
 
 class ConversationValidator:
     """Abstract base class for validating conversation access.
 
-    This is an extension point in OpenHands that allows applications to customize how
+    This is an extension point in Vibengineering that allows applications to customize how
     conversation access is validated. Applications can substitute their own implementation by:
     1. Creating a class that inherits from ConversationValidator
     2. Implementing the validate method
@@ -39,7 +39,7 @@ class ConversationValidator:
         conversation_id: str,
         user_id: str | None,
     ) -> ConversationMetadata:
-        config = load_openhands_config()
+        config = load_vibengineering_config()
         server_config = ServerConfig()
 
         conversation_store_class: type[ConversationStore] = get_impl(
@@ -73,7 +73,7 @@ class ConversationValidator:
 def create_conversation_validator() -> ConversationValidator:
     conversation_validator_cls = os.environ.get(
         'OPENHANDS_CONVERSATION_VALIDATOR_CLS',
-        'openhands.storage.conversation.conversation_validator.ConversationValidator',
+        'vibengineering.storage.conversation.conversation_validator.ConversationValidator',
     )
     ConversationValidatorImpl = get_impl(
         ConversationValidator, conversation_validator_cls

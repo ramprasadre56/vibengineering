@@ -11,14 +11,14 @@ from mcp import McpError
 from mcp.types import CallToolResult
 from pydantic import BaseModel, ConfigDict, Field
 
-from openhands.core.config.mcp_config import (
+from vibengineering.core.config.mcp_config import (
     MCPSHTTPServerConfig,
     MCPSSEServerConfig,
     MCPStdioServerConfig,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.mcp.error_collector import mcp_error_collector
-from openhands.mcp.tool import MCPClientTool
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.mcp.error_collector import mcp_error_collector
+from vibengineering.mcp.tool import MCPClientTool
 
 
 class MCPClient(BaseModel):
@@ -81,7 +81,7 @@ class MCPClient(BaseModel):
             )
 
             if conversation_id:
-                headers['X-OpenHands-ServerConversation-ID'] = conversation_id
+                headers['X-Vibengineering-ServerConversation-ID'] = conversation_id
 
             # Instantiate custom transports due to custom headers
             if isinstance(server, MCPSHTTPServerConfig):

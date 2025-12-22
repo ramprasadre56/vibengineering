@@ -3,12 +3,12 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.storage import get_file_store
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.files import FileStore
-from openhands.storage.settings.settings_store import SettingsStore
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.storage import get_file_store
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.settings.settings_store import SettingsStore
+from vibengineering.utils.async_utils import call_sync_from_async
 
 
 @dataclass
@@ -22,7 +22,7 @@ class FileSettingsStore(SettingsStore):
             kwargs = json.loads(json_str)
             settings = Settings(**kwargs)
 
-            # Turn on V1 in OpenHands
+            # Turn on V1 in Vibengineering
             # We can simplify / remove this as part of V0 removal
             settings.v1_enabled = True
 
@@ -36,7 +36,7 @@ class FileSettingsStore(SettingsStore):
 
     @classmethod
     async def get_instance(
-        cls, config: OpenHandsConfig, user_id: str | None
+        cls, config: VibengineeringConfig, user_id: str | None
     ) -> FileSettingsStore:
         file_store = get_file_store(
             file_store_type=config.file_store,

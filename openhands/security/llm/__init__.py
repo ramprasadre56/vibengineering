@@ -1,6 +1,6 @@
 """LLM-based security analyzers."""
 
-from openhands.security.llm.analyzer import LLMRiskAnalyzer
+from vibengineering.security.llm.analyzer import LLMRiskAnalyzer
 
 __all__ = [
     'LLMRiskAnalyzer',

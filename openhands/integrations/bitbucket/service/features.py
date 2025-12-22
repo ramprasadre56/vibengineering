@@ -1,7 +1,7 @@
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.bitbucket.service.base import BitBucketMixinBase
-from openhands.integrations.service_types import ResourceNotFoundError
-from openhands.microagent.types import MicroagentContentResponse
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.bitbucket.service.base import BitBucketMixinBase
+from vibengineering.integrations.service_types import ResourceNotFoundError
+from vibengineering.microagent.types import MicroagentContentResponse
 
 
 class BitBucketFeaturesMixin(BitBucketMixinBase):

@@ -9,7 +9,7 @@ if [ -z "$PROCESS_FILEPATH" ]; then
     exit 1
 fi
 
-get_openhands_version
+get_vibengineering_version
 
 PROCESS_FILEPATH=$(realpath $PROCESS_FILEPATH)
 echo "OPENHANDS_VERSION: $OPENHANDS_VERSION"

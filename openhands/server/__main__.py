@@ -3,7 +3,7 @@ import warnings
 
 import uvicorn
 
-from openhands.core.logger import get_uvicorn_json_log_config
+from vibengineering.core.logger import get_uvicorn_json_log_config
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
         log_config = get_uvicorn_json_log_config()
 
     uvicorn.run(
-        'openhands.server.listen:app',
+        'vibengineering.server.listen:app',
         host='0.0.0.0',
         port=int(os.environ.get('port') or '3000'),
         log_level='debug' if os.environ.get('DEBUG') else 'info',

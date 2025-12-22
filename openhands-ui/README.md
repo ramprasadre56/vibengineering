@@ -1,4 +1,4 @@
-# @openhands/ui
+# @vibengineering/ui
 
 A modern React component library built with TypeScript and Tailwind CSS.
 
@@ -8,23 +8,23 @@ Choose your preferred package manager:
 
 ```bash
 # npm
-npm install @openhands/ui
+npm install @vibengineering/ui
 
 # yarn
-yarn add @openhands/ui
+yarn add @vibengineering/ui
 
 # pnpm
-pnpm add @openhands/ui
+pnpm add @vibengineering/ui
 
 # bun
-bun add @openhands/ui
+bun add @vibengineering/ui
 ```
 
 ## Quick Start
 
 ```tsx
-import { Button, Typography } from "@openhands/ui";
-import "@openhands/ui/styles";
+import { Button, Typography } from "@vibengineering/ui";
+import "@vibengineering/ui/styles";
 
 function App() {
   return (
@@ -84,8 +84,8 @@ bun run build
 bun pm pack
 
 # Install in your target project:
-# Replace `path/to/openhands-ui-x.x.x.tgz` with the actual path to the generated `.tgz` file.
-npm install path/to/openhands-ui-x.x.x.tgz
+# Replace `path/to/vibengineering-ui-x.x.x.tgz` with the actual path to the generated `.tgz` file.
+npm install path/to/vibengineering-ui-x.x.x.tgz
 ```
 
 ## Publishing

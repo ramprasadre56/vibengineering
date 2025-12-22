@@ -28,28 +28,28 @@ from fastapi import Request
 from sqlalchemy import Column, DateTime, Float, Integer, Select, String, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.agent_server.utils import utc_now
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+from vibengineering.agent_server.utils import utc_now
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
     AppConversationInfoServiceInjector,
 )
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationInfo,
     AppConversationInfoPage,
     AppConversationSortOrder,
 )
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.user.user_context import UserContext
-from openhands.app_server.utils.sql_utils import (
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.app_server.utils.sql_utils import (
     Base,
     create_json_type_decorator,
 )
-from openhands.integrations.provider import ProviderType
-from openhands.sdk.conversation.conversation_stats import ConversationStats
-from openhands.sdk.event import ConversationStateUpdateEvent
-from openhands.sdk.llm import MetricsSnapshot
-from openhands.sdk.llm.utils.metrics import TokenUsage
-from openhands.storage.data_models.conversation_metadata import ConversationTrigger
+from vibengineering.integrations.provider import ProviderType
+from vibengineering.sdk.conversation.conversation_stats import ConversationStats
+from vibengineering.sdk.event import ConversationStateUpdateEvent
+from vibengineering.sdk.llm import MetricsSnapshot
+from vibengineering.sdk.llm.utils.metrics import TokenUsage
+from vibengineering.storage.data_models.conversation_metadata import ConversationTrigger
 
 logger = logging.getLogger(__name__)
 
@@ -585,7 +585,7 @@ class SQLAppConversationInfoServiceInjector(AppConversationInfoServiceInjector):
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[AppConversationInfoService, None]:
         # Define inline to prevent circular lookup
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_db_session,
             get_user_context,
         )

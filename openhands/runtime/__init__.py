@@ -1,14 +1,14 @@
 import importlib
 
-from openhands.runtime.base import Runtime
-from openhands.runtime.impl.cli.cli_runtime import CLIRuntime
-from openhands.runtime.impl.docker.docker_runtime import (
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.impl.cli.cli_runtime import CLIRuntime
+from vibengineering.runtime.impl.docker.docker_runtime import (
     DockerRuntime,
 )
-from openhands.runtime.impl.kubernetes.kubernetes_runtime import KubernetesRuntime
-from openhands.runtime.impl.local.local_runtime import LocalRuntime
-from openhands.runtime.impl.remote.remote_runtime import RemoteRuntime
-from openhands.utils.import_utils import get_impl
+from vibengineering.runtime.impl.kubernetes.kubernetes_runtime import KubernetesRuntime
+from vibengineering.runtime.impl.local.local_runtime import LocalRuntime
+from vibengineering.runtime.impl.remote.remote_runtime import RemoteRuntime
+from vibengineering.utils.import_utils import get_impl
 
 # mypy: disable-error-code="type-abstract"
 _DEFAULT_RUNTIME_CLASSES: dict[str, type[Runtime]] = {
@@ -74,7 +74,7 @@ try:
             pass
         except Exception as e:
             # Other exceptions mean the library is present but broken, which should be logged
-            from openhands.core.logger import openhands_logger as logger
+            from vibengineering.core.logger import vibengineering_logger as logger
 
             logger.warning(f'Failed to import third-party runtime {module_path}: {e}')
             pass

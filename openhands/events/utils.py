@@ -1,8 +1,8 @@
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.action import Action
-from openhands.events.action.empty import NullAction
-from openhands.events.event import Event
-from openhands.events.observation import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.action import Action
+from vibengineering.events.action.empty import NullAction
+from vibengineering.events.event import Event
+from vibengineering.events.observation import (
     CmdOutputObservation,
     NullObservation,
     Observation,

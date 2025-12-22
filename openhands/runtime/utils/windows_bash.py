@@ -13,16 +13,16 @@ from threading import RLock
 
 import pythonnet
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import CmdRunAction
-from openhands.events.observation import ErrorObservation
-from openhands.events.observation.commands import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import CmdRunAction
+from vibengineering.events.observation import ErrorObservation
+from vibengineering.events.observation.commands import (
     CmdOutputMetadata,
     CmdOutputObservation,
 )
-from openhands.runtime.utils.bash_constants import TIMEOUT_MESSAGE_TEMPLATE
-from openhands.runtime.utils.windows_exceptions import DotNetMissingError
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.runtime.utils.bash_constants import TIMEOUT_MESSAGE_TEMPLATE
+from vibengineering.runtime.utils.windows_exceptions import DotNetMissingError
+from vibengineering.utils.shutdown_listener import should_continue
 
 try:
     pythonnet.load('coreclr')

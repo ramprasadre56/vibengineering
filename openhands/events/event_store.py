@@ -2,18 +2,18 @@ import json
 from dataclasses import dataclass
 from typing import Iterable
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.event import Event, EventSource
-from openhands.events.event_filter import EventFilter
-from openhands.events.event_store_abc import EventStoreABC
-from openhands.events.serialization.event import event_from_dict
-from openhands.storage.files import FileStore
-from openhands.storage.locations import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.event import Event, EventSource
+from vibengineering.events.event_filter import EventFilter
+from vibengineering.events.event_store_abc import EventStoreABC
+from vibengineering.events.serialization.event import event_from_dict
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.locations import (
     get_conversation_dir,
     get_conversation_event_filename,
     get_conversation_events_dir,
 )
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.utils.shutdown_listener import should_continue
 
 
 @dataclass(frozen=True)

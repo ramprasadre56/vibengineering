@@ -5,12 +5,12 @@ from fastapi import APIRouter, Depends, Query, status
 from fastapi.responses import JSONResponse
 from pydantic import SecretStr
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.provider import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.provider import (
     PROVIDER_TOKEN_TYPE,
     ProviderHandler,
 )
-from openhands.integrations.service_types import (
+from vibengineering.integrations.service_types import (
     AuthenticationError,
     Branch,
     PaginatedBranchesResponse,
@@ -20,13 +20,13 @@ from openhands.integrations.service_types import (
     UnknownException,
     User,
 )
-from openhands.microagent.types import (
+from vibengineering.microagent.types import (
     MicroagentContentResponse,
     MicroagentResponse,
 )
-from openhands.server.dependencies import get_dependencies
-from openhands.server.shared import server_config
-from openhands.server.user_auth import (
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.shared import server_config
+from vibengineering.server.user_auth import (
     get_access_token,
     get_provider_tokens,
     get_user_id,
@@ -304,9 +304,9 @@ async def get_repository_microagents(
     """Scan the microagents directory of a repository and return the list of microagents.
 
     The microagents directory location depends on the git provider and actual repository name:
-    - If git provider is not GitLab and actual repository name is ".openhands": scans "microagents" folder
-    - If git provider is GitLab and actual repository name is "openhands-config": scans "microagents" folder
-    - Otherwise: scans ".openhands/microagents" folder
+    - If git provider is not GitLab and actual repository name is ".vibengineering": scans "microagents" folder
+    - If git provider is GitLab and actual repository name is "vibengineering-config": scans "microagents" folder
+    - Otherwise: scans ".vibengineering/microagents" folder
 
     Note: This API returns microagent metadata without content for performance.
     Use the separate content API to fetch individual microagent content.
@@ -380,7 +380,7 @@ async def get_repository_microagent_content(
         Microagent file content and metadata
 
     Example:
-        GET /api/user/repository/owner/repo/microagents/content?file_path=.openhands/microagents/my-agent.md
+        GET /api/user/repository/owner/repo/microagents/content?file_path=.vibengineering/microagents/my-agent.md
     """
     try:
         # Create provider handler for API authentication

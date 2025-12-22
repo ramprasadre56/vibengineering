@@ -303,7 +303,7 @@ def get_file_handler(
 ) -> TimedRotatingFileHandler:
     """Returns a file handler for logging."""
     os.makedirs(log_dir, exist_ok=True)
-    file_name = 'openhands.log'
+    file_name = 'vibengineering.log'
     file_handler = TimedRotatingFileHandler(
         os.path.join(log_dir, file_name),
         when=when,
@@ -357,47 +357,47 @@ def log_uncaught_exceptions(
     """
     # Route uncaught exceptions through our logger with proper exc_info
     # Avoid manual formatting which creates multi-line plain-text log entries
-    openhands_logger.error('Uncaught exception', exc_info=(ex_cls, ex, tb))
+    vibengineering_logger.error('Uncaught exception', exc_info=(ex_cls, ex, tb))
 
 
 sys.excepthook = log_uncaught_exceptions
-openhands_logger = logging.getLogger('openhands')
+vibengineering_logger = logging.getLogger('vibengineering')
 current_log_level = logging.INFO
 
 if LOG_LEVEL in logging.getLevelNamesMapping():
     current_log_level = logging.getLevelNamesMapping()[LOG_LEVEL]
-openhands_logger.setLevel(current_log_level)
+vibengineering_logger.setLevel(current_log_level)
 
 if DEBUG:
-    openhands_logger.addFilter(StackInfoFilter())
+    vibengineering_logger.addFilter(StackInfoFilter())
 
 if current_log_level == logging.DEBUG:
-    openhands_logger.debug('DEBUG mode enabled.')
+    vibengineering_logger.debug('DEBUG mode enabled.')
 
 if LOG_JSON:
-    openhands_logger.addHandler(json_log_handler(current_log_level))
+    vibengineering_logger.addHandler(json_log_handler(current_log_level))
     # Configure concurrent.futures logger to use JSON formatting as well
     cf_logger = logging.getLogger('concurrent.futures')
     cf_logger.setLevel(current_log_level)
     cf_logger.addHandler(json_log_handler(current_log_level))
 else:
-    openhands_logger.addHandler(get_console_handler(current_log_level))
+    vibengineering_logger.addHandler(get_console_handler(current_log_level))
 
-openhands_logger.addFilter(SensitiveDataFilter(openhands_logger.name))
-openhands_logger.propagate = False
-openhands_logger.debug('Logging initialized')
+vibengineering_logger.addFilter(SensitiveDataFilter(vibengineering_logger.name))
+vibengineering_logger.propagate = False
+vibengineering_logger.debug('Logging initialized')
 
 LOG_DIR = os.path.join(
-    # parent dir of openhands/core (i.e., root of the repo)
+    # parent dir of vibengineering/core (i.e., root of the repo)
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
     'logs',
 )
 
 if LOG_TO_FILE:
-    openhands_logger.addHandler(
+    vibengineering_logger.addHandler(
         get_file_handler(LOG_DIR, current_log_level)
     )  # default log to project root
-    openhands_logger.debug(f'Logging to file in: {LOG_DIR}')
+    vibengineering_logger.debug(f'Logging to file in: {LOG_DIR}')
 
 # Exclude LiteLLM from logging output as it can leak keys
 logging.getLogger('LiteLLM').disabled = True
@@ -451,7 +451,7 @@ class LlmFileHandler(logging.FileHandler):
                 try:
                     os.unlink(file_path)
                 except Exception as e:
-                    openhands_logger.error(
+                    vibengineering_logger.error(
                         'Failed to delete %s. Reason: %s', file_path, e
                     )
         filename = f'{self.filename}_{self.message_counter:03}.log'
@@ -469,7 +469,7 @@ class LlmFileHandler(logging.FileHandler):
         self.stream = self._open()
         super().emit(record)
         self.stream.close()
-        openhands_logger.debug('Logging to %s', self.baseFilename)
+        vibengineering_logger.debug('Logging to %s', self.baseFilename)
         self.message_counter += 1
 
 
@@ -495,11 +495,11 @@ llm_prompt_logger = _setup_llm_logger('prompt', current_log_level)
 llm_response_logger = _setup_llm_logger('response', current_log_level)
 
 
-class OpenHandsLoggerAdapter(logging.LoggerAdapter):
+class VibengineeringLoggerAdapter(logging.LoggerAdapter):
     extra: dict
 
     def __init__(
-        self, logger: logging.Logger = openhands_logger, extra: dict | None = None
+        self, logger: logging.Logger = vibengineering_logger, extra: dict | None = None
     ) -> None:
         self.logger = logger
         self.extra = extra or {}

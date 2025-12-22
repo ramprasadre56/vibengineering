@@ -8,32 +8,32 @@ import httpx
 import tenacity
 from tenacity import RetryCallState
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.exceptions import (
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.exceptions import (
     AgentRuntimeDisconnectedError,
     AgentRuntimeError,
     AgentRuntimeNotFoundError,
     AgentRuntimeNotReadyError,
     AgentRuntimeUnavailableError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventStream
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.builder.remote import RemoteRuntimeBuilder
-from openhands.runtime.impl.action_execution.action_execution_client import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventStream
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.builder.remote import RemoteRuntimeBuilder
+from vibengineering.runtime.impl.action_execution.action_execution_client import (
     ActionExecutionClient,
 )
-from openhands.runtime.plugins import PluginRequirement
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.runtime.utils.command import (
+from vibengineering.runtime.plugins import PluginRequirement
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.runtime.utils.command import (
     DEFAULT_MAIN_MODULE,
     get_action_execution_server_startup_command,
 )
-from openhands.runtime.utils.request import send_request
-from openhands.runtime.utils.runtime_build import build_runtime_image
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.runtime.utils.request import send_request
+from vibengineering.runtime.utils.runtime_build import build_runtime_image
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
 
 class RemoteRuntime(ActionExecutionClient):
@@ -50,7 +50,7 @@ class RemoteRuntime(ActionExecutionClient):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -278,7 +278,7 @@ class RemoteRuntime(ActionExecutionClient):
         start_request: dict[str, Any] = {
             'image': self.container_image,
             'command': command,
-            'working_dir': '/openhands/code/',
+            'working_dir': '/vibengineering/code/',
             'environment': environment,
             'session_id': self.sid,
             'resource_factor': self.config.sandbox.remote_runtime_resource_factor,

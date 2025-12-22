@@ -1,5 +1,5 @@
-from openhands.integrations.bitbucket.service.base import BitBucketMixinBase
-from openhands.integrations.service_types import Branch, PaginatedBranchesResponse
+from vibengineering.integrations.bitbucket.service.base import BitBucketMixinBase
+from vibengineering.integrations.service_types import Branch, PaginatedBranchesResponse
 
 
 class BitBucketBranchesMixin(BitBucketMixinBase):

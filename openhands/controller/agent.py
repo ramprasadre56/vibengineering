@@ -3,23 +3,23 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from openhands.llm.llm_registry import LLMRegistry
+from vibengineering.llm.llm_registry import LLMRegistry
 
 if TYPE_CHECKING:
-    from openhands.controller.state.state import State
-    from openhands.events.action import Action
-    from openhands.events.action.message import SystemMessageAction
-    from openhands.utils.prompt import PromptManager
+    from vibengineering.controller.state.state import State
+    from vibengineering.events.action import Action
+    from vibengineering.events.action.message import SystemMessageAction
+    from vibengineering.utils.prompt import PromptManager
 from litellm import ChatCompletionToolParam
 
-from openhands.core.config import AgentConfig
-from openhands.core.exceptions import (
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.exceptions import (
     AgentAlreadyRegisteredError,
     AgentNotRegisteredError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.event import EventSource
-from openhands.runtime.plugins import PluginRequirement
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.event import EventSource
+from vibengineering.runtime.plugins import PluginRequirement
 
 
 class Agent(ABC):
@@ -65,7 +65,7 @@ class Agent(ABC):
             None: If there was an error generating the system message
         """
         # Import here to avoid circular imports
-        from openhands.events.action.message import SystemMessageAction
+        from vibengineering.events.action.message import SystemMessageAction
 
         try:
             if not self.prompt_manager:

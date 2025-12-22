@@ -11,11 +11,11 @@ import docker
 from dirhash import dirhash
 from jinja2 import Environment, FileSystemLoader
 
-import openhands
-from openhands.core.exceptions import AgentRuntimeBuildError
-from openhands.core.logger import openhands_logger as logger
-from openhands.runtime.builder import DockerRuntimeBuilder, RuntimeBuilder
-from openhands.version import get_version
+import vibengineering
+from vibengineering.core.exceptions import AgentRuntimeBuildError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.runtime.builder import DockerRuntimeBuilder, RuntimeBuilder
+from vibengineering.version import get_version
 
 
 class BuildFromImageType(Enum):
@@ -25,7 +25,7 @@ class BuildFromImageType(Enum):
 
 
 def get_runtime_image_repo() -> str:
-    return os.getenv('OH_RUNTIME_RUNTIME_IMAGE_REPO', 'ghcr.io/openhands/runtime')
+    return os.getenv('OH_RUNTIME_RUNTIME_IMAGE_REPO', 'ghcr.io/vibengineering/runtime')
 
 
 def _generate_dockerfile(
@@ -118,7 +118,7 @@ def build_runtime_image(
 ) -> str:
     """Prepares the final docker build folder.
 
-    If dry_run is False, it will also build the OpenHands runtime Docker image using the docker build folder.
+    If dry_run is False, it will also build the Vibengineering runtime Docker image using the docker build folder.
 
     Parameters:
     - base_image (str): The name of the base Docker image to use
@@ -266,14 +266,14 @@ def prep_build_folder(
 ) -> None:
     # Copy the source code to directory. It will end up in build_folder/code
     # If package is not found, build from source code
-    openhands_source_dir = Path(openhands.__file__).parent
-    project_root = openhands_source_dir.parent
+    vibengineering_source_dir = Path(vibengineering.__file__).parent
+    project_root = vibengineering_source_dir.parent
     logger.debug(f'Building source distribution using project root: {project_root}')
 
-    # Copy the 'openhands' directory (Source code)
+    # Copy the 'vibengineering' directory (Source code)
     shutil.copytree(
-        openhands_source_dir,
-        Path(build_folder, 'code', 'openhands'),
+        vibengineering_source_dir,
+        Path(build_folder, 'code', 'vibengineering'),
         ignore=shutil.ignore_patterns(
             '.*/',
             '__pycache__/',
@@ -287,7 +287,7 @@ def prep_build_folder(
 
     # Copy pyproject.toml and poetry.lock files
     for file in ['pyproject.toml', 'poetry.lock']:
-        src = Path(openhands_source_dir, file)
+        src = Path(vibengineering_source_dir, file)
         if not src.exists():
             src = Path(project_root, file)
         shutil.copy2(src, Path(build_folder, 'code', file))
@@ -318,16 +318,16 @@ def truncate_hash(hash: str) -> str:
 
 
 def get_hash_for_lock_files(base_image: str, enable_browser: bool = True) -> str:
-    openhands_source_dir = Path(openhands.__file__).parent
+    vibengineering_source_dir = Path(vibengineering.__file__).parent
     md5 = hashlib.md5()
     md5.update(base_image.encode())
     # Only include enable_browser in hash when it's False for backward compatibility
     if not enable_browser:
         md5.update(str(enable_browser).encode())
     for file in ['pyproject.toml', 'poetry.lock']:
-        src = Path(openhands_source_dir, file)
+        src = Path(vibengineering_source_dir, file)
         if not src.exists():
-            src = Path(openhands_source_dir.parent, file)
+            src = Path(vibengineering_source_dir.parent, file)
         with open(src, 'rb') as f:
             for chunk in iter(lambda: f.read(4096), b''):
                 md5.update(chunk)
@@ -342,9 +342,9 @@ def get_tag_for_versioned_image(base_image: str) -> str:
 
 
 def get_hash_for_source_files() -> str:
-    openhands_source_dir = Path(openhands.__file__).parent
+    vibengineering_source_dir = Path(vibengineering.__file__).parent
     dir_hash = dirhash(
-        openhands_source_dir,
+        vibengineering_source_dir,
         'md5',
         ignore=[
             '.*/',  # hidden directories

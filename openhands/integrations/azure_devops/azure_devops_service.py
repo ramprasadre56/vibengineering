@@ -4,28 +4,28 @@ from typing import Any
 import httpx
 from pydantic import SecretStr
 
-from openhands.integrations.azure_devops.service.branches import (
+from vibengineering.integrations.azure_devops.service.branches import (
     AzureDevOpsBranchesMixin,
 )
-from openhands.integrations.azure_devops.service.features import (
+from vibengineering.integrations.azure_devops.service.features import (
     AzureDevOpsFeaturesMixin,
 )
-from openhands.integrations.azure_devops.service.prs import AzureDevOpsPRsMixin
-from openhands.integrations.azure_devops.service.repos import AzureDevOpsReposMixin
-from openhands.integrations.azure_devops.service.resolver import (
+from vibengineering.integrations.azure_devops.service.prs import AzureDevOpsPRsMixin
+from vibengineering.integrations.azure_devops.service.repos import AzureDevOpsReposMixin
+from vibengineering.integrations.azure_devops.service.resolver import (
     AzureDevOpsResolverMixin,
 )
-from openhands.integrations.azure_devops.service.work_items import (
+from vibengineering.integrations.azure_devops.service.work_items import (
     AzureDevOpsWorkItemsMixin,
 )
-from openhands.integrations.protocols.http_client import HTTPClient
-from openhands.integrations.service_types import (
+from vibengineering.integrations.protocols.http_client import HTTPClient
+from vibengineering.integrations.service_types import (
     BaseGitService,
     GitService,
     ProviderType,
     RequestMethod,
 )
-from openhands.utils.import_utils import get_impl
+from vibengineering.utils.import_utils import get_impl
 
 
 class AzureDevOpsServiceImpl(
@@ -49,7 +49,7 @@ class AzureDevOpsServiceImpl(
     - AzureDevOpsWorkItemsMixin: Work item operations (unique to Azure DevOps)
     - AzureDevOpsFeaturesMixin: Microagents, suggested tasks, user info
 
-    This is an extension point in OpenHands that allows applications to customize Azure DevOps
+    This is an extension point in Vibengineering that allows applications to customize Azure DevOps
     integration behavior. Applications can substitute their own implementation by:
     1. Creating a class that inherits from GitService
     2. Implementing all required methods
@@ -242,7 +242,7 @@ class AzureDevOpsServiceImpl(
 # Dynamic class loading to support custom implementations (e.g., SaaS)
 azure_devops_service_cls = os.environ.get(
     'OPENHANDS_AZURE_DEVOPS_SERVICE_CLS',
-    'openhands.integrations.azure_devops.azure_devops_service.AzureDevOpsServiceImpl',
+    'vibengineering.integrations.azure_devops.azure_devops_service.AzureDevOpsServiceImpl',
 )
 AzureDevOpsServiceImpl = get_impl(  # type: ignore[misc]
     AzureDevOpsServiceImpl, azure_devops_service_cls

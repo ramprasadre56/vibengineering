@@ -1,4 +1,4 @@
-from openhands.security.invariant.analyzer import InvariantAnalyzer
+from vibengineering.security.invariant.analyzer import InvariantAnalyzer
 
 __all__ = [
     'InvariantAnalyzer',

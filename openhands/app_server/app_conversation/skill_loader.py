@@ -1,8 +1,8 @@
 """Utilities for loading skills for V1 conversations.
 
 This module provides functions to load skills from various sources:
-- Global skills from OpenHands/skills/
-- User skills from ~/.openhands/skills/
+- Global skills from Vibengineering/skills/
+- User skills from ~/.vibengineering/skills/
 - Repository-level skills from the workspace
 
 All skills are used in V1 conversations.
@@ -12,19 +12,19 @@ import logging
 import os
 from pathlib import Path
 
-import openhands
-from openhands.app_server.sandbox.sandbox_models import SandboxInfo
-from openhands.app_server.user.user_context import UserContext
-from openhands.integrations.provider import ProviderType
-from openhands.integrations.service_types import AuthenticationError
-from openhands.sdk.context.skills import Skill
-from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+import vibengineering
+from vibengineering.app_server.sandbox.sandbox_models import SandboxInfo
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.integrations.provider import ProviderType
+from vibengineering.integrations.service_types import AuthenticationError
+from vibengineering.sdk.context.skills import Skill
+from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
 
 _logger = logging.getLogger(__name__)
 
 # Path to global skills directory
 GLOBAL_SKILLS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(openhands.__file__)),
+    os.path.dirname(os.path.dirname(vibengineering.__file__)),
     'skills',
 )
 WORK_HOSTS_SKILL = """The user has access to the following hosts for accessing a web application,
@@ -78,7 +78,7 @@ def load_sandbox_skills(sandbox: SandboxInfo) -> list[Skill]:
 
 
 def load_global_skills() -> list[Skill]:
-    """Load global skills from OpenHands/skills/ directory.
+    """Load global skills from Vibengineering/skills/ directory.
 
     Returns:
         List of Skill objects loaded from global skills directory.
@@ -138,7 +138,7 @@ async def _is_gitlab_repository(repo_name: str, user_context: UserContext) -> bo
         return repository.git_provider == ProviderType.GITLAB
     except Exception:
         # If we can't determine the provider, assume it's not GitLab
-        # This is a safe fallback since we'll just use the default .openhands
+        # This is a safe fallback since we'll just use the default .vibengineering
         return False
 
 
@@ -178,9 +178,9 @@ async def _determine_org_repo_path(
         - org_name: Organization name extracted from repository
 
     Examples:
-        - GitHub/Bitbucket: ('owner/.openhands', 'owner')
-        - GitLab: ('owner/openhands-config', 'owner')
-        - Azure DevOps: ('org/openhands-config/openhands-config', 'org')
+        - GitHub/Bitbucket: ('owner/.vibengineering', 'owner')
+        - GitLab: ('owner/vibengineering-config', 'owner')
+        - Azure DevOps: ('org/vibengineering-config/vibengineering-config', 'org')
     """
     repo_parts = selected_repository.split('/')
 
@@ -198,18 +198,18 @@ async def _determine_org_repo_path(
     else:
         org_name = repo_parts[-2]  # Get owner from owner/repo
 
-    # For GitLab and Azure DevOps, use openhands-config (since .openhands is not a valid repo name)
-    # For other providers, use .openhands
+    # For GitLab and Azure DevOps, use vibengineering-config (since .vibengineering is not a valid repo name)
+    # For other providers, use .vibengineering
     if is_gitlab:
-        org_openhands_repo = f'{org_name}/openhands-config'
+        org_vibengineering_repo = f'{org_name}/vibengineering-config'
     elif is_azure_devops:
         # Azure DevOps format: org/project/repo
-        # For org-level config, use: org/openhands-config/openhands-config
-        org_openhands_repo = f'{org_name}/openhands-config/openhands-config'
+        # For org-level config, use: org/vibengineering-config/vibengineering-config
+        org_vibengineering_repo = f'{org_name}/vibengineering-config/vibengineering-config'
     else:
-        org_openhands_repo = f'{org_name}/.openhands'
+        org_vibengineering_repo = f'{org_name}/.vibengineering'
 
-    return org_openhands_repo, org_name
+    return org_vibengineering_repo, org_name
 
 
 async def _read_file_from_workspace(
@@ -337,13 +337,13 @@ def _merge_repo_skills_with_precedence(
 
     Precedence (highest to lowest):
     1. Special files (repo root)
-    2. .openhands/skills/ directory
-    3. .openhands/microagents/ directory (backward compatibility)
+    2. .vibengineering/skills/ directory
+    3. .vibengineering/microagents/ directory (backward compatibility)
 
     Args:
         special_skills: Skills from special files in repo root
-        skills_dir_skills: Skills from .openhands/skills/ directory
-        microagents_dir_skills: Skills from .openhands/microagents/ directory
+        skills_dir_skills: Skills from .vibengineering/skills/ directory
+        microagents_dir_skills: Skills from .vibengineering/microagents/ directory
 
     Returns:
         Deduplicated list of skills with proper precedence
@@ -367,8 +367,8 @@ async def load_repo_skills(
 
     Loads skills from:
     1. Special files in repo root: .cursorrules, agents.md, agent.md
-    2. .md files in .openhands/skills/ directory (preferred)
-    3. .md files in .openhands/microagents/ directory (for backward compatibility)
+    2. .md files in .vibengineering/skills/ directory (preferred)
+    3. .md files in .vibengineering/microagents/ directory (for backward compatibility)
 
     Args:
         workspace: AsyncRemoteWorkspace to execute commands in the sandbox
@@ -387,14 +387,14 @@ async def load_repo_skills(
         # Load special files from repo root
         special_skills = await _load_special_files(workspace, repo_root, working_dir)
 
-        # Load .md files from .openhands/skills/ directory (preferred)
-        skills_dir = f'{repo_root}/.openhands/skills'
+        # Load .md files from .vibengineering/skills/ directory (preferred)
+        skills_dir = f'{repo_root}/.vibengineering/skills'
         skills_dir_skills = await _find_and_load_skill_md_files(
             workspace, skills_dir, working_dir
         )
 
-        # Load .md files from .openhands/microagents/ directory (backward compatibility)
-        microagents_dir = f'{repo_root}/.openhands/microagents'
+        # Load .md files from .vibengineering/microagents/ directory (backward compatibility)
+        microagents_dir = f'{repo_root}/.vibengineering/microagents'
         microagents_dir_skills = await _find_and_load_skill_md_files(
             workspace, microagents_dir, working_dir
         )
@@ -434,28 +434,28 @@ def _validate_repository_for_org_skills(selected_repository: str) -> bool:
 
 
 async def _get_org_repository_url(
-    org_openhands_repo: str, user_context: UserContext
+    org_vibengineering_repo: str, user_context: UserContext
 ) -> str | None:
     """Get authenticated Git URL for organization repository.
 
     Args:
-        org_openhands_repo: Organization repository path
+        org_vibengineering_repo: Organization repository path
         user_context: UserContext to access authentication
 
     Returns:
         Authenticated Git URL if successful, None otherwise
     """
     try:
-        remote_url = await user_context.get_authenticated_git_url(org_openhands_repo)
+        remote_url = await user_context.get_authenticated_git_url(org_vibengineering_repo)
         return remote_url
     except AuthenticationError as e:
         _logger.debug(
-            f'org-level skill directory {org_openhands_repo} not found: {str(e)}'
+            f'org-level skill directory {org_vibengineering_repo} not found: {str(e)}'
         )
         return None
     except Exception as e:
         _logger.debug(
-            f'Failed to get authenticated URL for {org_openhands_repo}: {str(e)}'
+            f'Failed to get authenticated URL for {org_vibengineering_repo}: {str(e)}'
         )
         return None
 
@@ -465,7 +465,7 @@ async def _clone_org_repository(
     remote_url: str,
     org_repo_dir: str,
     working_dir: str,
-    org_openhands_repo: str,
+    org_vibengineering_repo: str,
 ) -> bool:
     """Clone organization repository to temporary directory.
 
@@ -474,7 +474,7 @@ async def _clone_org_repository(
         remote_url: Authenticated Git URL
         org_repo_dir: Temporary directory path for cloning
         working_dir: Working directory for command execution
-        org_openhands_repo: Organization repository path (for logging)
+        org_vibengineering_repo: Organization repository path (for logging)
 
     Returns:
         True if clone successful, False otherwise
@@ -489,12 +489,12 @@ async def _clone_org_repository(
 
     if result.exit_code != 0:
         _logger.info(
-            f'No org-level skills found at {org_openhands_repo} (exit_code: {result.exit_code})'
+            f'No org-level skills found at {org_vibengineering_repo} (exit_code: {result.exit_code})'
         )
         _logger.debug(f'Clone command output: {result.stderr}')
         return False
 
-    _logger.info(f'Successfully cloned org-level skills from {org_openhands_repo}')
+    _logger.info(f'Successfully cloned org-level skills from {org_vibengineering_repo}')
     return True
 
 
@@ -575,14 +575,14 @@ async def load_org_skills(
     """Load organization-level skills from the organization repository.
 
     For example, if the repository is github.com/acme-co/api, this will check if
-    github.com/acme-co/.openhands exists. If it does, it will clone it and load
+    github.com/acme-co/.vibengineering exists. If it does, it will clone it and load
     the skills from both the ./skills/ and ./microagents/ folders.
 
-    For GitLab repositories, it will use openhands-config instead of .openhands
+    For GitLab repositories, it will use vibengineering-config instead of .vibengineering
     since GitLab doesn't support repository names starting with non-alphanumeric
     characters.
 
-    For Azure DevOps repositories, it will use org/openhands-config/openhands-config
+    For Azure DevOps repositories, it will use org/vibengineering-config/vibengineering-config
     format to match Azure DevOps's three-part repository structure (org/project/repo).
 
     Args:
@@ -608,21 +608,21 @@ async def load_org_skills(
             return []
 
         # Determine organization repository path
-        org_openhands_repo, org_name = await _determine_org_repo_path(
+        org_vibengineering_repo, org_name = await _determine_org_repo_path(
             selected_repository, user_context
         )
 
-        _logger.info(f'Checking for org-level skills at {org_openhands_repo}')
+        _logger.info(f'Checking for org-level skills at {org_vibengineering_repo}')
 
         # Get authenticated URL for org repository
-        remote_url = await _get_org_repository_url(org_openhands_repo, user_context)
+        remote_url = await _get_org_repository_url(org_vibengineering_repo, user_context)
         if not remote_url:
             return []
 
         # Clone the organization repository
-        org_repo_dir = f'{working_dir}/_org_openhands_{org_name}'
+        org_repo_dir = f'{working_dir}/_org_vibengineering_{org_name}'
         clone_success = await _clone_org_repository(
-            workspace, remote_url, org_repo_dir, working_dir, org_openhands_repo
+            workspace, remote_url, org_repo_dir, working_dir, org_vibengineering_repo
         )
         if not clone_success:
             return []
@@ -641,7 +641,7 @@ async def load_org_skills(
         )
 
         _logger.info(
-            f'Loaded {len(loaded_skills)} skills from org-level repository {org_openhands_repo}: {[s.name for s in loaded_skills]}'
+            f'Loaded {len(loaded_skills)} skills from org-level repository {org_vibengineering_repo}: {[s.name for s in loaded_skills]}'
         )
 
         # Clean up the org repo directory

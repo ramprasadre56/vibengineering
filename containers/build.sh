@@ -77,7 +77,7 @@ fi
 
 echo "Tags: ${tags[@]}"
 
-if [[ "$image_name" == "openhands" ]]; then
+if [[ "$image_name" == "vibengineering" ]]; then
   dir="./containers/app"
 elif [[ "$image_name" == "runtime" ]]; then
   dir="./containers/runtime"
@@ -147,13 +147,13 @@ if [[ $dry_run -eq 1 ]]; then
   jq -n \
     --argjson tags "$(printf '%s\n' "${full_tags[@]}" | jq -R . | jq -s .)" \
     --arg platform "$platform" \
-    --arg openhands_build_version "$OPENHANDS_BUILD_VERSION" \
+    --arg vibengineering_build_version "$OPENHANDS_BUILD_VERSION" \
     --arg dockerfile "$dir/Dockerfile" \
     '{
       tags: $tags,
       platform: $platform,
       build_args: [
-        "OPENHANDS_BUILD_VERSION=" + $openhands_build_version
+        "OPENHANDS_BUILD_VERSION=" + $vibengineering_build_version
       ],
       dockerfile: $dockerfile
     }' > docker-build-dry.json

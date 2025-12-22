@@ -16,17 +16,17 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
 
 from binaryornot.check import is_binary
-from openhands_aci.editor.editor import OHEditor
-from openhands_aci.editor.exceptions import ToolError
-from openhands_aci.editor.results import ToolResult
-from openhands_aci.utils.diff import get_diff
+from vibengineering_aci.editor.editor import OHEditor
+from vibengineering_aci.editor.exceptions import ToolError
+from vibengineering_aci.editor.results import ToolResult
+from vibengineering_aci.utils.diff import get_diff
 from pydantic import SecretStr
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventStream
-from openhands.events.action import (
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.config.mcp_config import MCPConfig, MCPStdioServerConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventStream
+from vibengineering.events.action import (
     BrowseInteractiveAction,
     BrowseURLAction,
     CmdRunAction,
@@ -35,9 +35,9 @@ from openhands.events.action import (
     FileWriteAction,
     IPythonRunCellAction,
 )
-from openhands.events.action.mcp import MCPAction
-from openhands.events.event import FileEditSource, FileReadSource
-from openhands.events.observation import (
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.event import FileEditSource, FileReadSource
+from vibengineering.events.observation import (
     CmdOutputObservation,
     ErrorObservation,
     FileEditObservation,
@@ -45,26 +45,26 @@ from openhands.events.observation import (
     FileWriteObservation,
     Observation,
 )
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.base import Runtime
-from openhands.runtime.plugins import PluginRequirement
-from openhands.runtime.runtime_status import RuntimeStatus
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.plugins import PluginRequirement
+from vibengineering.runtime.runtime_status import RuntimeStatus
 
 if TYPE_CHECKING:
-    from openhands.runtime.utils.windows_bash import WindowsPowershellSession
+    from vibengineering.runtime.utils.windows_bash import WindowsPowershellSession
 
 # Import Windows PowerShell support if on Windows
 if sys.platform == 'win32':
     try:
-        from openhands.runtime.utils.windows_exceptions import DotNetMissingError
-        from openhands.runtime.utils.windows_bash import WindowsPowershellSession  # isort: skip
+        from vibengineering.runtime.utils.windows_exceptions import DotNetMissingError
+        from vibengineering.runtime.utils.windows_bash import WindowsPowershellSession  # isort: skip
     except (ImportError, DotNetMissingError) as err:
         # Print a user-friendly error message without stack trace
         friendly_message = """
 ERROR: PowerShell and .NET SDK are required but not properly configured
 
-The .NET SDK and PowerShell are required for OpenHands CLI on Windows.
+The .NET SDK and PowerShell are required for Vibengineering CLI on Windows.
 PowerShell integration cannot function without .NET Core.
 
 Please install the .NET SDK by following the instructions at:
@@ -92,7 +92,7 @@ class CLIRuntime(Runtime):
     file operations using Python's standard library. It does not implement browser functionality.
 
     Args:
-        config (OpenHandsConfig): The application configuration.
+        config (VibengineeringConfig): The application configuration.
         event_stream (EventStream): The event stream to subscribe to.
         sid (str, optional): The session ID. Defaults to 'default'.
         plugins (list[PluginRequirement] | None, optional): List of plugin requirements. Defaults to None.
@@ -106,7 +106,7 @@ class CLIRuntime(Runtime):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -143,7 +143,7 @@ class CLIRuntime(Runtime):
         else:
             # Create a temporary directory for the workspace
             self._workspace_path = tempfile.mkdtemp(
-                prefix=f'openhands_workspace_{sid}_'
+                prefix=f'vibengineering_workspace_{sid}_'
             )
             logger.info(f'Created temporary workspace at {self._workspace_path}')
 
@@ -307,7 +307,7 @@ class CLIRuntime(Runtime):
 
         try:
             # Create a CmdRunAction for the PowerShell session
-            from openhands.events.action import CmdRunAction
+            from vibengineering.events.action import CmdRunAction
 
             ps_action = CmdRunAction(command=command)
             ps_action.set_hard_timeout(timeout)
@@ -699,8 +699,8 @@ class CLIRuntime(Runtime):
             return ErrorObservation('MCP functionality is not available on Windows')
 
         # Import here to avoid circular imports
-        from openhands.mcp.utils import call_tool_mcp as call_tool_mcp_handler
-        from openhands.mcp.utils import create_mcp_clients
+        from vibengineering.mcp.utils import call_tool_mcp as call_tool_mcp_handler
+        from vibengineering.mcp.utils import create_mcp_clients
 
         try:
             # Get the MCP config for this runtime
@@ -902,7 +902,7 @@ class CLIRuntime(Runtime):
         """Delete any resources associated with a conversation."""
         # Look for temporary directories that might be associated with this conversation
         temp_dir = tempfile.gettempdir()
-        prefix = f'openhands_workspace_{conversation_id}_'
+        prefix = f'vibengineering_workspace_{conversation_id}_'
 
         for item in os.listdir(temp_dir):
             if item.startswith(prefix):

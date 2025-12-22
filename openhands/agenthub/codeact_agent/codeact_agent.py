@@ -3,47 +3,47 @@ import sys
 from collections import deque
 from typing import TYPE_CHECKING
 
-from openhands.llm.llm_registry import LLMRegistry
+from vibengineering.llm.llm_registry import LLMRegistry
 
 if TYPE_CHECKING:
     from litellm import ChatCompletionToolParam
 
-    from openhands.events.action import Action
-    from openhands.llm.llm import ModelResponse
+    from vibengineering.events.action import Action
+    from vibengineering.llm.llm import ModelResponse
 
-import openhands.agenthub.codeact_agent.function_calling as codeact_function_calling
-from openhands.agenthub.codeact_agent.tools.bash import create_cmd_run_tool
-from openhands.agenthub.codeact_agent.tools.browser import BrowserTool
-from openhands.agenthub.codeact_agent.tools.condensation_request import (
+import vibengineering.agenthub.codeact_agent.function_calling as codeact_function_calling
+from vibengineering.agenthub.codeact_agent.tools.bash import create_cmd_run_tool
+from vibengineering.agenthub.codeact_agent.tools.browser import BrowserTool
+from vibengineering.agenthub.codeact_agent.tools.condensation_request import (
     CondensationRequestTool,
 )
-from openhands.agenthub.codeact_agent.tools.finish import FinishTool
-from openhands.agenthub.codeact_agent.tools.ipython import IPythonTool
-from openhands.agenthub.codeact_agent.tools.llm_based_edit import LLMBasedFileEditTool
-from openhands.agenthub.codeact_agent.tools.str_replace_editor import (
+from vibengineering.agenthub.codeact_agent.tools.finish import FinishTool
+from vibengineering.agenthub.codeact_agent.tools.ipython import IPythonTool
+from vibengineering.agenthub.codeact_agent.tools.llm_based_edit import LLMBasedFileEditTool
+from vibengineering.agenthub.codeact_agent.tools.str_replace_editor import (
     create_str_replace_editor_tool,
 )
-from openhands.agenthub.codeact_agent.tools.task_tracker import (
+from vibengineering.agenthub.codeact_agent.tools.task_tracker import (
     create_task_tracker_tool,
 )
-from openhands.agenthub.codeact_agent.tools.think import ThinkTool
-from openhands.controller.agent import Agent
-from openhands.controller.state.state import State
-from openhands.core.config import AgentConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.message import Message
-from openhands.events.action import AgentFinishAction, MessageAction
-from openhands.events.event import Event
-from openhands.llm.llm_utils import check_tools
-from openhands.memory.condenser import Condenser
-from openhands.memory.condenser.condenser import Condensation, View
-from openhands.memory.conversation_memory import ConversationMemory
-from openhands.runtime.plugins import (
+from vibengineering.agenthub.codeact_agent.tools.think import ThinkTool
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.message import Message
+from vibengineering.events.action import AgentFinishAction, MessageAction
+from vibengineering.events.event import Event
+from vibengineering.llm.llm_utils import check_tools
+from vibengineering.memory.condenser import Condenser
+from vibengineering.memory.condenser.condenser import Condensation, View
+from vibengineering.memory.conversation_memory import ConversationMemory
+from vibengineering.runtime.plugins import (
     AgentSkillsRequirement,
     JupyterRequirement,
     PluginRequirement,
 )
-from openhands.utils.prompt import PromptManager
+from vibengineering.utils.prompt import PromptManager
 
 
 class CodeActAgent(Agent):
@@ -63,7 +63,7 @@ class CodeActAgent(Agent):
     - Execute any valid Linux `bash` command
     - Execute any valid `Python` code with [an interactive Python interpreter](https://ipython.org/). This is simulated through `bash` command, see plugin system below for more details.
 
-    ![image](https://github.com/OpenHands/OpenHands/assets/38853559/92b622e3-72ad-4a61-8f41-8c040b6d5fb3)
+    ![image](https://github.com/Vibengineering/Vibengineering/assets/38853559/92b622e3-72ad-4a61-8f41-8c040b6d5fb3)
 
     """
 

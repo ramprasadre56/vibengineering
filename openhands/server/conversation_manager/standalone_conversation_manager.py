@@ -6,42 +6,42 @@ from typing import Any, Callable, Iterable
 
 import socketio
 
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.exceptions import AgentRuntimeUnavailableError
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema.agent import AgentState
-from openhands.core.schema.observation import ObservationType
-from openhands.events.action import MessageAction
-from openhands.events.observation.commands import CmdOutputObservation
-from openhands.events.stream import EventStreamSubscriber, session_exists
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime import get_runtime_cls
-from openhands.server.config.server_config import ServerConfig
-from openhands.server.constants import ROOM_KEY
-from openhands.server.data_models.agent_loop_info import AgentLoopInfo
-from openhands.server.monitoring import MonitoringListener
-from openhands.server.session.agent_session import WAIT_TIME_BEFORE_CLOSE, AgentSession
-from openhands.server.session.conversation import ServerConversation
-from openhands.server.session.session import WebSession as Session
-from openhands.storage.conversation.conversation_store import ConversationStore
-from openhands.storage.data_models.conversation_metadata import ConversationMetadata
-from openhands.storage.data_models.conversation_status import ConversationStatus
-from openhands.storage.data_models.settings import Settings
-from openhands.storage.files import FileStore
-from openhands.utils.async_utils import (
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.exceptions import AgentRuntimeUnavailableError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.core.schema.observation import ObservationType
+from vibengineering.events.action import MessageAction
+from vibengineering.events.observation.commands import CmdOutputObservation
+from vibengineering.events.stream import EventStreamSubscriber, session_exists
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime import get_runtime_cls
+from vibengineering.server.config.server_config import ServerConfig
+from vibengineering.server.constants import ROOM_KEY
+from vibengineering.server.data_models.agent_loop_info import AgentLoopInfo
+from vibengineering.server.monitoring import MonitoringListener
+from vibengineering.server.session.agent_session import WAIT_TIME_BEFORE_CLOSE, AgentSession
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.server.session.session import WebSession as Session
+from vibengineering.storage.conversation.conversation_store import ConversationStore
+from vibengineering.storage.data_models.conversation_metadata import ConversationMetadata
+from vibengineering.storage.data_models.conversation_status import ConversationStatus
+from vibengineering.storage.data_models.settings import Settings
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.async_utils import (
     GENERAL_TIMEOUT,
     call_async_from_sync,
     run_in_loop,
     wait_all,
 )
-from openhands.utils.conversation_summary import (
+from vibengineering.utils.conversation_summary import (
     auto_generate_title,
     get_default_conversation_title,
 )
-from openhands.utils.import_utils import get_impl
-from openhands.utils.shutdown_listener import should_continue
-from openhands.utils.utils import create_registry_and_conversation_stats
+from vibengineering.utils.import_utils import get_impl
+from vibengineering.utils.shutdown_listener import should_continue
+from vibengineering.utils.utils import create_registry_and_conversation_stats
 
 from .conversation_manager import ConversationManager
 
@@ -57,7 +57,7 @@ class StandaloneConversationManager(ConversationManager):
     """
 
     sio: socketio.AsyncServer
-    config: OpenHandsConfig
+    config: VibengineeringConfig
     file_store: FileStore
     server_config: ServerConfig
     # Defaulting monitoring_listener for temp backward compatibility.
@@ -457,7 +457,7 @@ class StandaloneConversationManager(ConversationManager):
     def get_instance(
         cls,
         sio: socketio.AsyncServer,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         file_store: FileStore,
         server_config: ServerConfig,
         monitoring_listener: MonitoringListener | None,

@@ -1,12 +1,12 @@
-from openhands.events.serialization.action import (
+from vibengineering.events.serialization.action import (
     action_from_dict,
 )
-from openhands.events.serialization.event import (
+from vibengineering.events.serialization.event import (
     event_from_dict,
     event_to_dict,
     event_to_trajectory,
 )
-from openhands.events.serialization.observation import (
+from vibengineering.events.serialization.observation import (
     observation_from_dict,
 )
 

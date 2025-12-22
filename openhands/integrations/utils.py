@@ -1,13 +1,13 @@
 from pydantic import SecretStr
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.azure_devops.azure_devops_service import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.azure_devops.azure_devops_service import (
     AzureDevOpsServiceImpl as AzureDevOpsService,
 )
-from openhands.integrations.bitbucket.bitbucket_service import BitBucketService
-from openhands.integrations.github.github_service import GitHubService
-from openhands.integrations.gitlab.gitlab_service import GitLabService
-from openhands.integrations.provider import ProviderType
+from vibengineering.integrations.bitbucket.bitbucket_service import BitBucketService
+from vibengineering.integrations.github.github_service import GitHubService
+from vibengineering.integrations.gitlab.gitlab_service import GitLabService
+from vibengineering.integrations.provider import ProviderType
 
 
 async def validate_provider_token(

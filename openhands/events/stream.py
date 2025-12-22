@@ -7,22 +7,22 @@ from enum import Enum
 from functools import partial
 from typing import Any, Callable
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.event import Event, EventSource
-from openhands.events.event_store import EventStore
-from openhands.events.serialization.event import event_from_dict, event_to_dict
-from openhands.io import json
-from openhands.storage import FileStore
-from openhands.storage.locations import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.event import Event, EventSource
+from vibengineering.events.event_store import EventStore
+from vibengineering.events.serialization.event import event_from_dict, event_to_dict
+from vibengineering.io import json
+from vibengineering.storage import FileStore
+from vibengineering.storage.locations import (
     get_conversation_dir,
 )
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.shutdown_listener import should_continue
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.shutdown_listener import should_continue
 
 
 class EventStreamSubscriber(str, Enum):
     AGENT_CONTROLLER = 'agent_controller'
-    RESOLVER = 'openhands_resolver'
+    RESOLVER = 'vibengineering_resolver'
     SERVER = 'server'
     RUNTIME = 'runtime'
     MEMORY = 'memory'

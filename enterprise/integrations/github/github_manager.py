@@ -29,11 +29,11 @@ from server.auth.constants import GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY
 from server.auth.token_manager import TokenManager
 from server.utils.conversation_callback_utils import register_callback_processor
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.provider import ProviderToken, ProviderType
-from openhands.server.types import LLMAuthenticationError, MissingSettingsError
-from openhands.storage.data_models.secrets import Secrets
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.provider import ProviderToken, ProviderType
+from vibengineering.server.types import LLMAuthenticationError, MissingSettingsError
+from vibengineering.storage.data_models.secrets import Secrets
+from vibengineering.utils.async_utils import call_sync_from_async
 
 
 class GithubManager(Manager):
@@ -130,7 +130,7 @@ class GithubManager(Manager):
         username = payload.get('sender', {}).get('login')
         repo_name = self._get_full_repo_name(repo_obj)
 
-        # Suggestions contain `@openhands` macro; avoid kicking off jobs for system recommendations
+        # Suggestions contain `@vibengineering` macro; avoid kicking off jobs for system recommendations
         if GithubFactory.is_pr_comment(
             message
         ) and GithubFailingAction.unqiue_suggestions_header in payload.get(
@@ -221,7 +221,7 @@ class GithubManager(Manager):
             return
 
     async def start_job(self, github_view: ResolverViewInterface):
-        """Kick off a job with openhands agent.
+        """Kick off a job with vibengineering agent.
 
         1. Get user credential
         2. Initialize new conversation with repo
@@ -333,14 +333,14 @@ class GithubManager(Manager):
                     f'[GitHub] Missing settings error for user {user_info.username}: {str(e)}'
                 )
 
-                msg_info = f'@{user_info.username} please re-login into [OpenHands Cloud]({HOST_URL}) before starting a job.'
+                msg_info = f'@{user_info.username} please re-login into [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
             except LLMAuthenticationError as e:
                 logger.warning(
                     f'[GitHub] LLM authentication error for user {user_info.username}: {str(e)}'
                 )
 
-                msg_info = f'@{user_info.username} please set a valid LLM API key in [OpenHands Cloud]({HOST_URL}) before starting a job.'
+                msg_info = f'@{user_info.username} please set a valid LLM API key in [Vibengineering Cloud]({HOST_URL}) before starting a job.'
 
             msg = self.create_outgoing_message(msg_info)
             await self.send_message(msg, github_view)

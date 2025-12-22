@@ -3,8 +3,8 @@
 import pytest
 from integrations.utils import get_summary_for_agent_state
 
-from openhands.core.schema.agent import AgentState
-from openhands.events.observation.agent import AgentStateChangedObservation
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.observation.agent import AgentStateChangedObservation
 
 
 class TestGetSummaryForAgentState:

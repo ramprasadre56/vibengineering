@@ -4,11 +4,11 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict
 
-from openhands.core.config.agent_config import AgentConfig
-from openhands.core.config.llm_config import LLMConfig
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.llm.llm import LLM
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.core.config.llm_config import LLMConfig
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.llm.llm import LLM
 
 
 class RegistryEvent(BaseModel):
@@ -23,7 +23,7 @@ class RegistryEvent(BaseModel):
 class LLMRegistry:
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         agent_cls: str | None = None,
         retry_listener: Callable[[int, int], None] | None = None,
     ):
@@ -113,7 +113,7 @@ class LLMRegistry:
         Get a router instance that inherits from LLM.
         """
         # Import here to avoid circular imports
-        from openhands.llm.router import RouterLLM
+        from vibengineering.llm.router import RouterLLM
 
         router_name = agent_config.model_routing.router_name
 

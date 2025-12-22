@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from openhands.core.config.condenser_config import RecentEventsCondenserConfig
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.memory.condenser.condenser import Condensation, Condenser, View
+from vibengineering.core.config.condenser_config import RecentEventsCondenserConfig
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.memory.condenser.condenser import Condensation, Condenser, View
 
 
 class RecentEventsCondenser(Condenser):

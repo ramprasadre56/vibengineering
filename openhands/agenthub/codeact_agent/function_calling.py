@@ -9,7 +9,7 @@ from litellm import (
     ModelResponse,
 )
 
-from openhands.agenthub.codeact_agent.tools import (
+from vibengineering.agenthub.codeact_agent.tools import (
     BrowserTool,
     CondensationRequestTool,
     FinishTool,
@@ -19,13 +19,13 @@ from openhands.agenthub.codeact_agent.tools import (
     create_cmd_run_tool,
     create_str_replace_editor_tool,
 )
-from openhands.agenthub.codeact_agent.tools.security_utils import RISK_LEVELS
-from openhands.core.exceptions import (
+from vibengineering.agenthub.codeact_agent.tools.security_utils import RISK_LEVELS
+from vibengineering.core.exceptions import (
     FunctionCallNotExistsError,
     FunctionCallValidationError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     Action,
     ActionSecurityRisk,
     AgentDelegateAction,
@@ -39,11 +39,11 @@ from openhands.events.action import (
     MessageAction,
     TaskTrackingAction,
 )
-from openhands.events.action.agent import CondensationRequestAction
-from openhands.events.action.mcp import MCPAction
-from openhands.events.event import FileEditSource, FileReadSource
-from openhands.events.tool import ToolCallMetadata
-from openhands.llm.tool_names import TASK_TRACKER_TOOL_NAME
+from vibengineering.events.action.agent import CondensationRequestAction
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.event import FileEditSource, FileReadSource
+from vibengineering.events.tool import ToolCallMetadata
+from vibengineering.llm.tool_names import TASK_TRACKER_TOOL_NAME
 
 
 def combine_thought(action: Action, thought: str) -> Action:
@@ -87,7 +87,7 @@ def response_to_actions(
                 if msg['type'] == 'text':
                     thought += msg['text']
 
-        # Process each tool call to OpenHands action
+        # Process each tool call to Vibengineering action
         for i, tool_call in enumerate(assistant_msg.tool_calls):
             action: Action
             logger.debug(f'Tool call in function_calling.py: {tool_call}')

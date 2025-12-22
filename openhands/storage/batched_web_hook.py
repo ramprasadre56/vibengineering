@@ -4,10 +4,10 @@ from typing import Optional
 import httpx
 import tenacity
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.storage.files import FileStore
-from openhands.utils.async_utils import EXECUTOR
-from openhands.utils.http_session import httpx_verify_option
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.storage.files import FileStore
+from vibengineering.utils.async_utils import EXECUTOR
+from vibengineering.utils.http_session import httpx_verify_option
 
 # Constants for batching configuration
 WEBHOOK_BATCH_TIMEOUT_SECONDS = 5.0

@@ -40,7 +40,7 @@ suite("Extension Test Suite", () => {
     showErrorMessageSpy = createManualSpy();
 
     mockTerminal = {
-      name: "OpenHands",
+      name: "Vibengineering",
       processId: Promise.resolve(123),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -127,7 +127,7 @@ suite("Extension Test Suite", () => {
 
   test("Extension should be present and activate", async () => {
     const extension = vscode.extensions.getExtension(
-      "openhands.openhands-vscode",
+      "vibengineering.vibengineering-vscode",
     );
     assert.ok(
       extension,
@@ -141,16 +141,16 @@ suite("Extension Test Suite", () => {
 
   test("Commands should be registered", async () => {
     const extension = vscode.extensions.getExtension(
-      "openhands.openhands-vscode",
+      "vibengineering.vibengineering-vscode",
     );
     if (extension && !extension.isActive) {
       await extension.activate();
     }
     const commands = await vscode.commands.getCommands(true);
     const expectedCommands = [
-      "openhands.startConversation",
-      "openhands.startConversationWithFileContext",
-      "openhands.startConversationWithSelectionContext",
+      "vibengineering.startConversation",
+      "vibengineering.startConversationWithFileContext",
+      "vibengineering.startConversationWithSelectionContext",
     ];
     for (const cmd of expectedCommands) {
       assert.ok(
@@ -160,7 +160,7 @@ suite("Extension Test Suite", () => {
     }
   });
 
-  test("openhands.startConversation should send correct command to terminal", async () => {
+  test("vibengineering.startConversation should send correct command to terminal", async () => {
     findTerminalStub.resetHistory(); // Reset for this specific test path if needed
     Object.defineProperty(vscode.window, "terminals", {
       get: () => {
@@ -170,7 +170,7 @@ suite("Extension Test Suite", () => {
       configurable: true,
     }); // Simulate no existing terminal
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     assert.ok(
       createTerminalStub.called,
@@ -179,12 +179,12 @@ suite("Extension Test Suite", () => {
     assert.ok(showSpy.called, "terminal.show should be called");
     assert.deepStrictEqual(
       sendTextSpy.lastArgs,
-      ["openhands", true],
+      ["vibengineering", true],
       "Correct command sent to terminal",
     );
   });
 
-  test("openhands.startConversationWithFileContext (saved file) should send --file command", async () => {
+  test("vibengineering.startConversationWithFileContext (saved file) should send --file command", async () => {
     const testFilePath = "/test/file.py";
     // Mock activeTextEditor for a saved file
     const originalActiveTextEditor = Object.getOwnPropertyDescriptor(
@@ -204,11 +204,11 @@ suite("Extension Test Suite", () => {
     });
 
     await vscode.commands.executeCommand(
-      "openhands.startConversationWithFileContext",
+      "vibengineering.startConversationWithFileContext",
     );
     assert.ok(sendTextSpy.called, "terminal.sendText should be called");
     assert.deepStrictEqual(sendTextSpy.lastArgs, [
-      `openhands --file ${testFilePath.includes(" ") ? `"${testFilePath}"` : testFilePath}`,
+      `vibengineering --file ${testFilePath.includes(" ") ? `"${testFilePath}"` : testFilePath}`,
       true,
     ]);
 
@@ -222,7 +222,7 @@ suite("Extension Test Suite", () => {
     }
   });
 
-  test("openhands.startConversationWithFileContext (untitled file) should send contextual --task command", async () => {
+  test("vibengineering.startConversationWithFileContext (untitled file) should send contextual --task command", async () => {
     const untitledFileContent = "untitled content";
     const languageId = "javascript";
     const originalActiveTextEditor = Object.getOwnPropertyDescriptor(
@@ -242,7 +242,7 @@ suite("Extension Test Suite", () => {
     });
 
     await vscode.commands.executeCommand(
-      "openhands.startConversationWithFileContext",
+      "vibengineering.startConversationWithFileContext",
     );
     assert.ok(sendTextSpy.called, "terminal.sendText should be called");
 
@@ -261,7 +261,7 @@ Please ask the user what they want to do with this file.`;
       .replace(/"/g, '\\"');
 
     assert.deepStrictEqual(sendTextSpy.lastArgs, [
-      `openhands --task "${sanitizedMessage}"`,
+      `vibengineering --task "${sanitizedMessage}"`,
       true,
     ]);
 
@@ -274,7 +274,7 @@ Please ask the user what they want to do with this file.`;
     }
   });
 
-  test("openhands.startConversationWithFileContext (no editor) should start conversation without context", async () => {
+  test("vibengineering.startConversationWithFileContext (no editor) should start conversation without context", async () => {
     const originalActiveTextEditor = Object.getOwnPropertyDescriptor(
       vscode.window,
       "activeTextEditor",
@@ -285,10 +285,10 @@ Please ask the user what they want to do with this file.`;
     });
 
     await vscode.commands.executeCommand(
-      "openhands.startConversationWithFileContext",
+      "vibengineering.startConversationWithFileContext",
     );
     assert.ok(sendTextSpy.called, "terminal.sendText should be called");
-    assert.deepStrictEqual(sendTextSpy.lastArgs, ["openhands", true]);
+    assert.deepStrictEqual(sendTextSpy.lastArgs, ["vibengineering", true]);
 
     if (originalActiveTextEditor) {
       Object.defineProperty(
@@ -299,8 +299,8 @@ Please ask the user what they want to do with this file.`;
     }
   });
 
-  test("openhands.startConversationWithSelectionContext should send contextual --task with selection", async () => {
-    const selectedText = "selected text for openhands";
+  test("vibengineering.startConversationWithSelectionContext should send contextual --task with selection", async () => {
+    const selectedText = "selected text for vibengineering";
     const filePath = "/test/file.py";
     const languageId = "python";
     const originalActiveTextEditor = Object.getOwnPropertyDescriptor(
@@ -329,7 +329,7 @@ Please ask the user what they want to do with this file.`;
     });
 
     await vscode.commands.executeCommand(
-      "openhands.startConversationWithSelectionContext",
+      "vibengineering.startConversationWithSelectionContext",
     );
     assert.ok(sendTextSpy.called, "terminal.sendText should be called");
 
@@ -348,7 +348,7 @@ Please ask the user what they want to do with this selection.`;
       .replace(/"/g, '\\"');
 
     assert.deepStrictEqual(sendTextSpy.lastArgs, [
-      `openhands --task "${sanitizedMessage}"`,
+      `vibengineering --task "${sanitizedMessage}"`,
       true,
     ]);
 
@@ -361,7 +361,7 @@ Please ask the user what they want to do with this selection.`;
     }
   });
 
-  test("openhands.startConversationWithSelectionContext (no selection) should start conversation without context", async () => {
+  test("vibengineering.startConversationWithSelectionContext (no selection) should start conversation without context", async () => {
     const originalActiveTextEditor = Object.getOwnPropertyDescriptor(
       vscode.window,
       "activeTextEditor",
@@ -379,10 +379,10 @@ Please ask the user what they want to do with this selection.`;
     });
 
     await vscode.commands.executeCommand(
-      "openhands.startConversationWithSelectionContext",
+      "vibengineering.startConversationWithSelectionContext",
     );
     assert.ok(sendTextSpy.called, "terminal.sendText should be called");
-    assert.deepStrictEqual(sendTextSpy.lastArgs, ["openhands", true]);
+    assert.deepStrictEqual(sendTextSpy.lastArgs, ["vibengineering", true]);
 
     if (originalActiveTextEditor) {
       Object.defineProperty(
@@ -393,7 +393,7 @@ Please ask the user what they want to do with this selection.`;
     }
   });
 
-  test("openhands.startConversationWithSelectionContext should handle multi-line selections", async () => {
+  test("vibengineering.startConversationWithSelectionContext should handle multi-line selections", async () => {
     const selectedText = "line 1\nline 2\nline 3";
     const filePath = "/test/multiline.js";
     const languageId = "javascript";
@@ -423,7 +423,7 @@ Please ask the user what they want to do with this selection.`;
     });
 
     await vscode.commands.executeCommand(
-      "openhands.startConversationWithSelectionContext",
+      "vibengineering.startConversationWithSelectionContext",
     );
     assert.ok(sendTextSpy.called, "terminal.sendText should be called");
 
@@ -442,7 +442,7 @@ Please ask the user what they want to do with this selection.`;
       .replace(/"/g, '\\"');
 
     assert.deepStrictEqual(sendTextSpy.lastArgs, [
-      `openhands --task "${sanitizedMessage}"`,
+      `vibengineering --task "${sanitizedMessage}"`,
       true,
     ]);
 
@@ -455,10 +455,10 @@ Please ask the user what they want to do with this selection.`;
     }
   });
 
-  test("Terminal reuse should work when existing OpenHands terminal exists", async () => {
+  test("Terminal reuse should work when existing Vibengineering terminal exists", async () => {
     // Create a mock existing terminal
     const existingTerminal = {
-      name: "OpenHands 10:30:15",
+      name: "Vibengineering 10:30:15",
       processId: Promise.resolve(456),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -482,7 +482,7 @@ Please ask the user what they want to do with this selection.`;
       configurable: true,
     });
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Should create new terminal since no Shell Integration
     assert.ok(
@@ -508,7 +508,7 @@ Please ask the user what they want to do with this selection.`;
 
     // Create a mock existing terminal with Shell Integration
     const existingTerminalWithShell = {
-      name: "OpenHands 10:30:15",
+      name: "Vibengineering 10:30:15",
       processId: Promise.resolve(456),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -535,26 +535,26 @@ Please ask the user what they want to do with this selection.`;
     // Reset create terminal stub to track if new terminal is created
     createTerminalStub.resetHistory();
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Should reuse existing terminal since Shell Integration is available
     // Note: The probe might timeout in test environment, but it should still reuse the terminal
     assert.ok(showSpy.called, "terminal.show should be called");
   });
 
-  test("Shell Integration should use executeCommand for OpenHands commands", async () => {
+  test("Shell Integration should use executeCommand for Vibengineering commands", async () => {
     const executeCommandSpy = createManualSpy();
 
-    // Mock execution for OpenHands command
+    // Mock execution for Vibengineering command
     const mockExecution = {
       read: () => ({
         async *[Symbol.asyncIterator]() {
-          yield "OpenHands started successfully";
+          yield "Vibengineering started successfully";
         },
       }),
       exitCode: Promise.resolve(0),
       commandLine: {
-        value: "openhands",
+        value: "vibengineering",
         isTrusted: true,
         confidence: 2,
       },
@@ -571,7 +571,7 @@ Please ask the user what they want to do with this selection.`;
 
     // Create a terminal with Shell Integration that will be created by createTerminal
     const terminalWithShell = {
-      name: "OpenHands 10:30:15",
+      name: "Vibengineering 10:30:15",
       processId: Promise.resolve(456),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -602,21 +602,21 @@ Please ask the user what they want to do with this selection.`;
       configurable: true,
     });
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
-    // Should have called executeCommand for OpenHands command
+    // Should have called executeCommand for Vibengineering command
     assert.ok(
       executeCommandSpy.called,
-      "Shell Integration executeCommand should be called for OpenHands command",
+      "Shell Integration executeCommand should be called for Vibengineering command",
     );
 
-    // Check that the command was an OpenHands command
-    const openhandsCall = executeCommandSpy.argsHistory.find(
-      (args: any[]) => args[0] && args[0].includes("openhands"),
+    // Check that the command was an Vibengineering command
+    const vibengineeringCall = executeCommandSpy.argsHistory.find(
+      (args: any[]) => args[0] && args[0].includes("vibengineering"),
     );
     assert.ok(
-      openhandsCall,
-      `Should execute OpenHands command. Actual calls: ${JSON.stringify(executeCommandSpy.argsHistory)}`,
+      vibengineeringCall,
+      `Should execute Vibengineering command. Actual calls: ${JSON.stringify(executeCommandSpy.argsHistory)}`,
     );
 
     // Should create new terminal since none exist
@@ -629,16 +629,16 @@ Please ask the user what they want to do with this selection.`;
   test("Idle terminal tracking should reuse known idle terminals", async () => {
     const executeCommandSpy = createManualSpy();
 
-    // Mock execution for OpenHands command
+    // Mock execution for Vibengineering command
     const mockExecution = {
       read: () => ({
         async *[Symbol.asyncIterator]() {
-          yield "OpenHands started successfully";
+          yield "Vibengineering started successfully";
         },
       }),
       exitCode: Promise.resolve(0),
       commandLine: {
-        value: "openhands",
+        value: "vibengineering",
         isTrusted: true,
         confidence: 2,
       },
@@ -654,7 +654,7 @@ Please ask the user what they want to do with this selection.`;
     };
 
     const terminalWithShell = {
-      name: "OpenHands 10:30:15",
+      name: "Vibengineering 10:30:15",
       processId: Promise.resolve(456),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -683,7 +683,7 @@ Please ask the user what they want to do with this selection.`;
     createTerminalStub.resetHistory();
 
     // First command to establish the terminal as idle
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Simulate command completion to mark terminal as idle
     // This would normally happen via the onDidEndTerminalShellExecution event
@@ -692,7 +692,7 @@ Please ask the user what they want to do with this selection.`;
     executeCommandSpy.resetHistory();
 
     // Second command should reuse the terminal if it's marked as idle
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Should show terminal
     assert.ok(showSpy.called, "Should show terminal");
@@ -704,12 +704,12 @@ Please ask the user what they want to do with this selection.`;
     const mockExecution = {
       read: () => ({
         async *[Symbol.asyncIterator]() {
-          yield "OpenHands started successfully";
+          yield "Vibengineering started successfully";
         },
       }),
       exitCode: Promise.resolve(0),
       commandLine: {
-        value: "openhands",
+        value: "vibengineering",
         isTrusted: true,
         confidence: 2,
       },
@@ -725,7 +725,7 @@ Please ask the user what they want to do with this selection.`;
     };
 
     const terminalWithShell = {
-      name: "OpenHands 10:30:15",
+      name: "Vibengineering 10:30:15",
       processId: Promise.resolve(456),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -759,7 +759,7 @@ Please ask the user what they want to do with this selection.`;
     sendTextSpy.resetHistory();
     executeCommandSpy.resetHistory();
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Should use Shell Integration executeCommand, not sendText
     assert.ok(
@@ -767,13 +767,13 @@ Please ask the user what they want to do with this selection.`;
       "Should use Shell Integration executeCommand",
     );
 
-    // The OpenHands command should be executed via Shell Integration
-    const openhandsCommand = executeCommandSpy.argsHistory.find(
-      (args: any[]) => args[0] && args[0].includes("openhands"),
+    // The Vibengineering command should be executed via Shell Integration
+    const vibengineeringCommand = executeCommandSpy.argsHistory.find(
+      (args: any[]) => args[0] && args[0].includes("vibengineering"),
     );
     assert.ok(
-      openhandsCommand,
-      "Should execute OpenHands command via Shell Integration",
+      vibengineeringCommand,
+      "Should execute Vibengineering command via Shell Integration",
     );
   });
 
@@ -789,7 +789,7 @@ Please ask the user what they want to do with this selection.`;
 
     createTerminalStub.resetHistory();
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Should create new terminal when none exist
     assert.ok(
@@ -804,7 +804,7 @@ Please ask the user what they want to do with this selection.`;
   test("Shell Integration fallback should work when Shell Integration unavailable", async () => {
     // Create terminal without Shell Integration
     const terminalWithoutShell = {
-      name: "OpenHands 10:30:15",
+      name: "Vibengineering 10:30:15",
       processId: Promise.resolve(456),
       sendText: sendTextSpy as any,
       show: showSpy as any,
@@ -830,7 +830,7 @@ Please ask the user what they want to do with this selection.`;
     createTerminalStub.resetHistory();
     sendTextSpy.resetHistory();
 
-    await vscode.commands.executeCommand("openhands.startConversation");
+    await vscode.commands.executeCommand("vibengineering.startConversation");
 
     // Should create new terminal when no Shell Integration available
     assert.ok(
@@ -841,8 +841,8 @@ Please ask the user what they want to do with this selection.`;
     // Should use sendText fallback for the new terminal
     assert.ok(sendTextSpy.called, "Should use sendText fallback");
     assert.ok(
-      sendTextSpy.lastArgs[0].includes("openhands"),
-      "Should send OpenHands command",
+      sendTextSpy.lastArgs[0].includes("vibengineering"),
+      "Should send Vibengineering command",
     );
   });
 });

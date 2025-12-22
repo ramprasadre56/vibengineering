@@ -4,21 +4,21 @@ from unittest.mock import Mock, patch
 import pytest
 from pytest import TempPathFactory
 
-from openhands.controller.agent_controller import AgentController
-from openhands.controller.state.state import State
-from openhands.controller.stuck import StuckDetector
-from openhands.events.action import CmdRunAction, FileReadAction, MessageAction
-from openhands.events.action.commands import IPythonRunCellAction
-from openhands.events.observation import (
+from vibengineering.controller.agent_controller import AgentController
+from vibengineering.controller.state.state import State
+from vibengineering.controller.stuck import StuckDetector
+from vibengineering.events.action import CmdRunAction, FileReadAction, MessageAction
+from vibengineering.events.action.commands import IPythonRunCellAction
+from vibengineering.events.observation import (
     CmdOutputObservation,
     FileReadObservation,
 )
-from openhands.events.observation.agent import AgentCondensationObservation
-from openhands.events.observation.commands import IPythonRunCellObservation
-from openhands.events.observation.empty import NullObservation
-from openhands.events.observation.error import ErrorObservation
-from openhands.events.stream import EventSource, EventStream
-from openhands.storage import get_file_store
+from vibengineering.events.observation.agent import AgentCondensationObservation
+from vibengineering.events.observation.commands import IPythonRunCellObservation
+from vibengineering.events.observation.empty import NullObservation
+from vibengineering.events.observation.error import ErrorObservation
+from vibengineering.events.stream import EventSource, EventStream
+from vibengineering.storage import get_file_store
 
 
 def collect_events(stream):

@@ -4,24 +4,24 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from openhands.app_server.app_conversation.app_conversation_service import (
+from vibengineering.app_server.app_conversation.app_conversation_service import (
     AppConversationService,
 )
-from openhands.app_server.config import depends_app_conversation_service
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.message import MessageAction
-from openhands.events.event_filter import EventFilter
-from openhands.events.event_store import EventStore
-from openhands.events.serialization.event import event_to_dict
-from openhands.memory.memory import Memory
-from openhands.microagent.types import InputMetadata
-from openhands.runtime.base import Runtime
-from openhands.server.dependencies import get_dependencies
-from openhands.server.session.conversation import ServerConversation
-from openhands.server.shared import conversation_manager, file_store
-from openhands.server.user_auth import get_user_id
-from openhands.server.utils import get_conversation, get_conversation_metadata
-from openhands.storage.data_models.conversation_metadata import ConversationMetadata
+from vibengineering.app_server.config import depends_app_conversation_service
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.message import MessageAction
+from vibengineering.events.event_filter import EventFilter
+from vibengineering.events.event_store import EventStore
+from vibengineering.events.serialization.event import event_to_dict
+from vibengineering.memory.memory import Memory
+from vibengineering.microagent.types import InputMetadata
+from vibengineering.runtime.base import Runtime
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.session.conversation import ServerConversation
+from vibengineering.server.shared import conversation_manager, file_store
+from vibengineering.server.user_auth import get_user_id
+from vibengineering.server.utils import get_conversation, get_conversation_metadata
+from vibengineering.storage.data_models.conversation_metadata import ConversationMetadata
 
 app = APIRouter(
     prefix='/api/conversations/{conversation_id}', dependencies=get_dependencies()

@@ -1,5 +1,5 @@
-from openhands.integrations.gitlab.service.base import GitLabMixinBase
-from openhands.integrations.service_types import (
+from vibengineering.integrations.gitlab.service.base import GitLabMixinBase
+from vibengineering.integrations.service_types import (
     MicroagentContentResponse,
     ProviderType,
     RequestMethod,

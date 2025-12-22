@@ -1,9 +1,9 @@
 from dataclasses import dataclass, field
 from typing import Any
 
-from openhands.core.schema import ActionType
-from openhands.events.action.action import Action
-from openhands.events.event import RecallType
+from vibengineering.core.schema import ActionType
+from vibengineering.events.action.action import Action
+from vibengineering.events.event import RecallType
 
 
 @dataclass

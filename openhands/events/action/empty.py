@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from openhands.core.schema import ActionType
-from openhands.events.action.action import Action
+from vibengineering.core.schema import ActionType
+from vibengineering.events.action.action import Action
 
 
 @dataclass

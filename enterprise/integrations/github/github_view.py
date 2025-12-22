@@ -28,29 +28,29 @@ from storage.proactive_conversation_store import ProactiveConversationStore
 from storage.saas_secrets_store import SaasSecretsStore
 from storage.saas_settings_store import SaasSettingsStore
 
-from openhands.agent_server.models import SendMessageRequest
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.agent_server.models import SendMessageRequest
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationStartRequest,
     AppConversationStartTaskStatus,
 )
-from openhands.app_server.config import get_app_conversation_service
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.user.specifiy_user_context import USER_CONTEXT_ATTR
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.github.github_service import GithubServiceImpl
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderType
-from openhands.integrations.service_types import Comment
-from openhands.sdk import TextContent
-from openhands.server.services.conversation_service import (
+from vibengineering.app_server.config import get_app_conversation_service
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.user.specifiy_user_context import USER_CONTEXT_ATTR
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.github.github_service import GithubServiceImpl
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderType
+from vibengineering.integrations.service_types import Comment
+from vibengineering.sdk import TextContent
+from vibengineering.server.services.conversation_service import (
     initialize_conversation,
     start_conversation,
 )
-from openhands.server.user_auth.user_auth import UserAuth
-from openhands.storage.data_models.conversation_metadata import (
+from vibengineering.server.user_auth.user_auth import UserAuth
+from vibengineering.storage.data_models.conversation_metadata import (
     ConversationMetadata,
     ConversationTrigger,
 )
-from openhands.utils.async_utils import call_sync_from_async
+from vibengineering.utils.async_utils import call_sync_from_async
 
 OH_LABEL, INLINE_OH_LABEL = get_oh_labels(HOST)
 
@@ -322,7 +322,7 @@ class GithubIssue(ResolverViewInterface):
 
     def _create_github_v1_callback_processor(self):
         """Create a V1 callback processor for GitHub integration."""
-        from openhands.app_server.event_callback.github_v1_callback_processor import (
+        from vibengineering.app_server.event_callback.github_v1_callback_processor import (
             GithubV1CallbackProcessor,
         )
 
@@ -464,7 +464,7 @@ class GithubInlinePRComment(GithubPRComment):
 
     def _create_github_v1_callback_processor(self):
         """Create a V1 callback processor for GitHub integration."""
-        from openhands.app_server.event_callback.github_v1_callback_processor import (
+        from vibengineering.app_server.event_callback.github_v1_callback_processor import (
             GithubV1CallbackProcessor,
         )
 
@@ -556,11 +556,11 @@ class GithubFailingAction:
 
         if any(failed_jobs['merge conflict']):
             suggestions.append(
-                f'@OpenHands please fix the merge conflicts on PR #{pr_number}{branch_info}'
+                f'@Vibengineering please fix the merge conflicts on PR #{pr_number}{branch_info}'
             )
         if any(failed_jobs['actions']):
             suggestions.append(
-                f'@OpenHands please fix the failing actions on PR #{pr_number}{branch_info}'
+                f'@Vibengineering please fix the failing actions on PR #{pr_number}{branch_info}'
             )
 
         # Take at most 2 suggestions

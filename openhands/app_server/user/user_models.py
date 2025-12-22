@@ -1,5 +1,5 @@
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.storage.data_models.settings import Settings
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.storage.data_models.settings import Settings
 
 
 class UserInfo(Settings):

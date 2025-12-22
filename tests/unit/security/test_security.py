@@ -4,10 +4,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from openhands.core.config import LLMConfig
-from openhands.core.schema.action import ActionType
-from openhands.core.schema.agent import AgentState
-from openhands.events.action import (
+from vibengineering.core.config import LLMConfig
+from vibengineering.core.schema.action import ActionType
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.action import (
     AgentDelegateAction,
     AgentFinishAction,
     BrowseInteractiveAction,
@@ -18,9 +18,9 @@ from openhands.events.action import (
     MessageAction,
     NullAction,
 )
-from openhands.events.action.action import ActionConfirmationStatus, ActionSecurityRisk
-from openhands.events.event import Event
-from openhands.events.observation import (
+from vibengineering.events.action.action import ActionConfirmationStatus, ActionSecurityRisk
+from vibengineering.events.event import Event
+from vibengineering.events.observation import (
     AgentDelegateObservation,
     AgentStateChangedObservation,
     BrowserOutputObservation,
@@ -28,12 +28,12 @@ from openhands.events.observation import (
     IPythonRunCellObservation,
     NullObservation,
 )
-from openhands.events.stream import EventSource, EventStream
-from openhands.security.invariant import InvariantAnalyzer
-from openhands.security.invariant.client import InvariantClient
-from openhands.security.invariant.nodes import Function, Message, ToolCall, ToolOutput
-from openhands.security.invariant.parser import parse_action, parse_observation
-from openhands.storage import get_file_store
+from vibengineering.events.stream import EventSource, EventStream
+from vibengineering.security.invariant import InvariantAnalyzer
+from vibengineering.security.invariant.client import InvariantClient
+from vibengineering.security.invariant.nodes import Function, Message, ToolCall, ToolOutput
+from vibengineering.security.invariant.parser import parse_action, parse_observation
+from vibengineering.storage import get_file_store
 
 
 @pytest.fixture

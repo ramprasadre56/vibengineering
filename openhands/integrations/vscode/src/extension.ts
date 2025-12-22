@@ -3,7 +3,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 // Create output channel for debug logging
-const outputChannel = vscode.window.createOutputChannel("OpenHands Debug");
+const outputChannel = vscode.window.createOutputChannel("Vibengineering Debug");
 
 /**
  * This implementation uses VSCode's Shell Integration API.
@@ -48,26 +48,26 @@ function isKnownIdleTerminal(terminal: vscode.Terminal): boolean {
 }
 
 /**
- * Creates a new OpenHands terminal with timestamp
+ * Creates a new Vibengineering terminal with timestamp
  * @returns vscode.Terminal
  */
-function createNewOpenHandsTerminal(): vscode.Terminal {
+function createNewVibengineeringTerminal(): vscode.Terminal {
   const timestamp = new Date().toLocaleTimeString("en-US", {
     hour12: false,
     hour: "2-digit",
     minute: "2-digit",
   });
-  const terminalName = `OpenHands ${timestamp}`;
+  const terminalName = `Vibengineering ${timestamp}`;
   return vscode.window.createTerminal(terminalName);
 }
 
 /**
- * Finds an existing OpenHands terminal or creates a new one using safe detection
+ * Finds an existing Vibengineering terminal or creates a new one using safe detection
  * @returns vscode.Terminal
  */
-function findOrCreateOpenHandsTerminal(): vscode.Terminal {
+function findOrCreateVibengineeringTerminal(): vscode.Terminal {
   const openHandsTerminals = vscode.window.terminals.filter((terminal) =>
-    terminal.name.startsWith("OpenHands"),
+    terminal.name.startsWith("Vibengineering"),
   );
 
   if (openHandsTerminals.length > 0) {
@@ -80,19 +80,19 @@ function findOrCreateOpenHandsTerminal(): vscode.Terminal {
     }
 
     // If we don't know the terminal is idle, create a new one to avoid interrupting running processes
-    return createNewOpenHandsTerminal();
+    return createNewVibengineeringTerminal();
   }
 
   // No existing terminals, create new one
-  return createNewOpenHandsTerminal();
+  return createNewVibengineeringTerminal();
 }
 
 /**
- * Executes an OpenHands command using Shell Integration when available
+ * Executes an Vibengineering command using Shell Integration when available
  * @param terminal The terminal to execute the command in
  * @param command The command to execute
  */
-function executeOpenHandsCommand(
+function executeVibengineeringCommand(
   terminal: vscode.Terminal,
   command: string,
 ): void {
@@ -108,13 +108,13 @@ function executeOpenHandsCommand(
       if (event.execution === execution) {
         if (event.exitCode === 0) {
           outputChannel.appendLine(
-            "DEBUG: OpenHands command completed successfully",
+            "DEBUG: Vibengineering command completed successfully",
           );
           // Mark terminal as idle when command completes successfully
           markTerminalAsIdle(terminal.name);
         } else if (event.exitCode !== undefined) {
           outputChannel.appendLine(
-            `DEBUG: OpenHands command exited with code ${event.exitCode}`,
+            `DEBUG: Vibengineering command exited with code ${event.exitCode}`,
           );
           // Mark terminal as idle even if command failed (user can reuse it)
           markTerminalAsIdle(terminal.name);
@@ -222,61 +222,61 @@ Please ask the user what they want to do with this selection.`;
 }
 
 /**
- * Builds the OpenHands command with proper sanitization
+ * Builds the Vibengineering command with proper sanitization
  * @param options Command options
  * @param activationCommand Virtual environment activation prefix
  * @returns string The complete command to execute
  */
-function buildOpenHandsCommand(
+function buildVibengineeringCommand(
   options: { task?: string; filePath?: string },
   activationCommand: string,
 ): string {
-  let commandToSend = `${activationCommand}openhands`;
+  let commandToSend = `${activationCommand}vibengineering`;
 
   if (options.filePath) {
     // Ensure filePath is properly quoted if it contains spaces or special characters
     const safeFilePath = options.filePath.includes(" ")
       ? `"${options.filePath}"`
       : options.filePath;
-    commandToSend = `${activationCommand}openhands --file ${safeFilePath}`;
+    commandToSend = `${activationCommand}vibengineering --file ${safeFilePath}`;
   } else if (options.task) {
     // Sanitize task string for command line (basic sanitization)
     // Replace backticks and double quotes that might break the command
     const sanitizedTask = options.task
       .replace(/`/g, "\\`")
       .replace(/"/g, '\\"');
-    commandToSend = `${activationCommand}openhands --task "${sanitizedTask}"`;
+    commandToSend = `${activationCommand}vibengineering --task "${sanitizedTask}"`;
   }
 
   return commandToSend;
 }
 
 /**
- * Main function to start OpenHands in terminal with safe terminal reuse
+ * Main function to start Vibengineering in terminal with safe terminal reuse
  * @param options Command options
  */
-function startOpenHandsInTerminal(options: {
+function startVibengineeringInTerminal(options: {
   task?: string;
   filePath?: string;
 }): void {
   try {
     // Find or create terminal using safe detection
-    const terminal = findOrCreateOpenHandsTerminal();
+    const terminal = findOrCreateVibengineeringTerminal();
     terminal.show(true); // true to preserve focus on the editor
 
     // Detect virtual environment
     const activationCommand = detectVirtualEnvironment();
 
     // Build command
-    const commandToSend = buildOpenHandsCommand(options, activationCommand);
+    const commandToSend = buildVibengineeringCommand(options, activationCommand);
 
     // Debug: show the actual command being sent
     outputChannel.appendLine(`DEBUG: Sending command: ${commandToSend}`);
 
     // Execute command using Shell Integration when available
-    executeOpenHandsCommand(terminal, commandToSend);
+    executeVibengineeringCommand(terminal, commandToSend);
   } catch (error) {
-    vscode.window.showErrorMessage(`Error starting OpenHands: ${error}`);
+    vscode.window.showErrorMessage(`Error starting Vibengineering: ${error}`);
   }
 }
 
@@ -291,21 +291,21 @@ export function activate(context: vscode.ExtensionContext) {
 
   // Command: Start New Conversation
   const startConversationDisposable = vscode.commands.registerCommand(
-    "openhands.startConversation",
+    "vibengineering.startConversation",
     () => {
-      startOpenHandsInTerminal({});
+      startVibengineeringInTerminal({});
     },
   );
   context.subscriptions.push(startConversationDisposable);
 
   // Command: Start Conversation with Active File Content
   const startWithFileContextDisposable = vscode.commands.registerCommand(
-    "openhands.startConversationWithFileContext",
+    "vibengineering.startConversationWithFileContext",
     () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
         // No active editor, start conversation without task
-        startOpenHandsInTerminal({});
+        startVibengineeringInTerminal({});
         return;
       }
 
@@ -313,7 +313,7 @@ export function activate(context: vscode.ExtensionContext) {
         const fileContent = editor.document.getText();
         if (!fileContent.trim()) {
           // Empty untitled file, start conversation without task
-          startOpenHandsInTerminal({});
+          startVibengineeringInTerminal({});
           return;
         }
         // Create contextual message for untitled file
@@ -322,12 +322,12 @@ export function activate(context: vscode.ExtensionContext) {
           fileContent,
           editor.document.languageId,
         );
-        startOpenHandsInTerminal({ task: contextualTask });
+        startVibengineeringInTerminal({ task: contextualTask });
       } else {
         const filePath = editor.document.uri.fsPath;
         // For saved files, we can still use --file flag for better performance,
         // but we could also create a contextual message if preferred
-        startOpenHandsInTerminal({ filePath });
+        startVibengineeringInTerminal({ filePath });
       }
     },
   );
@@ -335,7 +335,7 @@ export function activate(context: vscode.ExtensionContext) {
 
   // Command: Start Conversation with Selected Text
   const startWithSelectionContextDisposable = vscode.commands.registerCommand(
-    "openhands.startConversationWithSelectionContext",
+    "vibengineering.startConversationWithSelectionContext",
     () => {
       outputChannel.appendLine(
         "DEBUG: startConversationWithSelectionContext command triggered!",
@@ -343,12 +343,12 @@ export function activate(context: vscode.ExtensionContext) {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
         // No active editor, start conversation without task
-        startOpenHandsInTerminal({});
+        startVibengineeringInTerminal({});
         return;
       }
       if (editor.selection.isEmpty) {
         // No text selected, start conversation without task
-        startOpenHandsInTerminal({});
+        startVibengineeringInTerminal({});
         return;
       }
 
@@ -368,7 +368,7 @@ export function activate(context: vscode.ExtensionContext) {
         editor.document.languageId,
       );
 
-      startOpenHandsInTerminal({ task: contextualTask });
+      startVibengineeringInTerminal({ task: contextualTask });
     },
   );
   context.subscriptions.push(startWithSelectionContextDisposable);

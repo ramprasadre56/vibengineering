@@ -13,14 +13,14 @@ from pydantic import (
 )
 from pydantic.json import pydantic_encoder
 
-from openhands.events.stream import EventStream
-from openhands.integrations.provider import (
+from vibengineering.events.stream import EventStream
+from vibengineering.integrations.provider import (
     CUSTOM_SECRETS_TYPE,
     PROVIDER_TOKEN_TYPE,
     CustomSecret,
     ProviderToken,
 )
-from openhands.integrations.service_types import ProviderType
+from vibengineering.integrations.service_types import ProviderType
 
 
 class Secrets(BaseModel):

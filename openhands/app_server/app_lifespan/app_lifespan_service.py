@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from fastapi import FastAPI
 
-from openhands.sdk.utils.models import DiscriminatedUnionMixin
+from vibengineering.sdk.utils.models import DiscriminatedUnionMixin
 
 
 class AppLifespanService(DiscriminatedUnionMixin, ABC):

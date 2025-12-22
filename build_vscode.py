@@ -5,14 +5,14 @@ import subprocess
 # This script is intended to be run by Poetry during the build process.
 
 # Define the expected name of the .vsix file based on the extension's package.json
-# This should match the name and version in openhands-vscode/package.json
-EXTENSION_NAME = 'openhands-vscode'
+# This should match the name and version in vibengineering-vscode/package.json
+EXTENSION_NAME = 'vibengineering-vscode'
 EXTENSION_VERSION = '0.0.1'
 VSIX_FILENAME = f'{EXTENSION_NAME}-{EXTENSION_VERSION}.vsix'
 
 # Paths
 ROOT_DIR = pathlib.Path(__file__).parent.resolve()
-VSCODE_EXTENSION_DIR = ROOT_DIR / 'openhands' / 'integrations' / 'vscode'
+VSCODE_EXTENSION_DIR = ROOT_DIR / 'vibengineering' / 'integrations' / 'vscode'
 
 
 def check_node_version():
@@ -102,7 +102,7 @@ def build(setup_kwargs):
     build_vscode_extension()
 
     # Poetry will handle including files based on pyproject.toml `include` patterns.
-    # Ensure openhands/integrations/vscode/*.vsix is included there.
+    # Ensure vibengineering/integrations/vscode/*.vsix is included there.
 
     print('--- Custom Poetry build script (build_vscode.py) finished ---')
 

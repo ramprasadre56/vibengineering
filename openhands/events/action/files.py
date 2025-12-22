@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from typing import ClassVar
 
-from openhands.core.schema import ActionType
-from openhands.events.action.action import Action, ActionSecurityRisk
-from openhands.events.event import FileEditSource, FileReadSource
+from vibengineering.core.schema import ActionType
+from vibengineering.events.action.action import Action, ActionSecurityRisk
+from vibengineering.events.event import FileEditSource, FileReadSource
 
 
 @dataclass

@@ -1,37 +1,37 @@
 import copy
 from typing import Any
 
-from openhands.events.event import RecallType
-from openhands.events.observation.agent import (
+from vibengineering.events.event import RecallType
+from vibengineering.events.observation.agent import (
     AgentCondensationObservation,
     AgentStateChangedObservation,
     AgentThinkObservation,
     MicroagentKnowledge,
     RecallObservation,
 )
-from openhands.events.observation.browse import BrowserOutputObservation
-from openhands.events.observation.commands import (
+from vibengineering.events.observation.browse import BrowserOutputObservation
+from vibengineering.events.observation.commands import (
     CmdOutputMetadata,
     CmdOutputObservation,
     IPythonRunCellObservation,
 )
-from openhands.events.observation.delegate import AgentDelegateObservation
-from openhands.events.observation.empty import (
+from vibengineering.events.observation.delegate import AgentDelegateObservation
+from vibengineering.events.observation.empty import (
     NullObservation,
 )
-from openhands.events.observation.error import ErrorObservation
-from openhands.events.observation.file_download import FileDownloadObservation
-from openhands.events.observation.files import (
+from vibengineering.events.observation.error import ErrorObservation
+from vibengineering.events.observation.file_download import FileDownloadObservation
+from vibengineering.events.observation.files import (
     FileEditObservation,
     FileReadObservation,
     FileWriteObservation,
 )
-from openhands.events.observation.loop_recovery import LoopDetectionObservation
-from openhands.events.observation.mcp import MCPObservation
-from openhands.events.observation.observation import Observation
-from openhands.events.observation.reject import UserRejectObservation
-from openhands.events.observation.success import SuccessObservation
-from openhands.events.observation.task_tracking import TaskTrackingObservation
+from vibengineering.events.observation.loop_recovery import LoopDetectionObservation
+from vibengineering.events.observation.mcp import MCPObservation
+from vibengineering.events.observation.observation import Observation
+from vibengineering.events.observation.reject import UserRejectObservation
+from vibengineering.events.observation.success import SuccessObservation
+from vibengineering.events.observation.task_tracking import TaskTrackingObservation
 
 observations = (
     NullObservation,
@@ -82,7 +82,7 @@ def _update_cmd_output_metadata(
 
 
 def handle_observation_deprecated_extras(extras: dict) -> dict:
-    # These are deprecated in https://github.com/OpenHands/OpenHands/pull/4881
+    # These are deprecated in https://github.com/Vibengineering/Vibengineering/pull/4881
     if 'exit_code' in extras:
         extras['metadata'] = _update_cmd_output_metadata(
             extras.get('metadata', None), exit_code=extras.pop('exit_code')
@@ -92,7 +92,7 @@ def handle_observation_deprecated_extras(extras: dict) -> dict:
             extras.get('metadata', None), pid=extras.pop('command_id')
         )
 
-    # formatted_output_and_error has been deprecated in https://github.com/OpenHands/OpenHands/pull/6671
+    # formatted_output_and_error has been deprecated in https://github.com/Vibengineering/Vibengineering/pull/6671
     if 'formatted_output_and_error' in extras:
         extras.pop('formatted_output_and_error')
     return extras

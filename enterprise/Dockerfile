@@ -1,5 +1,5 @@
 ARG OPENHANDS_VERSION=latest
-ARG BASE="ghcr.io/openhands/openhands"
+ARG BASE="ghcr.io/vibengineering/vibengineering"
 FROM ${BASE}:${OPENHANDS_VERSION}
 
 # Datadog labels
@@ -31,9 +31,9 @@ RUN pip install alembic psycopg2-binary cloud-sql-python-connector pg8000 gsprea
         "pillow>=11.3.0"
 
 WORKDIR /app
-COPY --chown=openhands:openhands --chmod=770 enterprise .
+COPY --chown=vibengineering:vibengineering --chmod=770 enterprise .
 
-USER openhands
+USER vibengineering
 
 # Command will be overridden by Kubernetes deployment template
 CMD ["uvicorn", "saas_server:app", "--host", "0.0.0.0", "--port", "3000"]

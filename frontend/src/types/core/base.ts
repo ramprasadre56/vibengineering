@@ -1,4 +1,4 @@
-export type OpenHandsEventType =
+export type VibengineeringEventType =
   | "message"
   | "system"
   | "agent_state_changed"
@@ -21,25 +21,25 @@ export type OpenHandsEventType =
   | "task_tracking"
   | "user_rejected";
 
-export type OpenHandsSourceType = "agent" | "user" | "environment";
+export type VibengineeringSourceType = "agent" | "user" | "environment";
 
-interface OpenHandsBaseEvent {
+interface VibengineeringBaseEvent {
   id: number;
-  source: OpenHandsSourceType;
+  source: VibengineeringSourceType;
   message: string;
   timestamp: string; // ISO 8601
 }
 
-export interface OpenHandsActionEvent<
-  T extends OpenHandsEventType,
-> extends OpenHandsBaseEvent {
+export interface VibengineeringActionEvent<
+  T extends VibengineeringEventType,
+> extends VibengineeringBaseEvent {
   action: T;
   args: Record<string, unknown>;
 }
 
-export interface OpenHandsObservationEvent<
-  T extends OpenHandsEventType,
-> extends OpenHandsBaseEvent {
+export interface VibengineeringObservationEvent<
+  T extends VibengineeringEventType,
+> extends VibengineeringBaseEvent {
   cause: number;
   observation: T;
   content: string;

@@ -14,8 +14,8 @@ from sqlalchemy import UUID as SQLUUID
 from sqlalchemy import Column, Enum, String, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.agent_server.utils import utc_now
-from openhands.app_server.event_callback.event_callback_models import (
+from vibengineering.agent_server.utils import utc_now
+from vibengineering.app_server.event_callback.event_callback_models import (
     CreateEventCallbackRequest,
     EventCallback,
     EventCallbackPage,
@@ -23,21 +23,21 @@ from openhands.app_server.event_callback.event_callback_models import (
     EventCallbackStatus,
     EventKind,
 )
-from openhands.app_server.event_callback.event_callback_result_models import (
+from vibengineering.app_server.event_callback.event_callback_result_models import (
     EventCallbackResultStatus,
 )
-from openhands.app_server.event_callback.event_callback_service import (
+from vibengineering.app_server.event_callback.event_callback_service import (
     EventCallbackService,
     EventCallbackServiceInjector,
 )
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.utils.sql_utils import (
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.utils.sql_utils import (
     Base,
     UtcDateTime,
     create_json_type_decorator,
     row2dict,
 )
-from openhands.sdk import Event
+from vibengineering.sdk import Event
 
 _logger = logging.getLogger(__name__)
 
@@ -243,7 +243,7 @@ class SQLEventCallbackServiceInjector(EventCallbackServiceInjector):
     async def inject(
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[EventCallbackService, None]:
-        from openhands.app_server.config import get_db_session
+        from vibengineering.app_server.config import get_db_session
 
         async with get_db_session(state) as db_session:
             yield SQLEventCallbackService(db_session=db_session)

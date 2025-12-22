@@ -12,21 +12,21 @@ from storage.stored_repository import StoredRepository
 from storage.user_repo_map import UserRepositoryMap
 from storage.user_repo_map_store import UserRepositoryMapStore
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema.agent import AgentState
-from openhands.events import Event, EventSource
-from openhands.events.action import (
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events import Event, EventSource
+from vibengineering.events.action import (
     AgentFinishAction,
     MessageAction,
 )
-from openhands.events.event_store_abc import EventStoreABC
-from openhands.events.observation.agent import AgentStateChangedObservation
-from openhands.integrations.service_types import Repository
-from openhands.storage.data_models.conversation_status import ConversationStatus
+from vibengineering.events.event_store_abc import EventStoreABC
+from vibengineering.events.observation.agent import AgentStateChangedObservation
+from vibengineering.integrations.service_types import Repository
+from vibengineering.storage.data_models.conversation_status import ConversationStatus
 
 if TYPE_CHECKING:
-    from openhands.server.conversation_manager.conversation_manager import (
+    from vibengineering.server.conversation_manager.conversation_manager import (
         ConversationManager,
     )
 
@@ -57,25 +57,25 @@ ENABLE_V1_GITHUB_RESOLVER = (
 )
 
 
-OPENHANDS_RESOLVER_TEMPLATES_DIR = 'openhands/integrations/templates/resolver/'
+OPENHANDS_RESOLVER_TEMPLATES_DIR = 'vibengineering/integrations/templates/resolver/'
 jinja_env = Environment(loader=FileSystemLoader(OPENHANDS_RESOLVER_TEMPLATES_DIR))
 
 
 def get_oh_labels(web_host: str) -> tuple[str, str]:
-    """Get the OpenHands labels based on the web host.
+    """Get the Vibengineering labels based on the web host.
 
     Args:
         web_host: The web host string to check
 
     Returns:
         A tuple of (oh_label, inline_oh_label) where:
-        - oh_label is 'openhands-exp' for staging/local hosts, 'openhands' otherwise
-        - inline_oh_label is '@openhands-exp' for staging/local hosts, '@openhands' otherwise
+        - oh_label is 'vibengineering-exp' for staging/local hosts, 'vibengineering' otherwise
+        - inline_oh_label is '@vibengineering-exp' for staging/local hosts, '@vibengineering' otherwise
     """
     web_host = web_host.strip()
     is_staging_or_local = 'staging' in web_host or 'local' in web_host
-    oh_label = 'openhands-exp' if is_staging_or_local else 'openhands'
-    inline_oh_label = '@openhands-exp' if is_staging_or_local else '@openhands'
+    oh_label = 'vibengineering-exp' if is_staging_or_local else 'vibengineering'
+    inline_oh_label = '@vibengineering-exp' if is_staging_or_local else '@vibengineering'
     return oh_label, inline_oh_label
 
 
@@ -90,17 +90,17 @@ def has_exact_mention(text: str, mention: str) -> bool:
 
     Args:
         text: The text to check for mentions
-        mention: The mention to look for (e.g. "@openhands")
+        mention: The mention to look for (e.g. "@vibengineering")
 
     Returns:
         bool: True if the exact mention is found, False otherwise
 
     Example:
-        >>> has_exact_mention("Hello @openhands!", "@openhands")  # True
-        >>> has_exact_mention("Hello @openhands-agent!", "@openhands")  # False
-        >>> has_exact_mention("(@openhands)", "@openhands")  # True
-        >>> has_exact_mention("user@openhands.com", "@openhands")  # False
-        >>> has_exact_mention("Hello @OpenHands!", "@openhands")  # True (case-insensitive)
+        >>> has_exact_mention("Hello @vibengineering!", "@vibengineering")  # True
+        >>> has_exact_mention("Hello @vibengineering-agent!", "@vibengineering")  # False
+        >>> has_exact_mention("(@vibengineering)", "@vibengineering")  # True
+        >>> has_exact_mention("user@vibengineering.com", "@vibengineering")  # False
+        >>> has_exact_mention("Hello @Vibengineering!", "@vibengineering")  # True (case-insensitive)
     """
     # Convert both text and mention to lowercase for case-insensitive matching
     text_lower = text.lower()
@@ -138,7 +138,7 @@ def get_readable_error_reason(reason: str):
 def get_summary_for_agent_state(
     observations: list[AgentStateChangedObservation], conversation_link: str
 ) -> str:
-    unknown_error_msg = f'OpenHands encountered an unknown error. [See the conversation]({conversation_link}) for more information, or try again'
+    unknown_error_msg = f'Vibengineering encountered an unknown error. [See the conversation]({conversation_link}) for more information, or try again'
 
     if len(observations) == 0:
         logger.error(
@@ -159,7 +159,7 @@ def get_summary_for_agent_state(
                 'observation_reason': getattr(observation, 'reason', None),
             },
         )
-        return 'OpenHands was rate limited by the LLM provider. Please try again later.'
+        return 'Vibengineering was rate limited by the LLM provider. Please try again later.'
 
     if state == AgentState.ERROR:
         reason = observation.reason
@@ -175,7 +175,7 @@ def get_summary_for_agent_state(
             },
         )
 
-        return f'OpenHands encountered an error: **{reason}**.\n\n[See the conversation]({conversation_link}) for more information.'
+        return f'Vibengineering encountered an error: **{reason}**.\n\n[See the conversation]({conversation_link}) for more information.'
 
     if state == AgentState.AWAITING_USER_INPUT:
         logger.info(
@@ -186,7 +186,7 @@ def get_summary_for_agent_state(
                 'observation_reason': getattr(observation, 'reason', None),
             },
         )
-        return f'OpenHands is waiting for your input. [Continue the conversation]({conversation_link}) to provide additional instructions.'
+        return f'Vibengineering is waiting for your input. [Continue the conversation]({conversation_link}) to provide additional instructions.'
 
     # Log unknown agent state as error
     logger.error(
@@ -354,7 +354,7 @@ async def store_repositories_in_db(repos: list[Repository], user_id: str) -> Non
         user_repos.append(user_repo_map)
 
     # Get config instance
-    config = OpenHandsConfig()
+    config = VibengineeringConfig()
 
     try:
         # Store repositories in the repos table
@@ -386,7 +386,7 @@ def infer_repo_from_message(user_msg: str) -> list[str]:
     # Captures: protocol, domain, owner, repo (with optional .git extension)
     git_url_pattern = r'https?://(?:github\.com|gitlab\.com|bitbucket\.org)/([a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+?)(?:\.git)?(?:[/?#].*?)?(?=\s|$|[^\w.-])'
 
-    # Pattern to match direct owner/repo mentions (e.g., "OpenHands/OpenHands")
+    # Pattern to match direct owner/repo mentions (e.g., "Vibengineering/Vibengineering")
     # Must be surrounded by word boundaries or specific characters to avoid false positives
     direct_pattern = (
         r'(?:^|\s|[\[\(\'"])([a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+)(?=\s|$|[\]\)\'",.])'

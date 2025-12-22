@@ -5,7 +5,7 @@ from typing import MutableMapping
 
 import httpx
 
-from openhands.core.logger import openhands_logger as logger
+from vibengineering.core.logger import vibengineering_logger as logger
 
 _client_lock = Lock()
 _verify_certificates: bool = True

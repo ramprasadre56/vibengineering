@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from openhands.events.event import Event
+from vibengineering.events.event import Event
 
 
 @dataclass

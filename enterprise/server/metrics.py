@@ -3,7 +3,7 @@ from typing import Callable
 from prometheus_client import Gauge, make_asgi_app
 from server.clustered_conversation_manager import ClusteredConversationManager
 
-from openhands.server.shared import (
+from vibengineering.server.shared import (
     conversation_manager,
 )
 

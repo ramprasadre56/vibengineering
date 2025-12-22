@@ -11,36 +11,36 @@ import tenacity
 from docker.models.containers import Container
 from docker.types import DriverConfig, Mount
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.exceptions import (
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.exceptions import (
     AgentRuntimeDisconnectedError,
     AgentRuntimeNotFoundError,
 )
-from openhands.core.logger import DEBUG, DEBUG_RUNTIME
-from openhands.core.logger import openhands_logger as logger
-from openhands.events import EventStream
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.builder import DockerRuntimeBuilder
-from openhands.runtime.impl.action_execution.action_execution_client import (
+from vibengineering.core.logger import DEBUG, DEBUG_RUNTIME
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events import EventStream
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.builder import DockerRuntimeBuilder
+from vibengineering.runtime.impl.action_execution.action_execution_client import (
     ActionExecutionClient,
 )
-from openhands.runtime.impl.docker.containers import stop_all_containers
-from openhands.runtime.plugins import PluginRequirement
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.runtime.utils import find_available_tcp_port
-from openhands.runtime.utils.command import (
+from vibengineering.runtime.impl.docker.containers import stop_all_containers
+from vibengineering.runtime.plugins import PluginRequirement
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.runtime.utils import find_available_tcp_port
+from vibengineering.runtime.utils.command import (
     DEFAULT_MAIN_MODULE,
     get_action_execution_server_startup_command,
 )
-from openhands.runtime.utils.log_streamer import LogStreamer
-from openhands.runtime.utils.port_lock import PortLock, find_available_port_with_lock
-from openhands.runtime.utils.runtime_build import build_runtime_image
-from openhands.utils.async_utils import call_sync_from_async
-from openhands.utils.shutdown_listener import add_shutdown_listener
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.runtime.utils.log_streamer import LogStreamer
+from vibengineering.runtime.utils.port_lock import PortLock, find_available_port_with_lock
+from vibengineering.runtime.utils.runtime_build import build_runtime_image
+from vibengineering.utils.async_utils import call_sync_from_async
+from vibengineering.utils.shutdown_listener import add_shutdown_listener
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
-CONTAINER_NAME_PREFIX = 'openhands-runtime-'
+CONTAINER_NAME_PREFIX = 'vibengineering-runtime-'
 
 EXECUTION_SERVER_PORT_RANGE = (30000, 39999)
 VSCODE_PORT_RANGE = (40000, 49999)
@@ -78,7 +78,7 @@ class DockerRuntime(ActionExecutionClient):
     When receive an event, it will send the event to runtime-client which run inside the docker environment.
 
     Args:
-        config (OpenHandsConfig): The application configuration.
+        config (VibengineeringConfig): The application configuration.
         event_stream (EventStream): The event stream to subscribe to.
         sid (str, optional): The session ID. Defaults to 'default'.
         plugins (list[PluginRequirement] | None, optional): List of plugin requirements. Defaults to None.
@@ -89,7 +89,7 @@ class DockerRuntime(ActionExecutionClient):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -309,7 +309,7 @@ class DockerRuntime(ActionExecutionClient):
         ):
             mount_mode = 'rw'  # Default mode
 
-            # e.g. result would be: {"/home/user/openhands/workspace": {'bind': "/workspace", 'mode': 'rw'}}
+            # e.g. result would be: {"/home/user/vibengineering/workspace": {'bind': "/workspace", 'mode': 'rw'}}
             # Add os.path.abspath() here so that relative paths can be used when workspace_mount_path is configured in config.toml
             volumes[os.path.abspath(self.config.workspace_mount_path)] = {
                 'bind': self.config.workspace_mount_path_in_sandbox,
@@ -377,7 +377,7 @@ class DockerRuntime(ActionExecutionClient):
                 source='',  # Anonymous volume
                 type='volume',
                 labels={
-                    'app': 'openhands',
+                    'app': 'vibengineering',
                     'role': 'worker',
                     'container': self.container_name,
                 },
@@ -522,7 +522,7 @@ class DockerRuntime(ActionExecutionClient):
                 entrypoint=[],
                 network_mode=network_mode,
                 ports=port_mapping,
-                working_dir='/openhands/code/',  # do not change this!
+                working_dir='/vibengineering/code/',  # do not change this!
                 name=self.container_name,
                 detach=True,
                 environment=environment,
@@ -595,7 +595,7 @@ class DockerRuntime(ActionExecutionClient):
         """Closes the DockerRuntime and associated objects
 
         Parameters:
-        - rm_all_containers (bool): Whether to remove all containers with the 'openhands-sandbox-' prefix
+        - rm_all_containers (bool): Whether to remove all containers with the 'vibengineering-sandbox-' prefix
         """
         super().close()
         if self.log_streamer:

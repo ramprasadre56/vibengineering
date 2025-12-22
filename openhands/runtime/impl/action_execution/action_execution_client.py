@@ -9,17 +9,17 @@ import httpcore
 import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
-from openhands.core.config import OpenHandsConfig
-from openhands.core.config.mcp_config import (
+from vibengineering.core.config import VibengineeringConfig
+from vibengineering.core.config.mcp_config import (
     MCPConfig,
     MCPSSEServerConfig,
     MCPStdioServerConfig,
 )
-from openhands.core.exceptions import (
+from vibengineering.core.exceptions import (
     AgentRuntimeTimeoutError,
 )
-from openhands.events import EventStream
-from openhands.events.action import (
+from vibengineering.events import EventStream
+from vibengineering.events.action import (
     ActionConfirmationStatus,
     AgentThinkAction,
     BrowseInteractiveAction,
@@ -30,26 +30,26 @@ from openhands.events.action import (
     FileWriteAction,
     IPythonRunCellAction,
 )
-from openhands.events.action.action import Action
-from openhands.events.action.files import FileEditSource
-from openhands.events.action.mcp import MCPAction
-from openhands.events.observation import (
+from vibengineering.events.action.action import Action
+from vibengineering.events.action.files import FileEditSource
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.observation import (
     AgentThinkObservation,
     ErrorObservation,
     NullObservation,
     Observation,
     UserRejectObservation,
 )
-from openhands.events.serialization import event_to_dict, observation_from_dict
-from openhands.events.serialization.action import ACTION_TYPE_TO_CLASS
-from openhands.integrations.provider import PROVIDER_TOKEN_TYPE
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.base import Runtime
-from openhands.runtime.plugins import PluginRequirement
-from openhands.runtime.utils.request import send_request
-from openhands.runtime.utils.system_stats import update_last_execution_time
-from openhands.utils.http_session import HttpSession
-from openhands.utils.tenacity_stop import stop_if_should_exit
+from vibengineering.events.serialization import event_to_dict, observation_from_dict
+from vibengineering.events.serialization.action import ACTION_TYPE_TO_CLASS
+from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.plugins import PluginRequirement
+from vibengineering.runtime.utils.request import send_request
+from vibengineering.runtime.utils.system_stats import update_last_execution_time
+from vibengineering.utils.http_session import HttpSession
+from vibengineering.utils.tenacity_stop import stop_if_should_exit
 
 
 def _is_retryable_error(exception):
@@ -67,7 +67,7 @@ class ActionExecutionClient(Runtime):
 
     def __init__(
         self,
-        config: OpenHandsConfig,
+        config: VibengineeringConfig,
         event_stream: EventStream,
         llm_registry: LLMRegistry,
         sid: str = 'default',
@@ -456,7 +456,7 @@ class ActionExecutionClient(Runtime):
     async def call_tool_mcp(self, action: MCPAction) -> Observation:
         import sys
 
-        from openhands.events.observation import ErrorObservation
+        from vibengineering.events.observation import ErrorObservation
 
         # Check if we're on Windows - MCP is disabled on Windows
         if sys.platform == 'win32':
@@ -464,8 +464,8 @@ class ActionExecutionClient(Runtime):
             return ErrorObservation('MCP functionality is not available on Windows')
 
         # Import here to avoid circular imports
-        from openhands.mcp.utils import call_tool_mcp as call_tool_mcp_handler
-        from openhands.mcp.utils import create_mcp_clients
+        from vibengineering.mcp.utils import call_tool_mcp as call_tool_mcp_handler
+        from vibengineering.mcp.utils import create_mcp_clients
 
         # Get the updated MCP config
         updated_mcp_config = self.get_mcp_config()

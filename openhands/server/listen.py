@@ -2,15 +2,15 @@ import os
 
 import socketio
 
-from openhands.server.app import app as base_app
-from openhands.server.listen_socket import sio
-from openhands.server.middleware import (
+from vibengineering.server.app import app as base_app
+from vibengineering.server.listen_socket import sio
+from vibengineering.server.middleware import (
     CacheControlMiddleware,
     InMemoryRateLimiter,
     LocalhostCORSMiddleware,
     RateLimitMiddleware,
 )
-from openhands.server.static import SPAStaticFiles
+from vibengineering.server.static import SPAStaticFiles
 
 if os.getenv('SERVE_FRONTEND', 'true').lower() == 'true':
     base_app.mount(

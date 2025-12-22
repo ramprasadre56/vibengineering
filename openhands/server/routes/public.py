@@ -2,11 +2,11 @@ from typing import Any
 
 from fastapi import APIRouter
 
-from openhands.controller.agent import Agent
-from openhands.security.options import SecurityAnalyzers
-from openhands.server.dependencies import get_dependencies
-from openhands.server.shared import config, server_config
-from openhands.utils.llm import get_supported_llm_models
+from vibengineering.controller.agent import Agent
+from vibengineering.security.options import SecurityAnalyzers
+from vibengineering.server.dependencies import get_dependencies
+from vibengineering.server.shared import config, server_config
+from vibengineering.utils.llm import get_supported_llm_models
 
 app = APIRouter(prefix='/api/options', dependencies=get_dependencies())
 

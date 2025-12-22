@@ -3,21 +3,21 @@
 import os
 from typing import TYPE_CHECKING
 
-from openhands.llm.llm_registry import LLMRegistry
+from vibengineering.llm.llm_registry import LLMRegistry
 
 if TYPE_CHECKING:
     from litellm import ChatCompletionToolParam
 
-    from openhands.events.action import Action
-    from openhands.llm.llm import ModelResponse
+    from vibengineering.events.action import Action
+    from vibengineering.llm.llm import ModelResponse
 
-from openhands.agenthub.codeact_agent.codeact_agent import CodeActAgent
-from openhands.agenthub.readonly_agent import (
+from vibengineering.agenthub.codeact_agent.codeact_agent import CodeActAgent
+from vibengineering.agenthub.readonly_agent import (
     function_calling as readonly_function_calling,
 )
-from openhands.core.config import AgentConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.utils.prompt import PromptManager
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.utils.prompt import PromptManager
 
 
 class ReadOnlyAgent(CodeActAgent):

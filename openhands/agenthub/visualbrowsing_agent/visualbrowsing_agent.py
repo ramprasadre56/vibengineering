@@ -1,23 +1,23 @@
 from browsergym.core.action.highlevel import HighLevelActionSet
 from browsergym.utils.obs import flatten_axtree_to_str
 
-from openhands.agenthub.browsing_agent.response_parser import BrowsingResponseParser
-from openhands.controller.agent import Agent
-from openhands.controller.state.state import State
-from openhands.core.config import AgentConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.message import ImageContent, Message, TextContent
-from openhands.events.action import (
+from vibengineering.agenthub.browsing_agent.response_parser import BrowsingResponseParser
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.message import ImageContent, Message, TextContent
+from vibengineering.events.action import (
     Action,
     AgentFinishAction,
     BrowseInteractiveAction,
     MessageAction,
 )
-from openhands.events.event import EventSource
-from openhands.events.observation import BrowserOutputObservation
-from openhands.events.observation.observation import Observation
-from openhands.llm.llm_registry import LLMRegistry
-from openhands.runtime.plugins import (
+from vibengineering.events.event import EventSource
+from vibengineering.events.observation import BrowserOutputObservation
+from vibengineering.events.observation.observation import Observation
+from vibengineering.llm.llm_registry import LLMRegistry
+from vibengineering.runtime.plugins import (
     PluginRequirement,
 )
 
@@ -225,7 +225,7 @@ Note:
             prev_actions = prev_actions[1:]  # remove the first noop action
 
         # if the final BrowserInteractiveAction exec BrowserGym's send_msg_to_user,
-        # we should also send a message back to the user in OpenHands and call it a day
+        # we should also send a message back to the user in Vibengineering and call it a day
         if (
             isinstance(last_action, BrowseInteractiveAction)
             and last_action.browsergym_send_msg_to_user

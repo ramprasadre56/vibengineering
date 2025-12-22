@@ -6,13 +6,13 @@ from typing import Callable
 
 from pydantic import SecretStr
 
-from openhands.controller.state.state import State
-from openhands.core.logger import get_console_handler
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import Action
-from openhands.events.action.message import MessageAction
-from openhands.integrations.service_types import ProviderType
-from openhands.integrations.utils import validate_provider_token
+from vibengineering.controller.state.state import State
+from vibengineering.core.logger import get_console_handler
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import Action
+from vibengineering.events.action.message import MessageAction
+from vibengineering.integrations.service_types import ProviderType
+from vibengineering.integrations.utils import validate_provider_token
 
 
 async def identify_token(token: str, base_domain: str | None) -> ProviderType:

@@ -1,24 +1,24 @@
 import logging
 from uuid import UUID
 
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationInfo,
 )
-from openhands.app_server.event_callback.event_callback_models import (
+from vibengineering.app_server.event_callback.event_callback_models import (
     EventCallback,
     EventCallbackProcessor,
     EventCallbackStatus,
 )
-from openhands.app_server.event_callback.event_callback_result_models import (
+from vibengineering.app_server.event_callback.event_callback_result_models import (
     EventCallbackResult,
     EventCallbackResultStatus,
 )
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.user.specifiy_user_context import ADMIN, USER_CONTEXT_ATTR
-from openhands.app_server.utils.docker_utils import (
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.user.specifiy_user_context import ADMIN, USER_CONTEXT_ATTR
+from vibengineering.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
-from openhands.sdk import Event, MessageEvent
+from vibengineering.sdk import Event, MessageEvent
 
 _logger = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ class SetTitleCallbackProcessor(EventCallbackProcessor):
     ) -> EventCallbackResult | None:
         if not isinstance(event, MessageEvent):
             return None
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_app_conversation_info_service,
             get_app_conversation_service,
             get_event_callback_service,

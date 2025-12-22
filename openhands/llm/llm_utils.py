@@ -1,8 +1,8 @@
 import copy
 from typing import TYPE_CHECKING
 
-from openhands.core.config import LLMConfig
-from openhands.core.logger import openhands_logger as logger
+from vibengineering.core.config import LLMConfig
+from vibengineering.core.logger import vibengineering_logger as logger
 
 if TYPE_CHECKING:
     from litellm import ChatCompletionToolParam

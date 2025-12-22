@@ -1,8 +1,8 @@
 import json
 from dataclasses import dataclass
 
-from openhands.events.event import Event
-from openhands.events.serialization.event import event_to_dict
+from vibengineering.events.event import Event
+from vibengineering.events.serialization.event import event_to_dict
 
 
 @dataclass

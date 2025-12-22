@@ -7,20 +7,20 @@ from integrations.utils import (
 
 def test_has_exact_mention():
     # Test basic exact match
-    assert has_exact_mention('Hello @openhands!', '@openhands') is True
-    assert has_exact_mention('@openhands at start', '@openhands') is True
-    assert has_exact_mention('End with @openhands', '@openhands') is True
-    assert has_exact_mention('@openhands', '@openhands') is True
+    assert has_exact_mention('Hello @vibengineering!', '@vibengineering') is True
+    assert has_exact_mention('@vibengineering at start', '@vibengineering') is True
+    assert has_exact_mention('End with @vibengineering', '@vibengineering') is True
+    assert has_exact_mention('@vibengineering', '@vibengineering') is True
 
     # Test no match
-    assert has_exact_mention('No mention here', '@openhands') is False
-    assert has_exact_mention('', '@openhands') is False
+    assert has_exact_mention('No mention here', '@vibengineering') is False
+    assert has_exact_mention('', '@vibengineering') is False
 
     # Test partial matches (should be False)
-    assert has_exact_mention('Hello @openhands-agent!', '@openhands') is False
-    assert has_exact_mention('Email: user@openhands.com', '@openhands') is False
-    assert has_exact_mention('Text@openhands', '@openhands') is False
-    assert has_exact_mention('@openhandsmore', '@openhands') is False
+    assert has_exact_mention('Hello @vibengineering-agent!', '@vibengineering') is False
+    assert has_exact_mention('Email: user@vibengineering.com', '@vibengineering') is False
+    assert has_exact_mention('Text@vibengineering', '@vibengineering') is False
+    assert has_exact_mention('@vibengineeringmore', '@vibengineering') is False
 
     # Test with special characters in mention
     assert has_exact_mention('Hi @open.hands!', '@open.hands') is True
@@ -28,20 +28,20 @@ def test_has_exact_mention():
     assert has_exact_mention('With @open_hands_ai', '@open_hands_ai') is True
 
     # Test case insensitivity (function now handles case conversion internally)
-    assert has_exact_mention('Hi @OpenHands', '@OpenHands') is True
-    assert has_exact_mention('Hi @OpenHands', '@openhands') is True
-    assert has_exact_mention('Hi @openhands', '@OpenHands') is True
-    assert has_exact_mention('Hi @OPENHANDS', '@openhands') is True
+    assert has_exact_mention('Hi @Vibengineering', '@Vibengineering') is True
+    assert has_exact_mention('Hi @Vibengineering', '@vibengineering') is True
+    assert has_exact_mention('Hi @vibengineering', '@Vibengineering') is True
+    assert has_exact_mention('Hi @OPENHANDS', '@vibengineering') is True
 
     # Test multiple mentions
-    assert has_exact_mention('@openhands and @openhands again', '@openhands') is True
-    assert has_exact_mention('@openhands-agent and @openhands', '@openhands') is True
+    assert has_exact_mention('@vibengineering and @vibengineering again', '@vibengineering') is True
+    assert has_exact_mention('@vibengineering-agent and @vibengineering', '@vibengineering') is True
 
     # Test with surrounding punctuation
-    assert has_exact_mention('Hey, @openhands!', '@openhands') is True
-    assert has_exact_mention('(@openhands)', '@openhands') is True
-    assert has_exact_mention('@openhands: hello', '@openhands') is True
-    assert has_exact_mention('@openhands? yes', '@openhands') is True
+    assert has_exact_mention('Hey, @vibengineering!', '@vibengineering') is True
+    assert has_exact_mention('(@vibengineering)', '@vibengineering') is True
+    assert has_exact_mention('@vibengineering: hello', '@vibengineering') is True
+    assert has_exact_mention('@vibengineering? yes', '@vibengineering') is True
 
 
 def test_markdown_to_jira_markup():
@@ -74,8 +74,8 @@ def test_infer_repo_from_message():
         # Single GitHub URLs
         ('Clone https://github.com/demo123/demo1.git', ['demo123/demo1']),
         (
-            'Check out https://github.com/OpenHands/OpenHands.git for details',
-            ['OpenHands/OpenHands'],
+            'Check out https://github.com/Vibengineering/Vibengineering.git for details',
+            ['Vibengineering/Vibengineering'],
         ),
         ('Visit https://github.com/microsoft/vscode', ['microsoft/vscode']),
         # Single GitLab URLs
@@ -92,7 +92,7 @@ def test_infer_repo_from_message():
             ['atlassian/atlassian-connect-express'],
         ),
         # Single direct owner/repo mentions
-        ('Please deploy the OpenHands/OpenHands repo', ['OpenHands/OpenHands']),
+        ('Please deploy the Vibengineering/Vibengineering repo', ['Vibengineering/Vibengineering']),
         ('I need help with the microsoft/vscode repository', ['microsoft/vscode']),
         ('Check facebook/react for examples', ['facebook/react']),
         ('The torvalds/linux kernel', ['torvalds/linux']),

@@ -12,12 +12,12 @@ from storage.conversation_callback import (
     ConversationCallbackProcessor,
 )
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema.agent import AgentState
-from openhands.events.action import MessageAction
-from openhands.events.observation.agent import AgentStateChangedObservation
-from openhands.events.serialization.event import event_to_dict
-from openhands.server.shared import conversation_manager
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.action import MessageAction
+from vibengineering.events.observation.agent import AgentStateChangedObservation
+from vibengineering.events.serialization.event import event_to_dict
+from vibengineering.server.shared import conversation_manager
 
 token_manager = TokenManager()
 linear_manager = LinearManager(token_manager)

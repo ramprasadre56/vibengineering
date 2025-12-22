@@ -1,10 +1,10 @@
 from unittest.mock import patch
 
-from openhands.controller.state.state import State, TrafficControlState
-from openhands.core.schema import AgentState
-from openhands.events.event import Event
-from openhands.llm.metrics import Metrics
-from openhands.storage.memory import InMemoryFileStore
+from vibengineering.controller.state.state import State, TrafficControlState
+from vibengineering.core.schema import AgentState
+from vibengineering.events.event import Event
+from vibengineering.llm.metrics import Metrics
+from vibengineering.storage.memory import InMemoryFileStore
 
 
 def example_event(index: int) -> Event:

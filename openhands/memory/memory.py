@@ -5,37 +5,37 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-import openhands
-from openhands.core.config.mcp_config import MCPConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.agent import RecallAction
-from openhands.events.event import Event, EventSource, RecallType
-from openhands.events.observation.agent import (
+import vibengineering
+from vibengineering.core.config.mcp_config import MCPConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.agent import RecallAction
+from vibengineering.events.event import Event, EventSource, RecallType
+from vibengineering.events.observation.agent import (
     MicroagentKnowledge,
     RecallObservation,
 )
-from openhands.events.observation.empty import NullObservation
-from openhands.events.stream import EventStream, EventStreamSubscriber
-from openhands.microagent import (
+from vibengineering.events.observation.empty import NullObservation
+from vibengineering.events.stream import EventStream, EventStreamSubscriber
+from vibengineering.microagent import (
     BaseMicroagent,
     KnowledgeMicroagent,
     RepoMicroagent,
     load_microagents_from_dir,
 )
-from openhands.runtime.base import Runtime
-from openhands.runtime.runtime_status import RuntimeStatus
-from openhands.utils.prompt import (
+from vibengineering.runtime.base import Runtime
+from vibengineering.runtime.runtime_status import RuntimeStatus
+from vibengineering.utils.prompt import (
     ConversationInstructions,
     RepositoryInfo,
     RuntimeInfo,
 )
 
 GLOBAL_MICROAGENTS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(openhands.__file__)),
+    os.path.dirname(os.path.dirname(vibengineering.__file__)),
     'skills',
 )
 
-USER_MICROAGENTS_DIR = Path.home() / '.openhands' / 'microagents'
+USER_MICROAGENTS_DIR = Path.home() / '.vibengineering' / 'microagents'
 
 
 class Memory:
@@ -77,10 +77,10 @@ class Memory:
         self.conversation_instructions: ConversationInstructions | None = None
 
         # Load global microagents (Knowledge + Repo)
-        # from typically OpenHands/skills (i.e., the PUBLIC microagents)
+        # from typically Vibengineering/skills (i.e., the PUBLIC microagents)
         self._load_global_microagents()
 
-        # Load user microagents from ~/.openhands/microagents/
+        # Load user microagents from ~/.vibengineering/microagents/
         self._load_user_microagents()
 
     def on_event(self, event: Event):
@@ -295,7 +295,7 @@ class Memory:
             self.repo_microagents[name] = agent_repo
 
     def _load_user_microagents(self) -> None:
-        """Loads microagents from the user's home directory (~/.openhands/microagents/)
+        """Loads microagents from the user's home directory (~/.vibengineering/microagents/)
         Creates the directory if it doesn't exist.
         """
         try:

@@ -2,11 +2,11 @@ import base64
 import pickle
 from threading import Lock
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.llm.llm_registry import RegistryEvent
-from openhands.llm.metrics import Metrics
-from openhands.storage.files import FileStore
-from openhands.storage.locations import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.llm.llm_registry import RegistryEvent
+from vibengineering.llm.metrics import Metrics
+from vibengineering.storage.files import FileStore
+from vibengineering.storage.locations import (
     get_conversation_stats_filename,
 )
 

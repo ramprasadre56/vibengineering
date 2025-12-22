@@ -1,9 +1,9 @@
 {
-    "name": "openhands-hello-world",
-    "displayName": "OpenHands Hello World",
-    "description": "A simple hello world extension for OpenHands",
+    "name": "vibengineering-hello-world",
+    "displayName": "Vibengineering Hello World",
+    "description": "A simple hello world extension for Vibengineering",
     "version": "0.0.1",
-    "publisher": "openhands",
+    "publisher": "vibengineering",
     "engines": {
         "vscode": "^1.98.2"
     },
@@ -11,13 +11,13 @@
         "Other"
     ],
     "activationEvents": [
-        "onCommand:openhands-hello-world.helloWorld"
+        "onCommand:vibengineering-hello-world.helloWorld"
     ],
     "main": "./extension.js",
     "contributes": {
         "commands": [{
-            "command": "openhands-hello-world.helloWorld",
-            "title": "Hello World from OpenHands"
+            "command": "vibengineering-hello-world.helloWorld",
+            "title": "Hello World from Vibengineering"
         }]
     }
 }

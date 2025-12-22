@@ -2,11 +2,11 @@ from typing import Generator
 
 from litellm import ModelResponse
 
-from openhands.core.config.agent_config import AgentConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.message import ImageContent, Message, TextContent
-from openhands.core.schema import ActionType
-from openhands.events.action import (
+from vibengineering.core.config.agent_config import AgentConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.message import ImageContent, Message, TextContent
+from vibengineering.core.schema import ActionType
+from vibengineering.events.action import (
     Action,
     AgentDelegateAction,
     AgentFinishAction,
@@ -20,10 +20,10 @@ from openhands.events.action import (
     MessageAction,
     TaskTrackingAction,
 )
-from openhands.events.action.mcp import MCPAction
-from openhands.events.action.message import SystemMessageAction
-from openhands.events.event import Event, RecallType
-from openhands.events.observation import (
+from vibengineering.events.action.mcp import MCPAction
+from vibengineering.events.action.message import SystemMessageAction
+from vibengineering.events.event import Event, RecallType
+from vibengineering.events.observation import (
     AgentCondensationObservation,
     AgentDelegateObservation,
     AgentThinkObservation,
@@ -37,15 +37,15 @@ from openhands.events.observation import (
     TaskTrackingObservation,
     UserRejectObservation,
 )
-from openhands.events.observation.agent import (
+from vibengineering.events.observation.agent import (
     MicroagentKnowledge,
     RecallObservation,
 )
-from openhands.events.observation.error import ErrorObservation
-from openhands.events.observation.mcp import MCPObservation
-from openhands.events.observation.observation import Observation
-from openhands.events.serialization.event import truncate_content
-from openhands.utils.prompt import (
+from vibengineering.events.observation.error import ErrorObservation
+from vibengineering.events.observation.mcp import MCPObservation
+from vibengineering.events.observation.observation import Observation
+from vibengineering.events.serialization.event import truncate_content
+from vibengineering.utils.prompt import (
     ConversationInstructions,
     PromptManager,
     RepositoryInfo,
@@ -208,7 +208,7 @@ class ConversationMemory:
                 - CmdRunAction: For executing bash commands
                 - IPythonRunCellAction: For running IPython code
                 - FileEditAction: For editing files
-                - FileReadAction: For reading files using openhands-aci commands
+                - FileReadAction: For reading files using vibengineering-aci commands
                 - BrowseInteractiveAction: For browsing the web
                 - AgentFinishAction: For ending the interaction
                 - MessageAction: For sending messages
@@ -366,7 +366,7 @@ class ConversationMemory:
         - CmdOutputObservation: Formats command execution results with exit codes
         - IPythonRunCellObservation: Formats IPython cell execution results, replacing base64 images
         - FileEditObservation: Formats file editing results
-        - FileReadObservation: Formats file reading results from openhands-aci
+        - FileReadObservation: Formats file reading results from vibengineering-aci
         - AgentDelegateObservation: Formats results from delegated agent tasks
         - ErrorObservation: Formats error messages from failed actions
         - UserRejectObservation: Formats user rejection messages
@@ -459,7 +459,7 @@ class ConversationMemory:
         elif isinstance(obs, FileReadObservation):
             message = Message(
                 role='user', content=[TextContent(text=obs.content)]
-            )  # Content is already truncated by openhands-aci
+            )  # Content is already truncated by vibengineering-aci
         elif isinstance(obs, BrowserOutputObservation):
             text = obs.content
             content = [TextContent(text=text)]

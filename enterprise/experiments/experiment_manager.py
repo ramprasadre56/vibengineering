@@ -8,11 +8,11 @@ from experiments.experiment_versions import (
     handle_system_prompt_experiment,
 )
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.experiments.experiment_manager import ExperimentManager
-from openhands.sdk import Agent
-from openhands.server.session.conversation_init_data import ConversationInitData
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.experiments.experiment_manager import ExperimentManager
+from vibengineering.sdk import Agent
+from vibengineering.server.session.conversation_init_data import ConversationInitData
 
 
 class SaaSExperimentManager(ExperimentManager):
@@ -59,19 +59,19 @@ class SaaSExperimentManager(ExperimentManager):
 
     @staticmethod
     def run_config_variant_test(
-        user_id: str | None, conversation_id: str, config: OpenHandsConfig
-    ) -> OpenHandsConfig:
+        user_id: str | None, conversation_id: str, config: VibengineeringConfig
+    ) -> VibengineeringConfig:
         """
-        Run agent config variant test and potentially modify the OpenHands config
+        Run agent config variant test and potentially modify the Vibengineering config
         based on the current experiment type and PostHog feature flags.
 
         Args:
             user_id: The user ID
             conversation_id: The conversation ID
-            config: The OpenHands configuration
+            config: The Vibengineering configuration
 
         Returns:
-            The modified OpenHands configuration
+            The modified Vibengineering configuration
         """
         logger.info(
             'experiment_manager:run_config_variant_test:started',
@@ -86,7 +86,7 @@ class SaaSExperimentManager(ExperimentManager):
             )
             return config
 
-        # Pass the entire OpenHands config to the system prompt experiment
+        # Pass the entire Vibengineering config to the system prompt experiment
         # Let the experiment handler directly modify the config as needed
         modified_config = handle_system_prompt_experiment(
             user_id, conversation_id, config

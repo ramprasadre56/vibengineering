@@ -1,8 +1,8 @@
 from dataclasses import dataclass, field
 from typing import Any, ClassVar
 
-from openhands.core.schema import ActionType
-from openhands.events.action.action import Action, ActionSecurityRisk
+from vibengineering.core.schema import ActionType
+from vibengineering.events.action.action import Action, ActionSecurityRisk
 
 
 @dataclass

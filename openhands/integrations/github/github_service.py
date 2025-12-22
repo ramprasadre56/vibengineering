@@ -2,20 +2,20 @@ import os
 
 from pydantic import SecretStr
 
-from openhands.integrations.github.service import (
+from vibengineering.integrations.github.service import (
     GitHubBranchesMixin,
     GitHubFeaturesMixin,
     GitHubPRsMixin,
     GitHubReposMixin,
     GitHubResolverMixin,
 )
-from openhands.integrations.service_types import (
+from vibengineering.integrations.service_types import (
     BaseGitService,
     GitService,
     InstallationsService,
     ProviderType,
 )
-from openhands.utils.import_utils import get_impl
+from vibengineering.utils.import_utils import get_impl
 
 
 class GitHubService(
@@ -32,13 +32,13 @@ class GitHubService(
     Assembled GitHub service class combining mixins by feature area.
 
     TODO: This doesn't seem a good candidate for the get_impl() pattern. What are the abstract methods we should actually separate and implement here?
-    This is an extension point in OpenHands that allows applications to customize GitHub
+    This is an extension point in Vibengineering that allows applications to customize GitHub
     integration behavior. Applications can substitute their own implementation by:
     1. Creating a class that inherits from GitService
     2. Implementing all required methods
     3. Setting server_config.github_service_class to the fully qualified name of the class
 
-    The class is instantiated via get_impl() in openhands.server.shared.py.
+    The class is instantiated via get_impl() in vibengineering.server.shared.py.
     """
 
     BASE_URL = 'https://api.github.com'
@@ -73,6 +73,6 @@ class GitHubService(
 
 github_service_cls = os.environ.get(
     'OPENHANDS_GITHUB_SERVICE_CLS',
-    'openhands.integrations.github.github_service.GitHubService',
+    'vibengineering.integrations.github.github_service.GitHubService',
 )
 GithubServiceImpl = get_impl(GitHubService, github_service_cls)

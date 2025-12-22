@@ -14,7 +14,7 @@ def slack_manager():
 @pytest.mark.parametrize(
     'message,expected',
     [
-        ('OpenHands/Openhands', 'OpenHands/Openhands'),
+        ('Vibengineering/Vibengineering', 'Vibengineering/Vibengineering'),
         ('deploy repo', 'deploy'),
         ('use hello world', None),
     ],

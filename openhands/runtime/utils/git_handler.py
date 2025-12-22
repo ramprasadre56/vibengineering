@@ -3,12 +3,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.runtime.utils import git_changes, git_diff
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.runtime.utils import git_changes, git_diff
 
-GIT_CHANGES_CMD = 'python3 /openhands/code/openhands/runtime/utils/git_changes.py'
+GIT_CHANGES_CMD = 'python3 /vibengineering/code/vibengineering/runtime/utils/git_changes.py'
 GIT_DIFF_CMD = (
-    'python3 /openhands/code/openhands/runtime/utils/git_diff.py "{file_path}"'
+    'python3 /vibengineering/code/vibengineering/runtime/utils/git_diff.py "{file_path}"'
 )
 GIT_BRANCH_CMD = 'git branch --show-current'
 

@@ -2,9 +2,9 @@
 
 from datetime import datetime
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.azure_devops.service.base import AzureDevOpsMixinBase
-from openhands.integrations.service_types import Comment, RequestMethod
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.azure_devops.service.base import AzureDevOpsMixinBase
+from vibengineering.integrations.service_types import Comment, RequestMethod
 
 
 class AzureDevOpsPRsMixin(AzureDevOpsMixinBase):
@@ -315,7 +315,7 @@ class AzureDevOpsPRsMixin(AzureDevOpsMixinBase):
         self, repository: str, pr_number: int, reaction_type: str = ':thumbsup:'
     ) -> dict:
         org, project, repo = self._parse_repository(repository)
-        comment_text = f'{reaction_type} OpenHands is processing this PR...'
+        comment_text = f'{reaction_type} Vibengineering is processing this PR...'
         return await self.add_pr_thread(
             repository, pr_number, comment_text, status='closed'
         )

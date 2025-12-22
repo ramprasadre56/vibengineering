@@ -2,10 +2,10 @@ import asyncio
 from functools import partial
 from typing import Any, Callable
 
-from openhands.core.exceptions import UserCancelledError
-from openhands.core.logger import openhands_logger as logger
-from openhands.llm.async_llm import LLM_RETRY_EXCEPTIONS, AsyncLLM
-from openhands.llm.model_features import get_features
+from vibengineering.core.exceptions import UserCancelledError
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.llm.async_llm import LLM_RETRY_EXCEPTIONS, AsyncLLM
+from vibengineering.llm.model_features import get_features
 
 
 class StreamingLLM(AsyncLLM):

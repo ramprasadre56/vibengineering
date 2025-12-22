@@ -1,8 +1,8 @@
-# OpenHands GitHub, GitLab, Bitbucket & Azure DevOps Issue Resolver 🙌
+# Vibengineering GitHub, GitLab, Bitbucket & Azure DevOps Issue Resolver 🙌
 
 Need help resolving a GitHub, GitLab, Bitbucket, or Azure DevOps issue but don't have the time to do it yourself? Let an AI agent help you out!
 
-This tool allows you to use open-source AI agents based on [OpenHands](https://github.com/openhands/openhands)
+This tool allows you to use open-source AI agents based on [Vibengineering](https://github.com/vibengineering/vibengineering)
 to attempt to resolve GitHub, GitLab, Bitbucket, and Azure DevOps issues automatically. While it can handle multiple issues, it's primarily designed
 to help you resolve one issue at a time with high quality.
 
@@ -19,7 +19,7 @@ Follow these steps to use this workflow in your own repository:
 
 2. Create an API key for the [Claude API](https://www.anthropic.com/api) (recommended) or another supported LLM service
 
-3. Copy `examples/openhands-resolver.yml` to your repository's `.github/workflows/` directory
+3. Copy `examples/vibengineering-resolver.yml` to your repository's `.github/workflows/` directory
 
 4. Configure repository permissions:
     - Go to `Settings -> Actions -> General -> Workflow permissions`
@@ -43,26 +43,26 @@ Follow these steps to use this workflow in your own repository:
 6. Set up any [custom configurations required](https://docs.all-hands.dev/usage/how-to/github-action#custom-configurations)
 
 7. Usage:
-   There are two ways to trigger the OpenHands agent:
+   There are two ways to trigger the Vibengineering agent:
 
    a. Using the 'fix-me' label:
       - Add the 'fix-me' label to any issue you want the AI to resolve
       - The agent will consider all comments in the issue thread when resolving
       - The workflow will:
-        1. Attempt to resolve the issue using OpenHands
+        1. Attempt to resolve the issue using Vibengineering
         2. Create a draft PR if successful, or push a branch if unsuccessful
         3. Comment on the issue with the results
         4. Remove the 'fix-me' label once processed
 
-   b. Using `@openhands-agent` mention:
-      - Create a new comment containing `@openhands-agent` in any issue
+   b. Using `@vibengineering-agent` mention:
+      - Create a new comment containing `@vibengineering-agent` in any issue
       - The agent will only consider the comment where it's mentioned
       - The workflow will:
         1. Attempt to resolve the issue based on the specific comment
         2. Create a draft PR if successful, or push a branch if unsuccessful
         3. Comment on the issue with the results
 
-Need help? Feel free to [open an issue](https://github.com/openhands/openhands/issues).
+Need help? Feel free to [open an issue](https://github.com/vibengineering/vibengineering/issues).
 
 ## Manual Installation
 
@@ -71,7 +71,7 @@ If you prefer to run the resolver programmatically instead of using GitHub Actio
 1. Install the package:
 
 ```bash
-pip install openhands-ai
+pip install vibengineering-ai
 ```
 
 2. Create a GitHub, GitLab, Bitbucket, or Azure DevOps access token:
@@ -141,20 +141,20 @@ export LLM_API_KEY="your-llm-api-key"
 export LLM_BASE_URL="your-api-url"  # Optional, for API proxies
 ```
 
-Note: OpenHands works best with powerful models like Anthropic's Claude or OpenAI's GPT-4. While other models are supported, they may not perform as well for complex issue resolution.
+Note: Vibengineering works best with powerful models like Anthropic's Claude or OpenAI's GPT-4. While other models are supported, they may not perform as well for complex issue resolution.
 
 ## Resolving Issues
 
 The resolver can automatically attempt to fix a single issue in your repository using the following command:
 
 ```bash
-python -m openhands.resolver.resolve_issue --selected-repo [OWNER]/[REPO] --issue-number [NUMBER]
+python -m vibengineering.resolver.resolve_issue --selected-repo [OWNER]/[REPO] --issue-number [NUMBER]
 ```
 
 For instance, if you want to resolve issue #100 in this repo, you would run:
 
 ```bash
-python -m openhands.resolver.resolve_issue --selected-repo openhands/openhands --issue-number 100
+python -m vibengineering.resolver.resolve_issue --selected-repo vibengineering/vibengineering --issue-number 100
 ```
 
 The output will be written to the `output/` directory.
@@ -162,7 +162,7 @@ The output will be written to the `output/` directory.
 If you've installed the package from source using poetry, you can use:
 
 ```bash
-poetry run python openhands/resolver/resolve_issue.py --selected-repo openhands/openhands --issue-number 100
+poetry run python vibengineering/resolver/resolve_issue.py --selected-repo vibengineering/vibengineering --issue-number 100
 ```
 
 ## Responding to PR Comments
@@ -170,7 +170,7 @@ poetry run python openhands/resolver/resolve_issue.py --selected-repo openhands/
 The resolver can also respond to comments on pull requests using:
 
 ```bash
-python -m openhands.resolver.send_pull_request --issue-number PR_NUMBER --issue-type pr
+python -m vibengineering.resolver.send_pull_request --issue-number PR_NUMBER --issue-type pr
 ```
 
 This functionality is available both through the GitHub Actions workflow and when running the resolver locally.
@@ -186,7 +186,7 @@ grep '"success":true' output/output.jsonl | sed 's/.*\("number":[0-9]*\).*/\1/g'
 Then you can go through and visualize the ones you'd like.
 
 ```bash
-python -m openhands.resolver.visualize_resolver_output --issue-number ISSUE_NUMBER --vis-method json
+python -m vibengineering.resolver.visualize_resolver_output --issue-number ISSUE_NUMBER --vis-method json
 ```
 
 ## Uploading PRs
@@ -199,20 +199,20 @@ There are three ways you can upload:
 3. `ready` - create a non-draft PR that's ready for review
 
 ```bash
-python -m openhands.resolver.send_pull_request --issue-number ISSUE_NUMBER --username YOUR_GIT_USERNAME --pr-type draft
+python -m vibengineering.resolver.send_pull_request --issue-number ISSUE_NUMBER --username YOUR_GIT_USERNAME --pr-type draft
 ```
 
 If you want to upload to a fork, you can do so by specifying the `fork-owner`:
 
 ```bash
-python -m openhands.resolver.send_pull_request --issue-number ISSUE_NUMBER --username YOUR_GIT_USERNAME --pr-type draft --fork-owner YOUR_GIT_USERNAME
+python -m vibengineering.resolver.send_pull_request --issue-number ISSUE_NUMBER --username YOUR_GIT_USERNAME --pr-type draft --fork-owner YOUR_GIT_USERNAME
 ```
 
 ## Providing Custom Instructions
 
-You can customize how the AI agent approaches issue resolution by adding a repository microagent file at `.openhands/microagents/repo.md` in your repository. This file's contents will be automatically loaded in the prompt when working with your repository. For more information about repository microagents, see [Repository Instructions](https://github.com/OpenHands/OpenHands/tree/main/microagents#2-repository-instructions-private).
+You can customize how the AI agent approaches issue resolution by adding a repository microagent file at `.vibengineering/microagents/repo.md` in your repository. This file's contents will be automatically loaded in the prompt when working with your repository. For more information about repository microagents, see [Repository Instructions](https://github.com/Vibengineering/Vibengineering/tree/main/microagents#2-repository-instructions-private).
 
 ## Troubleshooting
 
 If you have any issues, please open an issue on this GitHub, GitLab, or Bitbucket repo, we're happy to help!
-Alternatively, you can [email us](mailto:contact@all-hands.dev) or join the OpenHands Slack workspace (see [the README](/README.md) for an invite link).
+Alternatively, you can [email us](mailto:contact@all-hands.dev) or join the Vibengineering Slack workspace (see [the README](/README.md) for an invite link).

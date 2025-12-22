@@ -1,12 +1,12 @@
 import React from "react";
 import { cn } from "#/utils/utils";
 import { CopyToClipboardButton } from "#/components/shared/buttons/copy-to-clipboard-button";
-import { OpenHandsSourceType } from "#/types/core/base";
+import { VibengineeringSourceType } from "#/types/core/base";
 import { TooltipButton } from "#/components/shared/buttons/tooltip-button";
 import { MarkdownRenderer } from "../markdown/markdown-renderer";
 
 interface ChatMessageProps {
-  type: OpenHandsSourceType;
+  type: VibengineeringSourceType;
   message: string;
   actions?: Array<{
     icon: React.ReactNode;

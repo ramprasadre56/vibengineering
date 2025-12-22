@@ -11,24 +11,24 @@ from litellm import (
     ModelResponse,
 )
 
-from openhands.agenthub.codeact_agent.function_calling import (
+from vibengineering.agenthub.codeact_agent.function_calling import (
     combine_thought,
 )
-from openhands.agenthub.codeact_agent.tools import (
+from vibengineering.agenthub.codeact_agent.tools import (
     FinishTool,
     ThinkTool,
 )
-from openhands.agenthub.readonly_agent.tools import (
+from vibengineering.agenthub.readonly_agent.tools import (
     GlobTool,
     GrepTool,
     ViewTool,
 )
-from openhands.core.exceptions import (
+from vibengineering.core.exceptions import (
     FunctionCallNotExistsError,
     FunctionCallValidationError,
 )
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action import (
     Action,
     AgentFinishAction,
     AgentThinkAction,
@@ -37,8 +37,8 @@ from openhands.events.action import (
     MCPAction,
     MessageAction,
 )
-from openhands.events.event import FileReadSource
-from openhands.events.tool import ToolCallMetadata
+from vibengineering.events.event import FileReadSource
+from vibengineering.events.tool import ToolCallMetadata
 
 
 def grep_to_cmdrun(
@@ -124,7 +124,7 @@ def response_to_actions(
                 if msg['type'] == 'text':
                     thought += msg['text']
 
-        # Process each tool call to OpenHands action
+        # Process each tool call to Vibengineering action
         for i, tool_call in enumerate(assistant_msg.tool_calls):
             action: Action
             logger.debug(f'Tool call in function_calling.py: {tool_call}')

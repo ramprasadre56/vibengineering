@@ -4,28 +4,28 @@ from datetime import datetime
 from sqlalchemy import and_, desc
 from sqlalchemy.orm import sessionmaker
 from storage.database import session_maker
-from storage.openhands_pr import OpenhandsPR
+from storage.vibengineering_pr import VibengineeringPR
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.integrations.service_types import ProviderType
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.integrations.service_types import ProviderType
 
 
 @dataclass
-class OpenhandsPRStore:
+class VibengineeringPRStore:
     session_maker: sessionmaker
 
-    def insert_pr(self, pr: OpenhandsPR) -> None:
+    def insert_pr(self, pr: VibengineeringPR) -> None:
         """
         Insert a new PR or delete and recreate if repo_id and pr_number already exist.
         """
         with self.session_maker() as session:
             # Check if PR already exists
             existing_pr = (
-                session.query(OpenhandsPR)
+                session.query(VibengineeringPR)
                 .filter(
-                    OpenhandsPR.repo_id == pr.repo_id,
-                    OpenhandsPR.pr_number == pr.pr_number,
-                    OpenhandsPR.provider == pr.provider,
+                    VibengineeringPR.repo_id == pr.repo_id,
+                    VibengineeringPR.pr_number == pr.pr_number,
+                    VibengineeringPR.provider == pr.provider,
                 )
                 .first()
             )
@@ -51,9 +51,9 @@ class OpenhandsPRStore:
         """
         with self.session_maker() as session:
             pr = (
-                session.query(OpenhandsPR)
+                session.query(VibengineeringPR)
                 .filter(
-                    OpenhandsPR.repo_id == repo_id, OpenhandsPR.pr_number == pr_number
+                    VibengineeringPR.repo_id == repo_id, VibengineeringPR.pr_number == pr_number
                 )
                 .first()
             )
@@ -65,37 +65,37 @@ class OpenhandsPRStore:
                 return True
             return False
 
-    def update_pr_openhands_stats(
+    def update_pr_vibengineering_stats(
         self,
         repo_id: str,
         pr_number: int,
         original_updated_at: datetime,
-        openhands_helped_author: bool,
-        num_openhands_commits: int,
-        num_openhands_review_comments: int,
-        num_openhands_general_comments: int,
+        vibengineering_helped_author: bool,
+        num_vibengineering_commits: int,
+        num_vibengineering_review_comments: int,
+        num_vibengineering_general_comments: int,
     ) -> bool:
         """
-        Update OpenHands statistics for a PR with row-level locking and timestamp validation.
+        Update Vibengineering statistics for a PR with row-level locking and timestamp validation.
 
         Args:
             repo_id: Repository identifier
             pr_number: Pull request number
             original_updated_at: Original updated_at timestamp to check for concurrent modifications
-            openhands_helped_author: Whether OpenHands helped the author (1+ commits)
-            num_openhands_commits: Number of commits by OpenHands
-            num_openhands_review_comments: Number of review comments by OpenHands
-            num_openhands_general_comments: Number of PR comments (not review comments) by OpenHands
+            vibengineering_helped_author: Whether Vibengineering helped the author (1+ commits)
+            num_vibengineering_commits: Number of commits by Vibengineering
+            num_vibengineering_review_comments: Number of review comments by Vibengineering
+            num_vibengineering_general_comments: Number of PR comments (not review comments) by Vibengineering
 
         Returns:
             True if PR was found and updated, False if not found or timestamp changed
         """
         with self.session_maker() as session:
             # Use row-level locking to prevent concurrent modifications
-            pr: OpenhandsPR | None = (
-                session.query(OpenhandsPR)
+            pr: VibengineeringPR | None = (
+                session.query(VibengineeringPR)
                 .filter(
-                    OpenhandsPR.repo_id == repo_id, OpenhandsPR.pr_number == pr_number
+                    VibengineeringPR.repo_id == repo_id, VibengineeringPR.pr_number == pr_number
                 )
                 .with_for_update()
                 .first()
@@ -112,11 +112,11 @@ class OpenhandsPRStore:
                 session.rollback()
                 return False
 
-            # Update the OpenHands statistics
-            pr.openhands_helped_author = openhands_helped_author
-            pr.num_openhands_commits = num_openhands_commits
-            pr.num_openhands_review_comments = num_openhands_review_comments
-            pr.num_openhands_general_comments = num_openhands_general_comments
+            # Update the Vibengineering statistics
+            pr.vibengineering_helped_author = vibengineering_helped_author
+            pr.num_vibengineering_commits = num_vibengineering_commits
+            pr.num_vibengineering_review_comments = num_vibengineering_review_comments
+            pr.num_vibengineering_general_comments = num_vibengineering_general_comments
             pr.processed = True
 
             session.merge(pr)
@@ -125,27 +125,27 @@ class OpenhandsPRStore:
 
     def get_unprocessed_prs(
         self, limit: int = 50, max_retries: int = 3
-    ) -> list[OpenhandsPR]:
+    ) -> list[VibengineeringPR]:
         """
-        Get unprocessed PR entries from the OpenhandsPR table.
+        Get unprocessed PR entries from the VibengineeringPR table.
 
         Args:
             limit: Maximum number of PRs to retrieve (default: 50)
 
         Returns:
-            List of OpenhandsPR objects that need processing
+            List of VibengineeringPR objects that need processing
         """
         with self.session_maker() as session:
             unprocessed_prs = (
-                session.query(OpenhandsPR)
+                session.query(VibengineeringPR)
                 .filter(
                     and_(
-                        ~OpenhandsPR.processed,
-                        OpenhandsPR.process_attempts < max_retries,
-                        OpenhandsPR.provider == ProviderType.GITHUB.value,
+                        ~VibengineeringPR.processed,
+                        VibengineeringPR.process_attempts < max_retries,
+                        VibengineeringPR.provider == ProviderType.GITHUB.value,
                     )
                 )
-                .order_by(desc(OpenhandsPR.updated_at))
+                .order_by(desc(VibengineeringPR.updated_at))
                 .limit(limit)
                 .all()
             )
@@ -154,5 +154,5 @@ class OpenhandsPRStore:
 
     @classmethod
     def get_instance(cls):
-        """Get an instance of the OpenhandsPRStore."""
-        return OpenhandsPRStore(session_maker)
+        """Get an instance of the VibengineeringPRStore."""
+        return VibengineeringPRStore(session_maker)

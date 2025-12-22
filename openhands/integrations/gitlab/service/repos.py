@@ -1,6 +1,6 @@
-from openhands.integrations.gitlab.service.base import GitLabMixinBase
-from openhands.integrations.service_types import OwnerType, ProviderType, Repository
-from openhands.server.types import AppMode
+from vibengineering.integrations.gitlab.service.base import GitLabMixinBase
+from vibengineering.integrations.service_types import OwnerType, ProviderType, Repository
+from vibengineering.server.types import AppMode
 
 
 class GitLabReposMixin(GitLabMixinBase):

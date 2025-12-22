@@ -1,10 +1,10 @@
 from typing import TypedDict
 
-from openhands.controller.agent import Agent
-from openhands.controller.state.state import State
-from openhands.core.config import AgentConfig
-from openhands.core.schema import AgentState
-from openhands.events.action import (
+from vibengineering.controller.agent import Agent
+from vibengineering.controller.state.state import State
+from vibengineering.core.config import AgentConfig
+from vibengineering.core.schema import AgentState
+from vibengineering.events.action import (
     Action,
     AgentFinishAction,
     AgentRejectAction,
@@ -13,7 +13,7 @@ from openhands.events.action import (
     FileWriteAction,
     MessageAction,
 )
-from openhands.events.observation import (
+from vibengineering.events.observation import (
     AgentStateChangedObservation,
     CmdOutputMetadata,
     CmdOutputObservation,
@@ -21,8 +21,8 @@ from openhands.events.observation import (
     FileWriteObservation,
     Observation,
 )
-from openhands.events.serialization.event import event_to_dict
-from openhands.llm.llm_registry import LLMRegistry
+from vibengineering.events.serialization.event import event_to_dict
+from vibengineering.llm.llm_registry import LLMRegistry
 
 """
 FIXME: There are a few problems this surfaced

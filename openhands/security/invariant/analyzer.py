@@ -4,12 +4,12 @@ from typing import Any
 
 import docker
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.events.action.action import Action, ActionSecurityRisk
-from openhands.runtime.utils import find_available_tcp_port
-from openhands.security.analyzer import SecurityAnalyzer
-from openhands.security.invariant.client import InvariantClient
-from openhands.security.invariant.parser import TraceElement, parse_element
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.events.action.action import Action, ActionSecurityRisk
+from vibengineering.runtime.utils import find_available_tcp_port
+from vibengineering.security.analyzer import SecurityAnalyzer
+from vibengineering.security.invariant.client import InvariantClient
+from vibengineering.security.invariant.parser import TraceElement, parse_element
 
 
 class InvariantAnalyzer(SecurityAnalyzer):
@@ -17,8 +17,8 @@ class InvariantAnalyzer(SecurityAnalyzer):
 
     trace: list[TraceElement]
     input: list[dict[str, Any]]
-    container_name: str = 'openhands-invariant-server'
-    image_name: str = 'ghcr.io/invariantlabs-ai/server:openhands'
+    container_name: str = 'vibengineering-invariant-server'
+    image_name: str = 'ghcr.io/invariantlabs-ai/server:vibengineering'
     api_host: str = 'http://localhost'
     timeout: int = 180
 

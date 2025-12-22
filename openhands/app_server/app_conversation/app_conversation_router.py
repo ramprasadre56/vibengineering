@@ -1,4 +1,4 @@
-"""Sandboxed Conversation router for OpenHands Server."""
+"""Sandboxed Conversation router for Vibengineering Server."""
 
 import asyncio
 import logging
@@ -11,13 +11,13 @@ from uuid import UUID
 
 import httpx
 
-from openhands.app_server.services.db_session_injector import set_db_session_keep_open
-from openhands.app_server.services.httpx_client_injector import (
+from vibengineering.app_server.services.db_session_injector import set_db_session_keep_open
+from vibengineering.app_server.services.httpx_client_injector import (
     set_httpx_client_keep_open,
 )
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.user.specifiy_user_context import USER_CONTEXT_ATTR
-from openhands.app_server.user.user_context import UserContext
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.user.specifiy_user_context import USER_CONTEXT_ATTR
+from vibengineering.app_server.user.user_context import UserContext
 
 # Handle anext compatibility for Python < 3.10
 if sys.version_info >= (3, 10):
@@ -33,7 +33,7 @@ from fastapi import APIRouter, Query, Request, status
 from fastapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversation,
     AppConversationPage,
     AppConversationStartRequest,
@@ -42,16 +42,16 @@ from openhands.app_server.app_conversation.app_conversation_models import (
     AppConversationStartTaskSortOrder,
     SkillResponse,
 )
-from openhands.app_server.app_conversation.app_conversation_service import (
+from vibengineering.app_server.app_conversation.app_conversation_service import (
     AppConversationService,
 )
-from openhands.app_server.app_conversation.app_conversation_service_base import (
+from vibengineering.app_server.app_conversation.app_conversation_service_base import (
     AppConversationServiceBase,
 )
-from openhands.app_server.app_conversation.app_conversation_start_task_service import (
+from vibengineering.app_server.app_conversation.app_conversation_start_task_service import (
     AppConversationStartTaskService,
 )
-from openhands.app_server.config import (
+from vibengineering.app_server.config import (
     depends_app_conversation_service,
     depends_app_conversation_start_task_service,
     depends_db_session,
@@ -61,17 +61,17 @@ from openhands.app_server.config import (
     depends_user_context,
     get_app_conversation_service,
 )
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     SandboxStatus,
 )
-from openhands.app_server.sandbox.sandbox_service import SandboxService
-from openhands.app_server.sandbox.sandbox_spec_service import SandboxSpecService
-from openhands.app_server.utils.docker_utils import (
+from vibengineering.app_server.sandbox.sandbox_service import SandboxService
+from vibengineering.app_server.sandbox.sandbox_spec_service import SandboxSpecService
+from vibengineering.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
-from openhands.sdk.context.skills import KeywordTrigger, TaskTrigger
-from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+from vibengineering.sdk.context.skills import KeywordTrigger, TaskTrigger
+from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
 
 router = APIRouter(prefix='/app-conversations', tags=['Conversations'])
 logger = logging.getLogger(__name__)
@@ -421,10 +421,10 @@ async def get_conversation_skills(
     This endpoint returns all skills that are loaded for the v1 conversation.
     Skills are loaded from multiple sources:
     - Sandbox skills (exposed URLs)
-    - Global skills (OpenHands/skills/)
-    - User skills (~/.openhands/skills/)
-    - Organization skills (org/.openhands repository)
-    - Repository skills (repo/.openhands/skills/ or .openhands/microagents/)
+    - Global skills (Vibengineering/skills/)
+    - User skills (~/.vibengineering/skills/)
+    - Organization skills (org/.vibengineering repository)
+    - Repository skills (repo/.vibengineering/skills/ or .vibengineering/microagents/)
 
     Returns:
         JSONResponse: A JSON response containing the list of skills.

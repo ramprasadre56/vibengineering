@@ -3,13 +3,13 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
-from openhands.core.config.openhands_config import OpenHandsConfig
-from openhands.core.logger import openhands_logger as logger
-from openhands.sdk import Agent
-from openhands.server.session.conversation_init_data import ConversationInitData
-from openhands.server.shared import file_store
-from openhands.storage.locations import get_experiment_config_filename
-from openhands.utils.import_utils import get_impl
+from vibengineering.core.config.vibengineering_config import VibengineeringConfig
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.sdk import Agent
+from vibengineering.server.session.conversation_init_data import ConversationInitData
+from vibengineering.server.shared import file_store
+from vibengineering.storage.locations import get_experiment_config_filename
+from vibengineering.utils.import_utils import get_impl
 
 
 class ExperimentConfig(BaseModel):
@@ -47,8 +47,8 @@ class ExperimentManager:
 
     @staticmethod
     def run_config_variant_test(
-        user_id: str | None, conversation_id: str, config: OpenHandsConfig
-    ) -> OpenHandsConfig:
+        user_id: str | None, conversation_id: str, config: VibengineeringConfig
+    ) -> VibengineeringConfig:
         exp_config = load_experiment_config(conversation_id)
         if exp_config and exp_config.config:
             agent_cfg = config.get_agent_config(config.default_agent)
@@ -67,6 +67,6 @@ class ExperimentManager:
 
 experiment_manager_cls = os.environ.get(
     'OPENHANDS_EXPERIMENT_MANAGER_CLS',
-    'openhands.experiments.experiment_manager.ExperimentManager',
+    'vibengineering.experiments.experiment_manager.ExperimentManager',
 )
 ExperimentManagerImpl = get_impl(ExperimentManager, experiment_manager_cls)

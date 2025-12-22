@@ -10,19 +10,19 @@ from storage.slack_conversation_store import SlackConversationStore
 from storage.slack_team_store import SlackTeamStore
 from storage.slack_user import SlackUser
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.core.schema.agent import AgentState
-from openhands.events.action import MessageAction
-from openhands.events.serialization.event import event_to_dict
-from openhands.integrations.provider import ProviderHandler
-from openhands.server.services.conversation_service import (
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.core.schema.agent import AgentState
+from vibengineering.events.action import MessageAction
+from vibengineering.events.serialization.event import event_to_dict
+from vibengineering.integrations.provider import ProviderHandler
+from vibengineering.server.services.conversation_service import (
     create_new_conversation,
     setup_init_conversation_settings,
 )
-from openhands.server.shared import ConversationStoreImpl, config, conversation_manager
-from openhands.server.user_auth.user_auth import UserAuth
-from openhands.storage.data_models.conversation_metadata import ConversationTrigger
-from openhands.utils.async_utils import GENERAL_TIMEOUT, call_async_from_sync
+from vibengineering.server.shared import ConversationStoreImpl, config, conversation_manager
+from vibengineering.server.user_auth.user_auth import UserAuth
+from vibengineering.storage.data_models.conversation_metadata import ConversationTrigger
+from vibengineering.utils.async_utils import GENERAL_TIMEOUT, call_async_from_sync
 
 # =================================================
 # SECTION: Github view types
@@ -39,7 +39,7 @@ class SlackUnkownUserView(SlackViewInterface):
     bot_access_token: str
     user_msg: str | None
     slack_user_id: str
-    slack_to_openhands_user: SlackUser | None
+    slack_to_vibengineering_user: SlackUser | None
     saas_user_auth: UserAuth | None
     channel_id: str
     message_ts: str
@@ -68,7 +68,7 @@ class SlackNewConversationView(SlackViewInterface):
     bot_access_token: str
     user_msg: str | None
     slack_user_id: str
-    slack_to_openhands_user: SlackUser
+    slack_to_vibengineering_user: SlackUser
     saas_user_auth: UserAuth
     channel_id: str
     message_ts: str
@@ -98,7 +98,7 @@ class SlackNewConversationView(SlackViewInterface):
     def _get_instructions(self, jinja_env: Environment) -> tuple[str, str]:
         "Instructions passed when conversation is first initialized"
 
-        user_info: SlackUser = self.slack_to_openhands_user
+        user_info: SlackUser = self.slack_to_vibengineering_user
 
         messages = []
         if self.thread_ts:
@@ -158,8 +158,8 @@ class SlackNewConversationView(SlackViewInterface):
             )
 
     async def save_slack_convo(self):
-        if self.slack_to_openhands_user:
-            user_info: SlackUser = self.slack_to_openhands_user
+        if self.slack_to_vibengineering_user:
+            user_info: SlackUser = self.slack_to_vibengineering_user
 
             logger.info(
                 'Create slack conversation',
@@ -197,7 +197,7 @@ class SlackNewConversationView(SlackViewInterface):
             git_provider = repository.git_provider
 
         agent_loop_info = await create_new_conversation(
-            user_id=self.slack_to_openhands_user.keycloak_user_id,
+            user_id=self.slack_to_vibengineering_user.keycloak_user_id,
             git_provider_tokens=provider_tokens,
             selected_repository=self.selected_repo,
             selected_branch=None,
@@ -220,7 +220,7 @@ class SlackNewConversationView(SlackViewInterface):
         return f'slack_{self.channel_id}_{self.message_ts}'
 
     def get_response_msg(self) -> str:
-        user_info: SlackUser = self.slack_to_openhands_user
+        user_info: SlackUser = self.slack_to_vibengineering_user
         conversation_link = CONVERSATION_URL.format(self.conversation_id)
         return f"I'm on it! {user_info.slack_display_name} can [track my progress here]({conversation_link})."
 
@@ -258,7 +258,7 @@ class SlackUpdateExistingConversationView(SlackNewConversationView):
         """
         Send new user message to converation
         """
-        user_info: SlackUser = self.slack_to_openhands_user
+        user_info: SlackUser = self.slack_to_vibengineering_user
         saas_user_auth: UserAuth = self.saas_user_auth
         user_id = user_info.keycloak_user_id
 
@@ -313,7 +313,7 @@ class SlackUpdateExistingConversationView(SlackNewConversationView):
         return self.conversation_id
 
     def get_response_msg(self):
-        user_info: SlackUser = self.slack_to_openhands_user
+        user_info: SlackUser = self.slack_to_vibengineering_user
         conversation_link = CONVERSATION_URL.format(self.conversation_id)
         return f"I'm on it! {user_info.slack_display_name} can [continue tracking my progress here]({conversation_link})."
 
@@ -363,13 +363,13 @@ class SlackFactory:
             )
             raise Exception('Did not slack team')
 
-        # Determine if this is a known slack user by openhands
+        # Determine if this is a known slack user by vibengineering
         if not slack_user or not saas_user_auth or not channel_id:
             return SlackUnkownUserView(
                 bot_access_token=bot_access_token,
                 user_msg=user_msg,
                 slack_user_id=slack_user_id,
-                slack_to_openhands_user=slack_user,
+                slack_to_vibengineering_user=slack_user,
                 saas_user_auth=saas_user_auth,
                 channel_id=channel_id,
                 message_ts=message_ts,
@@ -398,7 +398,7 @@ class SlackFactory:
                 bot_access_token=bot_access_token,
                 user_msg=user_msg,
                 slack_user_id=slack_user_id,
-                slack_to_openhands_user=slack_user,
+                slack_to_vibengineering_user=slack_user,
                 saas_user_auth=saas_user_auth,
                 channel_id=channel_id,
                 message_ts=message_ts,
@@ -416,7 +416,7 @@ class SlackFactory:
                 bot_access_token=bot_access_token,
                 user_msg=user_msg,
                 slack_user_id=slack_user_id,
-                slack_to_openhands_user=slack_user,
+                slack_to_vibengineering_user=slack_user,
                 saas_user_auth=saas_user_auth,
                 channel_id=channel_id,
                 message_ts=message_ts,
@@ -433,7 +433,7 @@ class SlackFactory:
                 bot_access_token=bot_access_token,
                 user_msg=user_msg,
                 slack_user_id=slack_user_id,
-                slack_to_openhands_user=slack_user,
+                slack_to_vibengineering_user=slack_user,
                 saas_user_auth=saas_user_auth,
                 channel_id=channel_id,
                 message_ts=message_ts,

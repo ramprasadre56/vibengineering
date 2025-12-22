@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from openhands.agenthub import (  # noqa: E402
+from vibengineering.agenthub import (  # noqa: E402
     browsing_agent,
     codeact_agent,
     dummy_agent,
@@ -11,7 +11,7 @@ from openhands.agenthub import (  # noqa: E402
     readonly_agent,
     visualbrowsing_agent,
 )
-from openhands.controller.agent import Agent  # noqa: E402
+from vibengineering.controller.agent import Agent  # noqa: E402
 
 __all__ = [
     'Agent',

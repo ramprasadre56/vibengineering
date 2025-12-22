@@ -1,8 +1,8 @@
 """Repository operations for Azure DevOps integration."""
 
-from openhands.integrations.azure_devops.service.base import AzureDevOpsMixinBase
-from openhands.integrations.service_types import ProviderType, Repository
-from openhands.server.types import AppMode
+from vibengineering.integrations.azure_devops.service.base import AzureDevOpsMixinBase
+from vibengineering.integrations.service_types import ProviderType, Repository
+from vibengineering.server.types import AppMode
 
 
 class AzureDevOpsReposMixin(AzureDevOpsMixinBase):

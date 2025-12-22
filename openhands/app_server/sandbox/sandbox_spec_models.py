@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from openhands.agent_server.utils import utc_now
+from vibengineering.agent_server.utils import utc_now
 
 
 class SandboxSpecInfo(BaseModel):
@@ -14,7 +14,7 @@ class SandboxSpecInfo(BaseModel):
     initial_env: dict[str, str] = Field(
         default_factory=dict, description='Initial Environment Variables'
     )
-    working_dir: str = '/home/openhands/workspace'
+    working_dir: str = '/home/vibengineering/workspace'
 
 
 class SandboxSpecInfoPage(BaseModel):

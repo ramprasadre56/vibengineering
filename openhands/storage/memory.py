@@ -1,7 +1,7 @@
 import os
 
-from openhands.core.logger import openhands_logger as logger
-from openhands.storage.files import FileStore
+from vibengineering.core.logger import vibengineering_logger as logger
+from vibengineering.storage.files import FileStore
 
 
 class InMemoryFileStore(FileStore):

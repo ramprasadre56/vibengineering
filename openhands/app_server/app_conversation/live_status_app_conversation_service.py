@@ -11,15 +11,15 @@ import httpx
 from fastapi import Request
 from pydantic import Field, SecretStr, TypeAdapter
 
-from openhands.agent_server.models import (
+from vibengineering.agent_server.models import (
     ConversationInfo,
     SendMessageRequest,
     StartConversationRequest,
 )
-from openhands.app_server.app_conversation.app_conversation_info_service import (
+from vibengineering.app_server.app_conversation.app_conversation_info_service import (
     AppConversationInfoService,
 )
-from openhands.app_server.app_conversation.app_conversation_models import (
+from vibengineering.app_server.app_conversation.app_conversation_models import (
     AgentType,
     AppConversation,
     AppConversationInfo,
@@ -29,54 +29,54 @@ from openhands.app_server.app_conversation.app_conversation_models import (
     AppConversationStartTask,
     AppConversationStartTaskStatus,
 )
-from openhands.app_server.app_conversation.app_conversation_service import (
+from vibengineering.app_server.app_conversation.app_conversation_service import (
     AppConversationService,
     AppConversationServiceInjector,
 )
-from openhands.app_server.app_conversation.app_conversation_service_base import (
+from vibengineering.app_server.app_conversation.app_conversation_service_base import (
     AppConversationServiceBase,
 )
-from openhands.app_server.app_conversation.app_conversation_start_task_service import (
+from vibengineering.app_server.app_conversation.app_conversation_start_task_service import (
     AppConversationStartTaskService,
 )
-from openhands.app_server.app_conversation.sql_app_conversation_info_service import (
+from vibengineering.app_server.app_conversation.sql_app_conversation_info_service import (
     SQLAppConversationInfoService,
 )
-from openhands.app_server.config import get_event_callback_service
-from openhands.app_server.errors import SandboxError
-from openhands.app_server.event_callback.event_callback_models import EventCallback
-from openhands.app_server.event_callback.event_callback_service import (
+from vibengineering.app_server.config import get_event_callback_service
+from vibengineering.app_server.errors import SandboxError
+from vibengineering.app_server.event_callback.event_callback_models import EventCallback
+from vibengineering.app_server.event_callback.event_callback_service import (
     EventCallbackService,
 )
-from openhands.app_server.event_callback.set_title_callback_processor import (
+from vibengineering.app_server.event_callback.set_title_callback_processor import (
     SetTitleCallbackProcessor,
 )
-from openhands.app_server.sandbox.docker_sandbox_service import DockerSandboxService
-from openhands.app_server.sandbox.sandbox_models import (
+from vibengineering.app_server.sandbox.docker_sandbox_service import DockerSandboxService
+from vibengineering.app_server.sandbox.sandbox_models import (
     AGENT_SERVER,
     SandboxInfo,
     SandboxStatus,
 )
-from openhands.app_server.sandbox.sandbox_service import SandboxService
-from openhands.app_server.sandbox.sandbox_spec_service import SandboxSpecService
-from openhands.app_server.services.injector import InjectorState
-from openhands.app_server.services.jwt_service import JwtService
-from openhands.app_server.user.user_context import UserContext
-from openhands.app_server.user.user_models import UserInfo
-from openhands.app_server.utils.docker_utils import (
+from vibengineering.app_server.sandbox.sandbox_service import SandboxService
+from vibengineering.app_server.sandbox.sandbox_spec_service import SandboxSpecService
+from vibengineering.app_server.services.injector import InjectorState
+from vibengineering.app_server.services.jwt_service import JwtService
+from vibengineering.app_server.user.user_context import UserContext
+from vibengineering.app_server.user.user_models import UserInfo
+from vibengineering.app_server.utils.docker_utils import (
     replace_localhost_hostname_for_docker,
 )
-from openhands.experiments.experiment_manager import ExperimentManagerImpl
-from openhands.integrations.provider import ProviderType
-from openhands.sdk import Agent, AgentContext, LocalWorkspace
-from openhands.sdk.llm import LLM
-from openhands.sdk.secret import LookupSecret, StaticSecret
-from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
-from openhands.server.types import AppMode
-from openhands.tools.preset.default import (
+from vibengineering.experiments.experiment_manager import ExperimentManagerImpl
+from vibengineering.integrations.provider import ProviderType
+from vibengineering.sdk import Agent, AgentContext, LocalWorkspace
+from vibengineering.sdk.llm import LLM
+from vibengineering.sdk.secret import LookupSecret, StaticSecret
+from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+from vibengineering.server.types import AppMode
+from vibengineering.tools.preset.default import (
     get_default_tools,
 )
-from openhands.tools.preset.planning import (
+from vibengineering.tools.preset.planning import (
     format_plan_structure,
     get_planning_tools,
 )
@@ -100,7 +100,7 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
     sandbox_startup_poll_frequency: int
     httpx_client: httpx.AsyncClient
     web_url: str | None
-    openhands_provider_base_url: str | None
+    vibengineering_provider_base_url: str | None
     access_token_hard_timeout: timedelta | None
     app_mode: str | None = None
     keycloak_auth_cookie: str | None = None
@@ -611,8 +611,8 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
         """
         model = llm_model or user.llm_model
         base_url = user.llm_base_url
-        if model and model.startswith('openhands/'):
-            base_url = user.llm_base_url or self.openhands_provider_base_url
+        if model and model.startswith('vibengineering/'):
+            base_url = user.llm_base_url or self.vibengineering_provider_base_url
 
         return LLM(
             model=model,
@@ -648,7 +648,7 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
     async def _add_system_mcp_servers(
         self, mcp_servers: dict[str, Any], user: UserInfo
     ) -> None:
-        """Add system-generated MCP servers (default OpenHands server and Tavily).
+        """Add system-generated MCP servers (default Vibengineering server and Tavily).
 
         Args:
             mcp_servers: Dictionary to add servers to
@@ -657,7 +657,7 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
         if not self.web_url:
             return
 
-        # Add default OpenHands MCP server
+        # Add default Vibengineering MCP server
         mcp_url = f'{self.web_url}/mcp/mcp'
         mcp_servers['default'] = {'url': mcp_url}
 
@@ -1205,7 +1205,7 @@ class LiveStatusAppConversationServiceInjector(AppConversationServiceInjector):
     async def inject(
         self, state: InjectorState, request: Request | None = None
     ) -> AsyncGenerator[AppConversationService, None]:
-        from openhands.app_server.config import (
+        from vibengineering.app_server.config import (
             get_app_conversation_info_service,
             get_app_conversation_start_task_service,
             get_global_config,
@@ -1247,7 +1247,7 @@ class LiveStatusAppConversationServiceInjector(AppConversationServiceInjector):
             app_mode = None
             keycloak_auth_cookie = None
             try:
-                from openhands.server.shared import server_config
+                from vibengineering.server.shared import server_config
 
                 app_mode = (
                     server_config.app_mode.value if server_config.app_mode else None
@@ -1279,7 +1279,7 @@ class LiveStatusAppConversationServiceInjector(AppConversationServiceInjector):
                 sandbox_startup_poll_frequency=self.sandbox_startup_poll_frequency,
                 httpx_client=httpx_client,
                 web_url=web_url,
-                openhands_provider_base_url=config.openhands_provider_base_url,
+                vibengineering_provider_base_url=config.vibengineering_provider_base_url,
                 access_token_hard_timeout=access_token_hard_timeout,
                 app_mode=app_mode,
                 keycloak_auth_cookie=keycloak_auth_cookie,

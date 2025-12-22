@@ -3,27 +3,27 @@ from typing import AsyncGenerator
 from fastapi import Request
 from pydantic import Field
 
-from openhands.app_server.sandbox.preset_sandbox_spec_service import (
+from vibengineering.app_server.sandbox.preset_sandbox_spec_service import (
     PresetSandboxSpecService,
 )
-from openhands.app_server.sandbox.sandbox_spec_models import (
+from vibengineering.app_server.sandbox.sandbox_spec_models import (
     SandboxSpecInfo,
 )
-from openhands.app_server.sandbox.sandbox_spec_service import (
+from vibengineering.app_server.sandbox.sandbox_spec_service import (
     SandboxSpecService,
     SandboxSpecServiceInjector,
     get_default_agent_server_image,
 )
-from openhands.app_server.services.injector import InjectorState
+from vibengineering.app_server.services.injector import InjectorState
 
 
 def get_default_sandbox_specs():
     return [
         SandboxSpecInfo(
             id=get_default_agent_server_image(),
-            command=['/usr/local/bin/openhands-agent-server', '--port', '60000'],
+            command=['/usr/local/bin/vibengineering-agent-server', '--port', '60000'],
             initial_env={
-                'OPENVSCODE_SERVER_ROOT': '/openhands/.openvscode-server',
+                'OPENVSCODE_SERVER_ROOT': '/vibengineering/.openvscode-server',
                 'LOG_JSON': 'true',
                 'OH_ENABLE_VNC': '0',
                 'OH_CONVERSATIONS_PATH': '/workspace/conversations',

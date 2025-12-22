@@ -39,7 +39,7 @@ if [ -z "$ALLHANDS_API_KEY" ] || [ "$RUNTIME" != "remote" ]; then
     export RUNTIME=docker
 else
     echo "ALLHANDS_API_KEY is set and RUNTIME is set to remote. Continuing rollout and evaluation with remote runtime..."
-    export SANDBOX_REMOTE_RUNTIME_API_URL="https://runtime.eval.all-hands.dev"
+    export SANDBOX_REMOTE_RUNTIME_API_URL="https://runtime.eval.vibengineering.dev"
 fi
 
 

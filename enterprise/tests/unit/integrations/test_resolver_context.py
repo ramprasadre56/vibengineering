@@ -15,7 +15,7 @@ from enterprise.integrations.resolver_context import ResolverUserContext
 from vibengineering.integrations.provider import CustomSecret
 
 # Import the SDK types we need for testing
-from vibengineering.sdk.secret import SecretSource, StaticSecret
+from openhands.sdk.secret import SecretSource, StaticSecret
 from vibengineering.storage.data_models.secrets import Secrets
 
 

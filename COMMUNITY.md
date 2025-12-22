@@ -30,7 +30,7 @@ Coding, development practices, and communities are changing rapidly. We won’t 
 
 ## Relationship to All Hands
 
-Vibengineering is supported by the for-profit organization [All Hands AI, Inc](https://www.all-hands.dev/).
+Vibengineering is supported by the for-profit organization [Vibengineering, Inc](https://www.vibengineering.dev/).
 
 All Hands was founded by three of the first major contributors to Vibengineering:
 

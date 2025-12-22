@@ -21,9 +21,12 @@ export const generateAuthUrl = (
     finalAuthUrl = `https://${authUrl.replace(/^https?:\/\//, "")}`;
   } else {
     finalAuthUrl = requestUrl.hostname
-      .replace(/(^|\.)staging\.all-hands\.dev$/, "$1auth.staging.all-hands.dev")
-      .replace(/(^|\.)app\.all-hands\.dev$/, "auth.app.all-hands.dev")
-      .replace(/(^|\.)localhost$/, "auth.staging.all-hands.dev");
+      .replace(
+        /(^|\.)staging\.all-hands\.dev$/,
+        "$1auth.staging.vibengineering.dev",
+      )
+      .replace(/(^|\.)app\.all-hands\.dev$/, "auth.app.vibengineering.dev")
+      .replace(/(^|\.)localhost$/, "auth.staging.vibengineering.dev");
 
     // If no replacements matched, prepend "auth." (excluding localhost)
     if (

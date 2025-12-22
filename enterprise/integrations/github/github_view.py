@@ -28,7 +28,7 @@ from storage.proactive_conversation_store import ProactiveConversationStore
 from storage.saas_secrets_store import SaasSecretsStore
 from storage.saas_settings_store import SaasSettingsStore
 
-from vibengineering.agent_server.models import SendMessageRequest
+from openhands.agent_server.models import SendMessageRequest
 from vibengineering.app_server.app_conversation.app_conversation_models import (
     AppConversationStartRequest,
     AppConversationStartTaskStatus,
@@ -40,7 +40,7 @@ from vibengineering.core.logger import vibengineering_logger as logger
 from vibengineering.integrations.github.github_service import GithubServiceImpl
 from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE, ProviderType
 from vibengineering.integrations.service_types import Comment
-from vibengineering.sdk import TextContent
+from openhands.sdk import TextContent
 from vibengineering.server.services.conversation_service import (
     initialize_conversation,
     start_conversation,

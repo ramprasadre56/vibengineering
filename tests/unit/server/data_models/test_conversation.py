@@ -40,9 +40,9 @@ from vibengineering.integrations.service_types import (
     TaskType,
 )
 from vibengineering.runtime.runtime_status import RuntimeStatus
-from vibengineering.sdk.conversation.state import ConversationExecutionStatus
-from vibengineering.sdk.workspace.models import FileOperationResult
-from vibengineering.sdk.workspace.remote.async_remote_workspace import (
+from openhands.sdk.conversation.state import ConversationExecutionStatus
+from openhands.sdk.workspace.models import FileOperationResult
+from openhands.sdk.workspace.remote.async_remote_workspace import (
     AsyncRemoteWorkspace,
 )
 from vibengineering.server.data_models.conversation_info import ConversationInfo

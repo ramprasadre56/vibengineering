@@ -174,7 +174,7 @@ async def keycloak_callback(
         )
         return _html_response(
             title='Failed to authenticate.',
-            description=f'Please re-login into <a href="{HOST_URL}" style="color:#ecedee;text-decoration:underline;">Vibengineering Cloud</a>. Then try <a href="https://docs.all-hands.dev/usage/cloud/slack-installation" style="color:#ecedee;text-decoration:underline;">installing the Vibengineering Slack App</a> again',
+            description=f'Please re-login into <a href="{HOST_URL}" style="color:#ecedee;text-decoration:underline;">Vibengineering Cloud</a>. Then try <a href="https://docs.vibengineering.dev/usage/cloud/slack-installation" style="color:#ecedee;text-decoration:underline;">installing the Vibengineering Slack App</a> again',
             status_code=400,
         )
 

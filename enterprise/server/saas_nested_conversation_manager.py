@@ -60,7 +60,7 @@ from vibengineering.utils.utils import create_registry_and_conversation_stats
 
 # Pattern for accessing runtime pods externally
 RUNTIME_URL_PATTERN = os.getenv(
-    'RUNTIME_URL_PATTERN', 'https://{runtime_id}.prod-runtime.all-hands.dev'
+    'RUNTIME_URL_PATTERN', 'https://{runtime_id}.prod-runtime.vibengineering.dev'
 )
 RUNTIME_ROUTING_MODE = os.getenv('RUNTIME_ROUTING_MODE', 'subdomain').lower()
 
@@ -410,7 +410,7 @@ class SaasNestedConversationManager(ConversationManager):
             mcp_api_key = api_key_store.create_api_key(user_id, 'MCP_API_KEY', None)
         if not mcp_api_key:
             return None
-        web_host = os.environ.get('WEB_HOST', 'app.all-hands.dev')
+        web_host = os.environ.get('WEB_HOST', 'app.vibengineering.dev')
         shttp_servers = [
             MCPSHTTPServerConfig(url=f'https://{web_host}/mcp/mcp', api_key=mcp_api_key)
         ]

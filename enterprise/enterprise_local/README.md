@@ -211,7 +211,7 @@ And then invoking `printenv`. NOTE: _DO NOT DO THIS WITH PROD!!!_ (Hopefully by 
                 "GITHUB_APP_CLIENT_ID": "Iv23lis7eUWDQHIq8US0",
                 "GITHUB_APP_CLIENT_SECRET": "<GITHUB CLIENT SECRET>",
                 "POSTHOG_CLIENT_KEY": "<POSTHOG CLIENT KEY>",
-                "LITE_LLM_API_URL": "https://llm-proxy.staging.all-hands.dev",
+                "LITE_LLM_API_URL": "https://llm-proxy.staging.vibengineering.dev",
                 "LITE_LLM_TEAM_ID": "62ea39c4-8886-44f3-b7ce-07ed4fe42d2c",
                 "LITE_LLM_API_KEY": "<LITE LLM API KEY>"
             },
@@ -245,7 +245,7 @@ And then invoking `printenv`. NOTE: _DO NOT DO THIS WITH PROD!!!_ (Hopefully by 
                 "GITHUB_APP_CLIENT_ID": "Iv23lis7eUWDQHIq8US0",
                 "GITHUB_APP_CLIENT_SECRET": "<GITHUB CLIENT SECRET>",
                 "POSTHOG_CLIENT_KEY": "<POSTHOG CLIENT KEY>",
-                "LITE_LLM_API_URL": "https://llm-proxy.staging.all-hands.dev",
+                "LITE_LLM_API_URL": "https://llm-proxy.staging.vibengineering.dev",
                 "LITE_LLM_TEAM_ID": "62ea39c4-8886-44f3-b7ce-07ed4fe42d2c",
                 "LITE_LLM_API_KEY": "<LITE LLM API KEY>"
             },

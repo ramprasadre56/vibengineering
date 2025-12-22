@@ -27,7 +27,7 @@ from vibengineering.app_server.sandbox.sandbox_models import (
 )
 from vibengineering.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
 from vibengineering.app_server.user.user_context import UserContext
-from vibengineering.sdk.context.skills import KeywordTrigger, Skill, TaskTrigger
+from openhands.sdk.context.skills import KeywordTrigger, Skill, TaskTrigger
 
 
 def _make_service_mock(

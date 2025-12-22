@@ -61,7 +61,7 @@ def process_sandbox_service(mock_httpx_client, temp_dir):
         base_working_dir=temp_dir,
         base_port=9000,
         python_executable='python',
-        agent_server_module='vibengineering.agent_server',
+        agent_server_module='openhands.agent_server',
         health_check_path='/alive',
         httpx_client=mock_httpx_client,
     )
@@ -326,7 +326,7 @@ class TestProcessSandboxServiceInjector:
         assert injector.base_working_dir == '/tmp/vibengineering-sandboxes'
         assert injector.base_port == 8000
         assert injector.health_check_path == '/alive'
-        assert injector.agent_server_module == 'vibengineering.agent_server'
+        assert injector.agent_server_module == 'openhands.agent_server'
 
     def test_custom_values(self):
         """Test custom configuration values."""

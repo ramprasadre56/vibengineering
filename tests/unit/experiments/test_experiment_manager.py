@@ -11,8 +11,8 @@ from vibengineering.app_server.app_conversation.live_status_app_conversation_ser
 )
 from vibengineering.app_server.sandbox.sandbox_models import SandboxInfo, SandboxStatus
 from vibengineering.experiments.experiment_manager import ExperimentManager
-from vibengineering.sdk import Agent
-from vibengineering.sdk.llm import LLM
+from openhands.sdk import Agent
+from openhands.sdk.llm import LLM
 
 
 class TestExperimentManager:

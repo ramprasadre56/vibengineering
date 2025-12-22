@@ -1,0 +1,16 @@
+[92m13:49:39 - vibengineering:ERROR[0m: logger.py:360 - Uncaught exception
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/mnt/c/Users/rampr/Desktop/ramprasadre56/vibengineering/vibengineering/server/listen.py", line 5, in <module>
+    from vibengineering.server.app import app as base_app
+  File "/mnt/c/Users/rampr/Desktop/ramprasadre56/vibengineering/vibengineering/server/app.py", line 18, in <module>
+    from vibengineering.app_server import v1_router
+  File "/mnt/c/Users/rampr/Desktop/ramprasadre56/vibengineering/vibengineering/app_server/v1_router.py", line 3, in <module>
+    from vibengineering.app_server.app_conversation import app_conversation_router
+  File "/mnt/c/Users/rampr/Desktop/ramprasadre56/vibengineering/vibengineering/app_server/app_conversation/app_conversation_router.py", line 36, in <module>
+    from vibengineering.app_server.app_conversation.app_conversation_models import (
+  File "/mnt/c/Users/rampr/Desktop/ramprasadre56/vibengineering/vibengineering/app_server/app_conversation/app_conversation_models.py", line 9, in <module>
+    from openhands.agent_server.utils import OpenHandsUUID, utc_now
+ImportError: cannot import name 'OpenHandsUUID' from 'openhands.agent_server.utils' (/home/rampr/.cache/pypoetry/virtualenvs/vibengineering-ai-cna1d5Me-py3.12/lib/python3.12/site-packages/openhands/agent_server/utils.py)
+/home/rampr/.cache/pypoetry/virtualenvs/vibengineering-ai-cna1d5Me-py3.12/lib/python3.12/site-packages/litellm/llms/custom_httpx/async_client_cleanup.py:66: DeprecationWarning: There is no current event loop
+  loop = asyncio.get_event_loop()

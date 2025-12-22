@@ -14,7 +14,7 @@ class TestGitConfig:
         """Test that default git configuration is set correctly."""
         config = VibengineeringConfig()
         assert config.git_user_name == 'vibengineering'
-        assert config.git_user_email == 'vibengineering@all-hands.dev'
+        assert config.git_user_email == 'vibengineering@vibengineering.dev'
 
     def test_git_config_from_env_vars(self):
         """Test that git configuration can be set via environment variables."""
@@ -83,4 +83,4 @@ class TestGitConfig:
 
             # Empty values should fall back to defaults
             assert config.git_user_name == 'vibengineering'
-            assert config.git_user_email == 'vibengineering@all-hands.dev'
+            assert config.git_user_email == 'vibengineering@vibengineering.dev'

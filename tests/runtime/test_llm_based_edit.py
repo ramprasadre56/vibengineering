@@ -4,7 +4,7 @@ import os
 
 import pytest
 from conftest import TEST_IN_CI, _close_test_runtime, _load_runtime
-from vibengineering_aci.utils.diff import get_diff
+from openhands_aci.utils.diff import get_diff
 
 from vibengineering.core.logger import vibengineering_logger as logger
 from vibengineering.events.action import FileEditAction, FileReadAction

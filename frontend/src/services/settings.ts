@@ -31,7 +31,7 @@ export const DEFAULT_SETTINGS: Settings = {
     shttp_servers: [],
   },
   git_user_name: "vibengineering",
-  git_user_email: "vibengineering@all-hands.dev",
+  git_user_email: "vibengineering@vibengineering.dev",
   v1_enabled: false,
 };
 

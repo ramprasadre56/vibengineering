@@ -2,7 +2,7 @@ from vibengineering.app_server.user.user_context import UserContext
 from vibengineering.app_server.user.user_models import UserInfo
 from vibengineering.integrations.provider import PROVIDER_TOKEN_TYPE
 from vibengineering.integrations.service_types import ProviderType
-from vibengineering.sdk.secret import SecretSource, StaticSecret
+from openhands.sdk.secret import SecretSource, StaticSecret
 from vibengineering.server.user_auth.user_auth import UserAuth
 
 

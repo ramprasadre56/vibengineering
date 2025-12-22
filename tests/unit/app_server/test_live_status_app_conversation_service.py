@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from vibengineering.agent_server.models import SendMessageRequest, StartConversationRequest
+from openhands.agent_server.models import SendMessageRequest, StartConversationRequest
 from vibengineering.app_server.app_conversation.app_conversation_models import (
     AgentType,
     AppConversationStartRequest,
@@ -22,11 +22,11 @@ from vibengineering.app_server.sandbox.sandbox_models import (
 from vibengineering.app_server.sandbox.sandbox_spec_models import SandboxSpecInfo
 from vibengineering.app_server.user.user_context import UserContext
 from vibengineering.integrations.provider import ProviderType
-from vibengineering.sdk import Agent
-from vibengineering.sdk.llm import LLM
-from vibengineering.sdk.secret import LookupSecret, StaticSecret
-from vibengineering.sdk.workspace import LocalWorkspace
-from vibengineering.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
+from openhands.sdk import Agent
+from openhands.sdk.llm import LLM
+from openhands.sdk.secret import LookupSecret, StaticSecret
+from openhands.sdk.workspace import LocalWorkspace
+from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWorkspace
 from vibengineering.server.types import AppMode
 
 
@@ -307,7 +307,7 @@ class TestLiveStatusAppConversationService:
         )
 
         # Assert
-        assert llm.base_url == 'https://llm-proxy.app.all-hands.dev/'
+        assert llm.base_url == 'https://llm-proxy.app.vibengineering.dev/'
 
     @pytest.mark.asyncio
     async def test_configure_llm_and_mcp_non_vibengineering_model_ignores_provider(self):

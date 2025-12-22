@@ -772,7 +772,7 @@ def test_process_single_pr_update(
         None,
         None,
         'vibengineering',
-        'vibengineering@all-hands.dev',
+        'vibengineering@vibengineering.dev',
     )
 
     mock_initialize_repo.assert_called_once_with(mock_output_dir, 1, 'pr', 'branch 1')
@@ -784,7 +784,7 @@ def test_process_single_pr_update(
         resolver_output.issue,
         'pr',
         'vibengineering',
-        'vibengineering@all-hands.dev',
+        'vibengineering@vibengineering.dev',
     )
     mock_update_existing_pull_request.assert_called_once_with(
         issue=resolver_output.issue,
@@ -858,7 +858,7 @@ def test_process_single_issue(
         None,
         None,
         'vibengineering',
-        'vibengineering@all-hands.dev',
+        'vibengineering@vibengineering.dev',
     )
 
     # Assert that the mocked functions were called with correct arguments
@@ -871,7 +871,7 @@ def test_process_single_issue(
         resolver_output.issue,
         'issue',
         'vibengineering',
-        'vibengineering@all-hands.dev',
+        'vibengineering@vibengineering.dev',
     )
     mock_send_pull_request.assert_called_once_with(
         issue=resolver_output.issue,
@@ -887,7 +887,7 @@ def test_process_single_issue(
         pr_title=None,
         base_domain='gitlab.com',
         git_user_name='vibengineering',
-        git_user_email='vibengineering@all-hands.dev',
+        git_user_email='vibengineering@vibengineering.dev',
     )
 
 
@@ -944,7 +944,7 @@ def test_process_single_issue_unsuccessful(
         None,
         None,
         'vibengineering',
-        'vibengineering@all-hands.dev',
+        'vibengineering@vibengineering.dev',
     )
 
     # Assert that none of the mocked functions were called
@@ -1049,7 +1049,7 @@ def test_main(
     mock_args.pr_title = None
     mock_args.selected_repo = None
     mock_args.git_user_name = 'vibengineering'
-    mock_args.git_user_email = 'vibengineering@all-hands.dev'
+    mock_args.git_user_email = 'vibengineering@vibengineering.dev'
     mock_parser.return_value.parse_args.return_value = mock_args
 
     # Setup environment variables

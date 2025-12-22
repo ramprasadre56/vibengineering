@@ -648,7 +648,7 @@ class TestSQLAppConversationStartTaskService:
         """Test search with created_at__gte filter."""
         from datetime import timedelta
 
-        from vibengineering.agent_server.models import utc_now
+        from openhands.agent_server.models import utc_now
 
         # Create tasks with different creation times
         base_time = utc_now()
@@ -726,7 +726,7 @@ class TestSQLAppConversationStartTaskService:
         """Test search with both conversation_id and created_at__gte filters."""
         from datetime import timedelta
 
-        from vibengineering.agent_server.models import utc_now
+        from openhands.agent_server.models import utc_now
 
         conversation_id1 = uuid4()
         conversation_id2 = uuid4()

@@ -171,7 +171,7 @@ def update_openapi_spec(spec_path, backup=True):
     else:
         # Default servers if none exist
         new_spec['servers'] = [
-            {'url': 'https://app.all-hands.dev', 'description': 'Production server'},
+            {'url': 'https://app.vibengineering.dev', 'description': 'Production server'},
             {'url': 'http://localhost:3000', 'description': 'Local server'},
         ]
 

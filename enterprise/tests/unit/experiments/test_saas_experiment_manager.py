@@ -11,8 +11,8 @@ from experiments.experiment_versions._004_condenser_max_step_experiment import (
 )
 from pydantic import SecretStr
 
-from vibengineering.sdk import LLM, Agent
-from vibengineering.sdk.context.condenser import LLMSummarizingCondenser
+from openhands.sdk import LLM, Agent
+from openhands.sdk.context.condenser import LLMSummarizingCondenser
 
 
 def make_agent() -> Agent:

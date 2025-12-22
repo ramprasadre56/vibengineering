@@ -34,7 +34,7 @@ body:
         - GitHub resolver
         - Development workflow
         - CLI
-        - app.all-hands.dev
+        - app.vibengineering.dev
         - Other
       default: 0
 

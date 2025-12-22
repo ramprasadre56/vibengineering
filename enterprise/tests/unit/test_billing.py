@@ -124,7 +124,7 @@ async def test_get_credits_success():
                 '74.50'
             )  # 100.00 - 25.50 = 74.50 (no billing margin applied)
             mock_client.__aenter__.return_value.get.assert_called_once_with(
-                'https://llm-proxy.app.all-hands.dev/user/info?user_id=mock_user',
+                'https://llm-proxy.app.vibengineering.dev/user/info?user_id=mock_user',
                 headers={'x-goog-api-key': None},
             )
 
@@ -331,7 +331,7 @@ async def test_success_callback_success():
         # Verify LiteLLM API calls
         mock_client_instance.__aenter__.return_value.get.assert_called_once()
         mock_client_instance.__aenter__.return_value.post.assert_called_once_with(
-            'https://llm-proxy.app.all-hands.dev/user/update',
+            'https://llm-proxy.app.vibengineering.dev/user/update',
             headers={'x-goog-api-key': None},
             json={
                 'user_id': 'mock_user',

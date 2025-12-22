@@ -9,12 +9,12 @@ from integrations.types import UserData
 
 class TestGithubLabels(TestCase):
     def test_labels_with_staging(self):
-        oh_label, inline_oh_label = get_oh_labels('staging.all-hands.dev')
+        oh_label, inline_oh_label = get_oh_labels('staging.vibengineering.dev')
         self.assertEqual(oh_label, 'vibengineering-exp')
         self.assertEqual(inline_oh_label, '@vibengineering-exp')
 
     def test_labels_with_staging_v2(self):
-        oh_label, inline_oh_label = get_oh_labels('main.staging.all-hands.dev')
+        oh_label, inline_oh_label = get_oh_labels('main.staging.vibengineering.dev')
         self.assertEqual(oh_label, 'vibengineering-exp')
         self.assertEqual(inline_oh_label, '@vibengineering-exp')
 
@@ -24,7 +24,7 @@ class TestGithubLabels(TestCase):
         self.assertEqual(inline_oh_label, '@vibengineering-exp')
 
     def test_labels_with_prod(self):
-        oh_label, inline_oh_label = get_oh_labels('app.all-hands.dev')
+        oh_label, inline_oh_label = get_oh_labels('app.vibengineering.dev')
         self.assertEqual(oh_label, 'vibengineering')
         self.assertEqual(inline_oh_label, '@vibengineering')
 

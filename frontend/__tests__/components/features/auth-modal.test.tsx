@@ -84,7 +84,7 @@ describe("AuthModal", () => {
       name: "COMMON$TERMS_OF_SERVICE",
     });
     expect(tosLink).toBeInTheDocument();
-    expect(tosLink).toHaveAttribute("href", "https://www.all-hands.dev/tos");
+    expect(tosLink).toHaveAttribute("href", "https://www.vibengineering.dev/tos");
     expect(tosLink).toHaveAttribute("target", "_blank");
     expect(tosLink).toHaveClass("underline", "hover:text-primary");
 
@@ -95,7 +95,7 @@ describe("AuthModal", () => {
     expect(privacyLink).toBeInTheDocument();
     expect(privacyLink).toHaveAttribute(
       "href",
-      "https://www.all-hands.dev/privacy",
+      "https://www.vibengineering.dev/privacy",
     );
     expect(privacyLink).toHaveAttribute("target", "_blank");
     expect(privacyLink).toHaveClass("underline", "hover:text-primary");

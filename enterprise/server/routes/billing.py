@@ -42,10 +42,10 @@ def is_all_hands_saas_environment(request: Request) -> bool:
         request: FastAPI Request object
 
     Returns:
-        True if the current domain contains "all-hands.dev" or "vibengineering.dev" postfix
+        True if the current domain contains "vibengineering.dev" or "vibengineering.dev" postfix
     """
     hostname = request.url.hostname or ''
-    return hostname.endswith('all-hands.dev') or hostname.endswith('vibengineering.dev')
+    return hostname.endswith('vibengineering.dev') or hostname.endswith('vibengineering.dev')
 
 
 def validate_saas_environment(request: Request) -> None:

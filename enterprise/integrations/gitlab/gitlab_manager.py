@@ -233,7 +233,7 @@ class GitlabManager(Manager):
                 )
 
                 conversation_link = CONVERSATION_URL.format(conversation_id)
-                msg_info = f"I'm on it! {user_info.username} can [track my progress at all-hands.dev]({conversation_link})"
+                msg_info = f"I'm on it! {user_info.username} can [track my progress at vibengineering.dev]({conversation_link})"
 
             except MissingSettingsError as e:
                 logger.warning(

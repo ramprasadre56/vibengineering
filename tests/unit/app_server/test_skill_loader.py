@@ -1350,7 +1350,7 @@ class TestSkillLoaderIntegration:
 
     @pytest.mark.asyncio
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_global_skills')
-    @patch('vibengineering.sdk.context.skills.load_user_skills')
+    @patch('openhands.sdk.context.skills.load_user_skills')
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_repo_skills')
     async def test_full_loading_workflow(
         self,
@@ -1390,7 +1390,7 @@ class TestSkillLoaderIntegration:
 
     @pytest.mark.asyncio
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_global_skills')
-    @patch('vibengineering.sdk.context.skills.load_user_skills')
+    @patch('openhands.sdk.context.skills.load_user_skills')
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_repo_skills')
     async def test_loading_with_override_precedence(
         self,
@@ -1432,7 +1432,7 @@ class TestSkillLoaderIntegration:
 
     @pytest.mark.asyncio
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_global_skills')
-    @patch('vibengineering.sdk.context.skills.load_user_skills')
+    @patch('openhands.sdk.context.skills.load_user_skills')
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_org_skills')
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_repo_skills')
     async def test_loading_with_org_skills_precedence(
@@ -1488,7 +1488,7 @@ class TestSkillLoaderIntegration:
 
     @pytest.mark.asyncio
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_global_skills')
-    @patch('vibengineering.sdk.context.skills.load_user_skills')
+    @patch('openhands.sdk.context.skills.load_user_skills')
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_org_skills')
     @patch('vibengineering.app_server.app_conversation.skill_loader.load_repo_skills')
     async def test_loading_org_skills_with_unique_names(

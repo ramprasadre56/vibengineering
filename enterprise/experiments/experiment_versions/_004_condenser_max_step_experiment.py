@@ -13,8 +13,8 @@ from server.constants import IS_FEATURE_ENV
 from storage.experiment_assignment_store import ExperimentAssignmentStore
 
 from vibengineering.core.logger import vibengineering_logger as logger
-from vibengineering.sdk import Agent
-from vibengineering.sdk.context.condenser import (
+from openhands.sdk import Agent
+from openhands.sdk.context.condenser import (
     LLMSummarizingCondenser,
 )
 from vibengineering.server.session.conversation_init_data import ConversationInitData

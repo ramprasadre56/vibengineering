@@ -23,8 +23,8 @@ from vibengineering.app_server.app_conversation.sql_app_conversation_info_servic
 from vibengineering.app_server.user.specifiy_user_context import SpecifyUserContext
 from vibengineering.app_server.utils.sql_utils import Base
 from vibengineering.integrations.service_types import ProviderType
-from vibengineering.sdk.llm import MetricsSnapshot
-from vibengineering.sdk.llm.utils.metrics import TokenUsage
+from openhands.sdk.llm import MetricsSnapshot
+from openhands.sdk.llm.utils.metrics import TokenUsage
 from vibengineering.storage.data_models.conversation_metadata import ConversationTrigger
 
 # Note: MetricsSnapshot from SDK is not available in test environment

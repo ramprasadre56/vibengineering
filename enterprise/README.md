@@ -1,12 +1,12 @@
 # Vibengineering Enterprise Server
 > [!WARNING]
-> This software is licensed under the [Polyform Free Trial License](./LICENSE). This is **NOT** an open source license. Usage is limited to 30 days per calendar year without a commercial license. If you would like to use it beyond 30 days, please [contact us](https://www.all-hands.dev/contact).
+> This software is licensed under the [Polyform Free Trial License](./LICENSE). This is **NOT** an open source license. Usage is limited to 30 days per calendar year without a commercial license. If you would like to use it beyond 30 days, please [contact us](https://www.vibengineering.dev/contact).
 
 > [!WARNING]
 > This is a work in progress and may contain bugs, incomplete features, or breaking changes.
 
 This directory contains the enterprise server used by [Vibengineering Cloud](https://github.com/All-Hands-AI/Vibengineering-Cloud/). The official, public version of Vibengineering Cloud is available at
-[app.all-hands.dev](https://app.all-hands.dev).
+[app.vibengineering.dev](https://app.vibengineering.dev).
 
 You may also want to check out the MIT-licensed [Vibengineering](https://github.com/Vibengineering/Vibengineering)
 

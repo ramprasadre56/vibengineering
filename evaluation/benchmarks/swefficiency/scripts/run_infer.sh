@@ -102,7 +102,7 @@ if [ -n "$EVAL_CONDENSER" ]; then
 fi
 
 # export RUNTIME="remote"
-# export SANDBOX_REMOTE_RUNTIME_API_URL="https://runtime.eval.all-hands.dev"
+# export SANDBOX_REMOTE_RUNTIME_API_URL="https://runtime.eval.vibengineering.dev"
 export NO_CHANGE_TIMEOUT_SECONDS=900 # 15 minutes
 
 function run_eval() {

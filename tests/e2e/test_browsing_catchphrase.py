@@ -1,7 +1,7 @@
 """
 E2E: Web browsing catchphrase test (Issue #10378)
 
-Goal: In a new conversation, instruct the agent to browse to all-hands.dev and
+Goal: In a new conversation, instruct the agent to browse to vibengineering.dev and
 return the page's main catchphrase. We assert that a browsing action/observation
 is emitted and that the agent returns the expected catchphrase.
 
@@ -276,7 +276,7 @@ def test_browsing_catchphrase(page: Page):
 
     # 3) Send browsing instruction
     prompt = (
-        'Use the web-browsing tool to navigate to https://www.all-hands.dev and '
+        'Use the web-browsing tool to navigate to https://www.vibengineering.dev and '
         'tell me the main catchphrase displayed on the page. Do not answer from '
         'memory; perform the browsing action and respond with only the exact catchphrase.'
     )

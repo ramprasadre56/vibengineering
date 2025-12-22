@@ -33,7 +33,7 @@ from vibengineering.app_server.sandbox.sandbox_models import (
     SandboxStatus,
 )
 from vibengineering.events.action.message import MessageAction
-from vibengineering.sdk.event import ConversationStateUpdateEvent
+from openhands.sdk.event import ConversationStateUpdateEvent
 
 # ---------------------------------------------------------------------------
 # Fixtures

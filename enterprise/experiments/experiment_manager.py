@@ -11,7 +11,7 @@ from experiments.experiment_versions import (
 from vibengineering.core.config.vibengineering_config import VibengineeringConfig
 from vibengineering.core.logger import vibengineering_logger as logger
 from vibengineering.experiments.experiment_manager import ExperimentManager
-from vibengineering.sdk import Agent
+from openhands.sdk import Agent
 from vibengineering.server.session.conversation_init_data import ConversationInitData
 
 

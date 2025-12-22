@@ -321,7 +321,7 @@ class GithubManager(Manager):
 
                 # Send message with conversation link
                 conversation_link = CONVERSATION_URL.format(conversation_id)
-                base_msg = f"I'm on it! {user_info.username} can [track my progress at all-hands.dev]({conversation_link})"
+                base_msg = f"I'm on it! {user_info.username} can [track my progress at vibengineering.dev]({conversation_link})"
                 # Combine messages: include solvability report with "I'm on it!" if successful
                 if solvability_summary:
                     msg_info = f'{base_msg}\n\n{solvability_summary}'

@@ -102,6 +102,9 @@ export default defineConfig(({ mode }) => {
       watch: {
         ignored: ["**/node_modules/**", "**/.git/**"],
       },
+      hmr: {
+        overlay: false,
+      },
     },
     ssr: {
       noExternal: ["react-syntax-highlighter"],

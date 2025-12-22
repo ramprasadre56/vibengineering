@@ -93,7 +93,7 @@ def get_cookie_samesite(request: Request) -> Literal['lax', 'strict']:
     return (
         'lax'
         if request.url.hostname == 'localhost'
-        or (request.url.hostname or '').endswith('staging.all-hands.dev')
+        or (request.url.hostname or '').endswith('staging.vibengineering.dev')
         else 'strict'
     )
 

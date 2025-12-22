@@ -30,6 +30,27 @@
 
 🙌 Welcome to Vibengineering, a [community](COMMUNITY.md) focused on AI-driven development. We’d love for you to [join us on Slack](https://dub.sh/vibengineering).
 
+---
+
+## 🚀 Gemini 3 Hackathon & Resources
+
+Vibengineering is built for the **Action Era**. We are proud to support the [Gemini 3 Hackathon](https://gemini3.devpost.com/)!
+
+### ☯️ Strategic Track: Vibe Engineering
+Leverage the Google AI Studio Build tab and Google Antigravity. Build agents that do not just write code but verify it through autonomous testing loops and browser-based verification artifacts.
+
+### 📄 Essential Docs
+- [Gemini API Docs](https://ai.google.dev/gemini-api/docs): Official documentation for the Gemini API.
+- [Get Started with Antigravity](https://antigravity.google/docs/get-started): Learn how to build with the Antigravity framework.
+- [Gemini API Pricing](https://ai.google.dev/gemini-api/docs/pricing): Free tier and quota limits in AI Studio.
+- [Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits): API usage limits and quotas.
+
+### 📺 Videos & Tutorials
+- [Gemini 3 Series](https://www.youtube.com/watch?v=ku-N-eS1lgM&list=PLOU2XLYxmsIJCVXV1bLV7qnT5hilN3YJ7): Explore the capabilities of Gemini 3.
+- [Vibe Coding in AI Studio](https://www.youtube.com/watch?v=DePOMEBfvWQ&list=PLOU2XLYxmsIKkEa_-KTPF9DZ0IyHJ7V1H): A guide to vibe coding and building agents.
+
+---
+
 There are a few ways to work with Vibengineering:
 
 ### Vibengineering Software Agent SDK
@@ -54,7 +75,7 @@ The experience will be familiar to anyone who has used Devin or Jules.
 ### Vibengineering Cloud
 This is a deployment of Vibengineering GUI, running on hosted infrastructure.
 
-You can try it with a free $10 credit by [signing in with your GitHub account](https://app.all-hands.dev).
+You can try it with a free $10 credit by [signing in with your GitHub account](https://app.vibengineering.dev).
 
 Vibengineering Cloud comes with source-available features and integrations:
 - Integrations with Slack, Jira, and Linear
